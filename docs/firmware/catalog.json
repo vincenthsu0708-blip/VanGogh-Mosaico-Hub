@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15 17:30 UTC+8",
-  "version": "0.1.0-skeleton",
+  "updated_at": "2026-12-15 22:25 UTC+8",
+  "version": "0.3.0",
   "board": {
     "name": "Espressif ESP-Mosaico",
     "chip_family": "ESP32-S31",
@@ -10,14 +10,46 @@
     "safe_ui_offset": "0xf00000",
     "safe_ui_max_bytes": 1048576,
     "protected_regions": [
-      { "name": "bootloader", "offset": "0x000000", "size": "0x8000" },
-      { "name": "partition_table", "offset": "0x008000", "size": "0x1000" },
-      { "name": "otadata", "offset": "0x009000", "size": "0x2000" },
-      { "name": "phy_init", "offset": "0x00b000", "size": "0x1000" },
-      { "name": "sysmeta (Vibe Mode Wi-Fi)", "offset": "0x00c000", "size": "0x14000" },
-      { "name": "vibe_mode (出廠救援系統)", "offset": "0x020000", "size": "0x1c0000" },
-      { "name": "coredump", "offset": "0x1e0000", "size": "0x20000" },
-      { "name": "nvs (畫框個人設定)", "offset": "0x200000", "size": "0x10000" }
+      {
+        "name": "bootloader",
+        "offset": "0x000000",
+        "size": "0x8000"
+      },
+      {
+        "name": "partition_table",
+        "offset": "0x008000",
+        "size": "0x1000"
+      },
+      {
+        "name": "otadata",
+        "offset": "0x009000",
+        "size": "0x2000"
+      },
+      {
+        "name": "phy_init",
+        "offset": "0x00b000",
+        "size": "0x1000"
+      },
+      {
+        "name": "sysmeta (Vibe Mode Wi-Fi)",
+        "offset": "0x00c000",
+        "size": "0x14000"
+      },
+      {
+        "name": "vibe_mode (出廠救援系統)",
+        "offset": "0x020000",
+        "size": "0x1c0000"
+      },
+      {
+        "name": "coredump",
+        "offset": "0x1e0000",
+        "size": "0x20000"
+      },
+      {
+        "name": "nvs (畫框個人設定)",
+        "offset": "0x200000",
+        "size": "0x10000"
+      }
     ]
   },
   "apps": [
@@ -31,24 +63,24 @@
           "device": "esp_mosaico_s31",
           "device_name": "ESP-Mosaico (ESP32-S31 / 480×480 AMOLED)",
           "chip_family": "ESP32-S31",
-          "version": "0.1.0-pending-build",
-          "built_at": "2026-12-15 17:30 UTC+8",
-          "status": "pending_first_build",
+          "version": "0.3.0",
+          "built_at": "2026-12-15 22:25 UTC+8",
+          "status": "ready",
           "app_offset": "0x210000",
-          "app_bin": "",
+          "app_bin": "firmware/vangogh_frame/vangogh_frame.bin",
           "app_filename": "vangogh_frame.bin",
-          "app_size": 0,
-          "app_sha256": "",
+          "app_size": 1546288,
+          "app_sha256": "924f70cda2bd38bcd768fe5aa1089eaa44cd3135fd56df4fda03d5124766da19",
           "ui_offset": "0xf00000",
-          "ui_bin": "",
+          "ui_bin": "firmware/vangogh_frame/ui_apps.bin",
           "ui_filename": "ui_apps.bin",
-          "ui_size": 0,
-          "ui_sha256": "",
+          "ui_size": 224720,
+          "ui_sha256": "3547baec6c4e3a1ec144e9560523e76b6ff88824cea87e3dc7acb32a8f0d44ca",
           "irisfw_path": "",
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "目前為專案骨架與 5 大 C 模組完成階段，尚未產出首版 .bin。完成雲端/地端 ESP-IDF (esp32s31) 編譯後，將自動上架至此並開放一鍵瀏覽器直寫；您亦可立即使用下方「本機 .bin 安全直寫（BYOF）」測試實體板卡。"
+          "release_notes": "Phase 3 首版可燒錄韌體（ESP-IDF 6.2 / ESP32-S31）：已串接 5 大 C 模組與 4 模式梵谷 ESP-GSP 畫面（氣象畫框 6 幅切換、每日書信語錄、書香數位名片、12/25 聖誕星夜彩蛋），並通過 480×480 無頭 GSP 模擬器驗證。點擊下方按鈕將自動同時安全寫入 main_app (0x210000) 與 ui_apps (0xf00000)，完整保留 Vibe Mode 與 Wi-Fi 設定。"
         }
       ]
     }

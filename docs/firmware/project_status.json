@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-15 17:36 UTC+8",
+  "updated_at": "2026-12-15 22:25 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
   "commit": "eab70b2",
-  "current_version": "0.2.0-hub-ready",
-  "summary": "已完成專案骨架、5 大 C 模組、480×480 R60 UI 設計稿、20 幅梵谷畫作與獨立公開 Hub 網頁（含 esptool-js@0.7.1 ESP32-S31 0x210000 安全直寫）；下一步將對接 ESP-GSP 畫面並產出首版 vangogh_frame.bin 上架。",
+  "current_version": "0.3.0",
+  "summary": "Phase 3 已完成！5 大 C 模組已串接至 4 模式梵谷 ESP-GSP 480×480 畫面，通過無頭 GSP 模擬器驗證，並已於雲端編譯產出首版 vangogh_frame.bin（1.5 MB）與 ui_apps.bin（220 KB）上架至本頁，現在即可用 Chrome / Edge 直接安全寫入 ESP-Mosaico！",
   "phases": [
     {
       "id": "phase0",
@@ -30,42 +30,42 @@
     {
       "id": "phase3",
       "name": "Phase 3｜ESP-GSP 畫面串接、模擬器驗證與首版 .bin 上架",
-      "status": "in_progress",
-      "version": "v0.3.0-wip",
-      "summary": "串接 5 大模組至 ESP-GSP 畫面與 AI 鍵／觸控切換邏輯，透過雲端／地端編譯產出首版 vangogh_frame.bin 與 .irisfw 並自動上架至本頁。"
+      "status": "done",
+      "version": "v0.3.0",
+      "summary": "已完成 5 大 C 模組串接、4 模式 480×480 R60 ESP-GSP 畫面、無頭模擬器驗證與雲端 ESP32-S31 編譯，首版 vangogh_frame.bin 與 ui_apps.bin 已上架。"
     },
     {
       "id": "phase4",
       "name": "Phase 4｜實體 ESP-Mosaico 實測、氣象同步與聖誕彩蛋",
-      "status": "planned",
-      "version": "v1.0.0",
-      "summary": "實體板卡驗證 Vibe Mode 共享 Wi-Fi、Open-Meteo 氣象換畫、Captive Portal 數位名片設定與 12/25 聖誕限定《星夜》彩蛋。"
+      "status": "in_progress",
+      "version": "v1.0.0-wip",
+      "summary": "進入實體 ESP-Mosaico 實機燒錄驗證，後續補齊 Open-Meteo 線上氣象抓取、Captive Portal 配網表單與全彩 480×480 實畫載入。"
     }
   ],
   "user_actions": [
     {
-      "id": "action_first_flash",
+      "id": "action_flash_v030",
       "priority": "high",
       "status": "pending",
-      "badge": "實機燒錄須知・保護 Vibe Mode",
-      "title": "1. 實體 ESP-Mosaico 進入 ROM 下載模式與瀏覽器安全直寫",
-      "subtitle": "網頁直寫僅覆寫 main_app（0x210000），不會清除 Vibe Mode 與 Wi-Fi 密碼；首版 .bin 上架後即可直接於 Chrome / Edge 一鍵寫入（目前亦可先用 BYOF 拖放本機 .bin 測試）。",
+      "badge": "需要您執行・v0.3.0 實機直寫驗證",
+      "title": "1. 立即用瀏覽器將 v0.3.0 安全寫入 ESP-Mosaico 實機",
+      "subtitle": "首版 vangogh_frame.bin（0x210000）與 ui_apps.bin（0xf00000）已上架並通過 0xE9 與 SHA-256 校驗，不會覆寫 Vibe Mode 與 Wi-Fi 設定。",
       "steps": [
         {
-          "heading": "透過 Chrome / Edge 網頁安全直寫（ROM Download Mode）",
+          "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
-            "使用 Type-C 傳輸線將 ESP-Mosaico 接上電腦。",
+            "用 Type-C 資料線將 ESP-Mosaico 接上電腦。",
             "按住機身 Boot 鍵（GPIO61）不放，短按 Reset（或重新插電）進入 ROM 下載模式。",
-            "切至本頁「📦 韌體下載與網頁直寫」分頁，點擊「連接並驗證 ESP32-S31」後再按「開始安全寫入」。",
-            "寫入完成後裝置自動重啟；若需回到 Vibe Mode 救援，斷電按住 AI 鍵（GPIO7）再上電即可。"
+            "切至「📦 韌體下載與網頁直寫」分頁，先按「🔌 1. 連接並驗證 ESP32-S31」。",
+            "確認顯示「已連線並通過安全驗證：ESP32-S31」後，點擊 v0.3.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico (0x210000)」。",
+            "寫入完成後自動重啟，即可在 480×480 螢幕上點擊「Next Art」切換 6 種梵谷畫作與「Quote -> / Card -> / Christmas Egg ->」切換 4 種模式！"
           ]
         },
         {
-          "heading": "透過官方 ESP-Iris 進行完整系統更新（首次空白板或分區變更時）",
+          "heading": "若需回到 Vibe Mode 設定 Wi-Fi 或系統救援",
           "items": [
-            "若首次從出廠空白板初始化，或未來有調整分區表，請於地端工作區執行："
-          ],
-          "code": "python mosaico.py recover\npython mosaico.py iris system-update --project projects/vangogh_frame"
+            "斷電後按住機身 AI 鍵（GPIO7）再上電，即可進入 Vibe Mode（本頁絕不覆寫 0x20000 救援分區）。"
+          ]
         }
       ]
     }
