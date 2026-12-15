@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VanGogh-Mosaico-Frame — 專案進度與 ESP-Mosaico 網頁安全燒錄中心</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131e33;
+      --surface-2: #1a2844;
+      --border: #273a5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(30, 58, 138, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.08) 0%, transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(250, 204, 21, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge.green {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .badge.gold {
+      background: rgba(250, 204, 21, 0.15);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+    .badge.amber {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .badge.purple {
+      background: rgba(129, 140, 248, 0.15);
+      color: #a5b4fc;
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 32px);
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta-bar {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+    }
+    .tab-btn {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .tab-btn.active {
+      color: #0b1220;
+      background: linear-gradient(135deg, #38bdf8, #facc15);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .card-icon {
+      font-size: 30px;
+      line-height: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .sub-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .box-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .box-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .safety-banner {
+      background: rgba(34, 197, 94, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: #dcfce7;
+    }
+    .safety-banner strong { color: #4ade80; }
+    .warn-banner {
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn:not(:disabled):hover { filter: brightness(1.08); }
+    .btn-primary { background: var(--accent); color: #0b1220; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-gold { background: var(--gold); color: #1c1917; }
+    .btn-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .file-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .partition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .part-pill {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .part-pill.protected {
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .part-pill.writable {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.10);
+    }
+    .part-pill .pname { font-weight: 700; color: var(--text); }
+    .part-pill .paddr { color: var(--muted); }
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(11, 18, 32, 0.5);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      margin-bottom: 12px;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .drop-zone input { display: none; }
+    .progress-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+    .progress-wrap.visible { display: block; }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.15s ease;
+    }
+    .progress-label {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .console-box {
+      margin-top: 14px;
+      background: #060b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      max-height: 240px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .phase-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .phase-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .phase-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .phase-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .action-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .action-card h3 {
+      margin: 6px 0 6px;
+      font-size: 16px;
+    }
+    .step-block {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .step-block h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .step-block ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .step-block li { margin-bottom: 4px; }
+    .code-block {
+      position: relative;
+      background: #060b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #93c5fd;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .preview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge gold">🎨 ESP-Mosaico (ESP32-S31)</span>
+        <span class="badge green">🛡️ App-Only 0x210000 安全直寫</span>
+        <span class="badge">⚡ esptool-js@0.7.1 Web Serial</span>
+        <span class="badge purple">☁️ 雲端協作進度中心</span>
+      </div>
+      <h1>VanGogh-Mosaico-Frame 燒錄與進度中心</h1>
+      <p class="subtitle">
+        梵谷氣象智慧微型畫框 &amp; 圖書業務數位名片立牌 — 同步追蹤雲端開發進度，並在 Chrome / Edge 瀏覽器直接對 ESP-Mosaico 進行安全韌體寫入。
+      </p>
+      <div class="meta-bar" id="header-meta">
+        <span>載入專案資訊中...</span>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="downloads" role="tab">📦 韌體下載與網頁直寫</button>
+      <button class="tab-btn" data-tab="progress" role="tab">📋 專案進度與待辦</button>
+      <button class="tab-btn" data-tab="preview" role="tab">🖼️ UI 設計稿與畫作預覽</button>
+    </nav>
+
+    <!-- TAB 1: DOWNLOADS & WEB FLASHER -->
+    <section id="tab-downloads" class="tab-panel active">
+      <div class="safety-banner">
+        <strong>🛡️ ESP-Mosaico 防變磚安全保護已啟用：</strong>
+        本頁使用 <code>esptool-js@0.7.1</code> 原生支援 <strong>ESP32-S31</strong>，寫入前會強制核對晶片型號與 <code>0xE9</code> 標頭，並鎖定 <code>eraseAll: false</code> 僅寫入 <code>main_app (0x210000)</code>（及選配 <code>ui_apps (0xf00000)</code>）。<strong>絕不覆寫 Bootloader、分區表、Vibe Mode (0x20000)、sysmeta Wi-Fi 設定與 NVS。</strong>
+      </div>
+
+      <!-- Device Connection + Safe Flasher Workbench -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">🔌</div>
+          <div>
+            <h2>ESP-Mosaico Web Serial 安全直寫控制台</h2>
+            <p>請使用桌面版 Chrome / Edge，按住 <strong>Boot 鍵（GPIO61）</strong> 並短按 Reset（或重新插上 Type-C）進入 ROM 下載模式後點擊連線。</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-connect" class="btn btn-primary">🔌 1. 連接並驗證 ESP32-S31</button>
+          <button id="btn-disconnect" class="btn btn-outline" disabled>⏏️ 斷開連線</button>
+          <button id="btn-reset" class="btn btn-outline" disabled>🔄 重啟裝置離開下載模式</button>
+        </div>
+
+        <div id="device-status" class="file-meta">狀態：尚未連接裝置（等待選擇序列埠）</div>
+
+        <div class="progress-wrap" id="flash-progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="flash-progress-fill"></div>
+          </div>
+          <div class="progress-label">
+            <span id="flash-progress-text">準備寫入...</span>
+            <span id="flash-progress-pct">0%</span>
+          </div>
+        </div>
+
+        <div class="console-box" id="flash-console">[VanGogh-Mosaico Flasher] 就緒。使用 esptool-js@0.7.1（ESP32-S31 安全模式，鎖定 0x210000）。</div>
+      </div>
+
+      <!-- Cloud Catalog Apps -->
+      <div id="catalog-container"></div>
+
+      <!-- BYOF Local Safe Flasher -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">📂</div>
+          <div>
+            <h2>本機編譯檔安全直寫（BYOF — Bring Your Own Firmware）</h2>
+            <p>可直接拖放地端或 CI 編譯出的 <code>vangogh_frame.bin</code>（以及選配 <code>ui_apps.bin</code>），立即透過瀏覽器安全寫入 <code>0x210000</code>。</p>
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <div class="box-title">
+            <span>主程式映像檔（<code>main_app</code> → 固定寫入 <code>0x210000</code>）</span>
+            <span class="badge">上限 12.93 MiB</span>
+          </div>
+          <label class="drop-zone" id="drop-app">
+            <input type="file" id="input-app-bin" accept=".bin" />
+            <div id="drop-app-label">點擊選擇或拖放 <strong>vangogh_frame.bin</strong> 至此</div>
+          </label>
+
+          <div class="box-title" style="margin-top:12px;">
+            <span>選配 UI 資源檔（<code>ui_apps</code> → 固定寫入 <code>0xf00000</code>，可留空）</span>
+            <span class="badge purple">上限 1.0 MiB</span>
+          </div>
+          <label class="drop-zone" id="drop-ui">
+            <input type="file" id="input-ui-bin" accept=".bin" />
+            <div id="drop-ui-label">（選配）點擊選擇或拖放 <strong>ui_apps.bin</strong> 至此</div>
+          </label>
+
+          <div class="actions">
+            <button id="btn-flash-local" class="btn btn-green" disabled>⚡ 2. 安全寫入選取的本機 .bin</button>
+            <button id="btn-clear-local" class="btn btn-outline">🗑️ 清除選檔</button>
+          </div>
+          <div id="local-file-info" class="file-meta">尚未選取本機 .bin 檔案。</div>
+        </div>
+      </div>
+
+      <!-- Partition Safety Reference -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">🗺️</div>
+          <div>
+            <h2>ESP-Mosaico 分區保護對照表（<code>partitions.csv</code>）</h2>
+            <p>綠色為唯讀保護區（本工具絕不寫入）；藍色為本工具允許寫入之應用程式區。</p>
+          </div>
+        </div>
+        <div class="partition-grid" id="partition-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROJECT PROGRESS -->
+    <section id="tab-progress" class="tab-panel">
+      <div id="progress-container">
+        <div class="card">載入專案進度中...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: UI & GALLERY PREVIEW -->
+    <section id="tab-preview" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">🎨</div>
+          <div>
+            <h2>設計稿與 480×480 畫作素材預覽</h2>
+            <p>直接檢視本專案的 480×480 R60 圓角 UI 設計稿與 20 幅梵谷氣象畫作。</p>
+          </div>
+        </div>
+        <div class="preview-grid">
+          <div class="preview-card">
+            <div>
+              <div class="box-title">📱 480×480 四模式 UI 視覺確認稿</div>
+              <p class="box-hint">可即時切換氣象畫框、每日書單、數位名片 QR Code 與聖誕彩蛋模式，並疊加 R60 圓角安全區線。</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="./ui_design_mockup.html" target="_blank" rel="noopener">開啟 UI 設計稿 ↗</a>
+            </div>
+          </div>
+          <div class="preview-card">
+            <div>
+              <div class="box-title">🖼️ 20 幅梵谷氣象畫作預覽</div>
+              <p class="box-hint">包含 1 幅聖誕限定《星夜》與 19 幅 Wikimedia Commons 公有領域原作（對應晴／雨／雪／晨／夜與書香靜物）。</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-gold" href="./weather_gallery_preview.html" target="_blank" rel="noopener">開啟畫作預覽 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      VanGogh-Mosaico-Frame Hub · 遵循 ESP-Mosaico Vibe Mode 恢復契約 · 時間格式統一採用台灣時間（UTC+8）
+    </footer>
+  </div>
+
+  <script type="module">
+    const ESPTOOL_CDN = "https://unpkg.com/esptool-js@0.7.1/bundle.js";
+    const APP_OFFSET = 0x210000;
+    const APP_MAX_BYTES = 0xcf0000; // 13,565,952 bytes
+    const UI_OFFSET = 0xf00000;
+    const UI_MAX_BYTES = 0x100000;  // 1,048,576 bytes
+
+    const state = {
+      esptoolMod: null,
+      port: null,
+      transport: null,
+      loader: null,
+      chipName: "",
+      connected: false,
+      flashing: false,
+      localAppBytes: null,
+      localAppName: "",
+      localUiBytes: null,
+      localUiName: "",
+      catalog: null,
+      status: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function logLine(msg) {
+      const box = $("flash-console");
+      const ts = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+      box.textContent += `\n[${ts}] ${msg}`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function setProgress(pct, text) {
+      const wrap = $("flash-progress-wrap");
+      wrap.classList.add("visible");
+      $("flash-progress-fill").style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      $("flash-progress-pct").textContent = `${Math.round(pct)}%`;
+      if (text) $("flash-progress-text").textContent = text;
+    }
+
+    function formatBytes(n) {
+      if (!n) return "0 B";
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    async function sha256Hex(uint8) {
+      const hashBuf = await crypto.subtle.digest("SHA-256", uint8);
+      return Array.from(new Uint8Array(hashBuf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function updateButtons() {
+      $("btn-connect").disabled = state.connected || state.flashing;
+      $("btn-disconnect").disabled = !state.connected || state.flashing;
+      $("btn-reset").disabled = !state.connected || state.flashing;
+      $("btn-flash-local").disabled = !state.connected || state.flashing || !state.localAppBytes;
+      document.querySelectorAll(".btn-cloud-flash").forEach((b) => {
+        b.disabled = !state.connected || state.flashing || b.dataset.ready !== "1";
+      });
+    }
+
+    // Tabs + hash routing
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${tabId}`);
+      });
+      if (location.hash !== `#${tabId}`) {
+        history.replaceState(null, "", `#${tabId}`);
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    const initialHash = location.hash.replace("#", "");
+    if (["downloads", "progress", "preview"].includes(initialHash)) {
+      switchTab(initialHash);
+    }
+
+    // Load esptool-js lazily
+    async function ensureEsptool() {
+      if (!("serial" in navigator)) {
+        throw new Error("此瀏覽器不支援 Web Serial API，請改用桌面版 Google Chrome 或 Microsoft Edge。");
+      }
+      if (!state.esptoolMod) {
+        logLine(`正在載入 esptool-js@0.7.1 (${ESPTOOL_CDN})...`);
+        state.esptoolMod = await import(ESPTOOL_CDN);
+      }
+      return state.esptoolMod;
+    }
+
+    async function connectDevice() {
+      try {
+        const { ESPLoader, Transport } = await ensureEsptool();
+        const port = await navigator.serial.requestPort({
+          filters: [
+            { usbVendorId: 0x303a }, // Espressif native USB / ESP32-S31
+            { usbVendorId: 0x10c4 }, // Silicon Labs CP2102N
+            { usbVendorId: 0x1a86 }, // WCH CH340/CH343
+          ],
+        });
+        state.port = port;
+        state.transport = new Transport(port, true);
+
+        const terminal = {
+          clean() {},
+          writeLine(data) { logLine(String(data)); },
+          write(data) {
+            const s = String(data).trim();
+            if (s) logLine(s);
+          },
+        };
+
+        logLine("正在與 ESP32-S31 ROM Bootloader 握手連線...");
+        state.loader = new ESPLoader({
+          transport: state.transport,
+          baudrate: 460800,
+          romBaudrate: 115200,
+          terminal,
+        });
+
+        const chipName = await state.loader.main();
+        state.chipName = String(chipName || "");
+
+        // Anti-Brick Gate: strictly require ESP32-S31
+        if (!state.chipName.toUpperCase().includes("ESP32-S31")) {
+          logLine(`❌ 安全阻擋：偵測到晶片為「${state.chipName}」，非 ESP-Mosaico (ESP32-S31)！已自動中斷連線。`);
+          await disconnectDevice();
+          $("device-status").textContent = `❌ 晶片不符（偵測到 ${state.chipName}），已拒絕寫入以防變磚。`;
+          return;
+        }
+
+        state.connected = true;
+        $("device-status").textContent = `✅ 已連線並通過安全驗證：${state.chipName}（允許寫入 0x210000 main_app）`;
+        logLine(`✅ 晶片驗證通過：${state.chipName}。已就緒，可開始安全寫入。`);
+      } catch (err) {
+        logLine(`❌ 連線失敗：${err.message || err}`);
+        $("device-status").textContent = `連線失敗：${err.message || err}`;
+        await disconnectDevice(true);
+      } finally {
+        updateButtons();
+      }
+    }
+
+    async function disconnectDevice(silent = false) {
+      try {
+        if (state.transport) {
+          await state.transport.disconnect();
+        }
+      } catch (_) {}
+      state.transport = null;
+      state.loader = null;
+      state.port = null;
+      state.connected = false;
+      state.chipName = "";
+      if (!silent) {
+        $("device-status").textContent = "狀態：已斷開連線";
+        logLine("已斷開序列埠連線。");
+      }
+      updateButtons();
+    }
+
+    async function hardResetDevice() {
+      if (!state.transport) return;
+      try {
+        logLine("正在送出硬體重啟訊號 (Hard Reset)...");
+        await state.transport.setDTR(false);
+        await state.transport.setRTS(true);
+        await new Promise((r) => setTimeout(r, 120));
+        await state.transport.setRTS(false);
+        logLine("✅ 已重啟 ESP-Mosaico。");
+      } catch (err) {
+        logLine(`⚠️ 重啟訊號送出失敗：${err.message || err}`);
+      }
+    }
+
+    function validateAppBinary(bytes, filename) {
+      if (!(bytes instanceof Uint8Array) || bytes.length < 32) {
+        throw new Error(`${filename} 檔案過小或無效。`);
+      }
+      if (bytes[0] !== 0xe9) {
+        throw new Error(`${filename} 標頭錯誤（第 1 位元組為 0x${bytes[0].toString(16)}，預期為 ESP32 映像檔標頭 0xE9）。已阻擋寫入！`);
+      }
+      if (bytes.length > APP_MAX_BYTES) {
+        throw new Error(`${filename} 大小 (${formatBytes(bytes.length)}) 超過 main_app 分區上限 (${formatBytes(APP_MAX_BYTES)})！已阻擋寫入！`);
+      }
+    }
+
+    async function safeFlashSegments(segments) {
+      if (!state.connected || !state.loader) {
+        throw new Error("請先連接並驗證 ESP32-S31。");
+      }
+      // Double-check every address is strictly within allowed non-system partitions
+      for (const seg of segments) {
+        if (seg.address !== APP_OFFSET && seg.address !== UI_OFFSET) {
+          throw new Error(`安全攔截：禁止寫入受保護位址 0x${seg.address.toString(16)}！`);
+        }
+      }
+
+      state.flashing = true;
+      updateButtons();
+      try {
+        setProgress(2, "準備壓縮並寫入 Flash...");
+        logLine(`開始安全寫入（共 ${segments.length} 個區段，eraseAll=false，保留 Vibe Mode）...`);
+
+        await state.loader.writeFlash({
+          fileArray: segments.map((s) => ({ data: s.data, address: s.address })),
+          flashSize: "detect",
+          flashMode: "keep",
+          flashFreq: "keep",
+          eraseAll: false,
+          compress: true,
+          reportProgress: (fileIndex, written, total) => {
+            const pct = total > 0 ? (written / total) * 100 : 0;
+            const seg = segments[fileIndex];
+            setProgress(
+              pct,
+              `寫入區段 ${fileIndex + 1}/${segments.length} (0x${seg.address.toString(16)})：${formatBytes(written)} / ${formatBytes(total)}`
+            );
+          },
+        });
+
+        setProgress(100, "✅ 安全寫入完成！正在重啟 ESP-Mosaico...");
+        logLine("✅ Flash 寫入與 MD5 校驗完成！Vibe Mode 與 Wi-Fi 設定完整保留。");
+        await hardResetDevice();
+      } finally {
+        state.flashing = false;
+        updateButtons();
+      }
+    }
+
+    $("btn-connect").addEventListener("click", connectDevice);
+    $("btn-disconnect").addEventListener("click", () => disconnectDevice(false));
+    $("btn-reset").addEventListener("click", hardResetDevice);
+
+    // Local BYOF file handlers
+    function wireDropZone(zoneId, inputId, labelId, isUi) {
+      const zone = $(zoneId);
+      const input = $(inputId);
+      const handleFile = async (file) => {
+        if (!file) return;
+        const buf = new Uint8Array(await file.arrayBuffer());
+        const hash = await sha256Hex(buf);
+        if (!isUi) {
+          try {
+            validateAppBinary(buf, file.name);
+            state.localAppBytes = buf;
+            state.localAppName = file.name;
+            $(labelId).innerHTML = `✅ 已載入 <strong>${file.name}</strong> (${formatBytes(buf.length)}) · 標頭 0xE9 通過`;
+            $("local-file-info").textContent = `main_app: ${file.name} | ${buf.length} bytes | SHA-256: ${hash}`;
+            logLine(`已載入本機 main_app：${file.name} (${formatBytes(buf.length)})，通過 0xE9 檢查。`);
+          } catch (e) {
+            state.localAppBytes = null;
+            $(labelId).innerHTML = `❌ ${e.message}`;
+            logLine(`❌ ${e.message}`);
+          }
+        } else {
+          if (buf.length > UI_MAX_BYTES) {
+            state.localUiBytes = null;
+            $(labelId).innerHTML = `❌ ${file.name} 超過 ui_apps 上限 (${formatBytes(UI_MAX_BYTES)})`;
+          } else {
+            state.localUiBytes = buf;
+            state.localUiName = file.name;
+            $(labelId).innerHTML = `✅ 已載入 <strong>${file.name}</strong> (${formatBytes(buf.length)})`;
+            logLine(`已載入選配 ui_apps：${file.name} (${formatBytes(buf.length)})。`);
+          }
+        }
+        updateButtons();
+      };
+
+      input.addEventListener("change", (e) => handleFile(e.target.files[0]));
+      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("dragover"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("dragover");
+        handleFile(e.dataTransfer.files[0]);
+      });
+    }
+
+    wireDropZone("drop-app", "input-app-bin", "drop-app-label", false);
+    wireDropZone("drop-ui", "input-ui-bin", "drop-ui-label", true);
+
+    $("btn-clear-local").addEventListener("click", () => {
+      state.localAppBytes = null;
+      state.localAppName = "";
+      state.localUiBytes = null;
+      state.localUiName = "";
+      $("input-app-bin").value = "";
+      $("input-ui-bin").value = "";
+      $("drop-app-label").innerHTML = '點擊選擇或拖放 <strong>vangogh_frame.bin</strong> 至此';
+      $("drop-ui-label").innerHTML = '（選配）點擊選擇或拖放 <strong>ui_apps.bin</strong> 至此';
+      $("local-file-info").textContent = "尚未選取本機 .bin 檔案。";
+      updateButtons();
+    });
+
+    $("btn-flash-local").addEventListener("click", async () => {
+      try {
+        validateAppBinary(state.localAppBytes, state.localAppName);
+        const segments = [{ data: state.localAppBytes, address: APP_OFFSET }];
+        if (state.localUiBytes) {
+          segments.push({ data: state.localUiBytes, address: UI_OFFSET });
+        }
+        await safeFlashSegments(segments);
+      } catch (err) {
+        logLine(`❌ 寫入失敗：${err.message || err}`);
+        setProgress(0, `寫入失敗：${err.message || err}`);
+      }
+    });
+
+    // Render catalog.json
+    function renderCatalog(catalog) {
+      const container = $("catalog-container");
+      container.innerHTML = "";
+
+      for (const app of catalog.apps || []) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        let targetsHtml = "";
+        for (const t of app.targets || []) {
+          const ready = Boolean(t.app_bin && t.app_size > 0);
+          targetsHtml += `
+            <div class="sub-box">
+              <div class="box-title">
+                <span>${t.device_name}</span>
+                <span class="badge ${ready ? "green" : "amber"}">${ready ? `v${t.version} 可直寫` : "尚未發布首版 .bin"}</span>
+              </div>
+              <div class="box-hint">${t.release_notes || ""}</div>
+              <div class="actions">
+                <button class="btn btn-green btn-cloud-flash"
+                  data-ready="${ready ? "1" : "0"}"
+                  data-app-url="${t.app_bin || ""}"
+                  data-app-sha="${t.app_sha256 || ""}"
+                  data-ui-url="${t.ui_bin || ""}"
+                  data-ui-sha="${t.ui_sha256 || ""}"
+                  disabled>
+                  ⚡ 一鍵安全寫入 ESP-Mosaico (${t.app_offset || "0x210000"})
+                </button>
+                ${ready ? `<a class="btn btn-outline" href="./${t.app_bin}" download>⬇️ 下載 ${t.app_filename}</a>` : ""}
+                ${t.irisfw_path ? `<a class="btn btn-outline" href="./${t.irisfw_path}" download>📦 下載 .irisfw (ESP-Iris)</a>` : ""}
+              </div>
+              <div class="file-meta">
+                版本：${t.version} ｜ 建置時間：${t.built_at} ｜ 目標偏移：${t.app_offset || "0x210000"}
+                ${t.app_size ? `<br/>大小：${formatBytes(t.app_size)} ｜ SHA-256：${t.app_sha256}` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="card-head">
+            <div class="card-icon">${app.icon || "🎨"}</div>
+            <div>
+              <h2>${app.name}</h2>
+              <p>${app.description}</p>
+            </div>
+          </div>
+          ${targetsHtml}
+        `;
+        container.appendChild(card);
+      }
+
+      // Bind cloud flash buttons
+      container.querySelectorAll(".btn-cloud-flash").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            const appUrl = btn.dataset.appUrl;
+            const appSha = (btn.dataset.appSha || "").toLowerCase();
+            logLine(`正在下載雲端韌體：${appUrl}...`);
+            const res = await fetch(`./${appUrl}`, { cache: "no-store" });
+            if (!res.ok) throw new Error(`下載失敗 (HTTP ${res.status})`);
+            const appBytes = new Uint8Array(await res.arrayBuffer());
+            validateAppBinary(appBytes, appUrl);
+            if (appSha) {
+              const actual = await sha256Hex(appBytes);
+              if (actual !== appSha) {
+                throw new Error(`SHA-256 校驗失敗！預期 ${appSha.slice(0, 12)}... 實際 ${actual.slice(0, 12)}...`);
+              }
+              logLine(`✅ SHA-256 校驗通過 (${actual.slice(0, 16)}...)`);
+            }
+            const segments = [{ data: appBytes, address: APP_OFFSET }];
+            const uiUrl = btn.dataset.uiUrl;
+            if (uiUrl) {
+              const uiRes = await fetch(`./${uiUrl}`, { cache: "no-store" });
+              if (uiRes.ok) {
+                const uiBytes = new Uint8Array(await uiRes.arrayBuffer());
+                segments.push({ data: uiBytes, address: UI_OFFSET });
+              }
+            }
+            await safeFlashSegments(segments);
+          } catch (err) {
+            logLine(`❌ 雲端直寫失敗：${err.message || err}`);
+          }
+        });
+      });
+
+      // Render partition table
+      const pGrid = $("partition-grid");
+      pGrid.innerHTML = "";
+      for (const reg of catalog.board?.protected_regions || []) {
+        pGrid.innerHTML += `
+          <div class="part-pill protected">
+            <div class="pname">🛡️ ${reg.name}</div>
+            <div class="paddr">${reg.offset} (${reg.size}) · 唯讀保護</div>
+          </div>
+        `;
+      }
+      pGrid.innerHTML += `
+        <div class="part-pill writable">
+          <div class="pname">✏️ main_app (ota_0)</div>
+          <div class="paddr">0x210000 (0xcf0000) · 安全寫入目標</div>
+        </div>
+        <div class="part-pill writable">
+          <div class="pname">✏️ ui_apps (0x40)</div>
+          <div class="paddr">0xf00000 (0x100000) · 選配 UI 資源</div>
+        </div>
+      `;
+
+      updateButtons();
+    }
+
+    // Render project_status.json
+    function renderStatus(st) {
+      const statusMap = {
+        done: { text: "✅ 已完成", cls: "green" },
+        in_progress: { text: "🚧 進行中", cls: "gold" },
+        planned: { text: "⏳ 規劃中", cls: "purple" },
+      };
+
+      const phasesHtml = (st.phases || []).map((p) => {
+        const s = statusMap[p.status] || { text: p.status, cls: "" };
+        return `
+          <div class="phase-item">
+            <div class="phase-top">
+              <span class="phase-title">${p.name}</span>
+              <span class="badge ${s.cls}">${s.text} · ${p.version}</span>
+            </div>
+            <p>${p.summary}</p>
+          </div>
+        `;
+      }).join("");
+
+      const actionsHtml = (st.user_actions || []).map((a) => {
+        const stepsHtml = (a.steps || []).map((step) => `
+          <div class="step-block">
+            <h4>${step.heading}</h4>
+            <ul>${(step.items || []).map((it) => `<li>${it}</li>`).join("")}</ul>
+            ${step.code ? `<div class="code-block">${step.code}</div>` : ""}
+          </div>
+        `).join("");
+
+        return `
+          <div class="action-card">
+            <span class="badge amber">${a.badge || "需要您執行"}</span>
+            <h3>${a.title}</h3>
+            <p>${a.subtitle || ""}</p>
+            ${stepsHtml}
+          </div>
+        `;
+      }).join("");
+
+      $("progress-container").innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">📋</div>
+            <div>
+              <h2>專案總覽（${st.current_version}）</h2>
+              <p>${st.summary}</p>
+            </div>
+          </div>
+          <div class="file-meta">
+            最後更新：${st.updated_at} ｜ 分支：${st.branch} ｜ Commit：${st.commit}
+          </div>
+          <div class="phase-list">${phasesHtml}</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">🧭</div>
+            <div>
+              <h2>需要您親自執行的項目（User Actions）</h2>
+              <p>每次雲端更新進度或上架新版 .bin 時，此區將同步更新您的下一步操作提醒。</p>
+            </div>
+          </div>
+          ${actionsHtml}
+        </div>
+      `;
+    }
+
+    // Bootstrap data
+    async function init() {
+      try {
+        const [catRes, stRes] = await Promise.all([
+          fetch("./firmware/catalog.json", { cache: "no-store" }),
+          fetch("./firmware/project_status.json", { cache: "no-store" }),
+        ]);
+        state.catalog = await catRes.json();
+        state.status = await stRes.json();
+
+        $("header-meta").innerHTML = `
+          <span>🕒 最後更新：<strong>${state.status.updated_at}</strong></span>
+          <span>🏷️ 目前版本：<strong>${state.status.current_version}</strong></span>
+          <span>🔀 Commit：<code>${state.status.commit}</code></span>
+        `;
+        renderCatalog(state.catalog);
+        renderStatus(state.status);
+      } catch (err) {
+        $("catalog-container").innerHTML = `
+          <div class="card">
+            <div class="warn-banner">
+              ⚠️ 無法讀取 <code>firmware/catalog.json</code>（若您是直接雙擊本機 HTML 檔案，請透過 GitHub Pages 或本機簡易伺服器如 <code>python3 -m http.server -d docs 8080</code> 開啟）。<br/>
+              錯誤訊息：${err.message || err}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VanGogh-Mosaico-Frame UI 視覺設計確認稿 (480×480 R60)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --gold: #f5c542;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+  header h1 { margin: 0; font-size: 1.55rem; color: var(--gold); }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .controls { display: flex; gap: 10px; align-items: center; }
+  button.toggle {
+    background: #334155;
+    color: #fff;
+    border: 1px solid #475569;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  button.toggle.active { background: #0ea5e9; border-color: #38bdf8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    color: #fff;
+    align-self: flex-start;
+  }
+  .card .sub {
+    margin: 0 0 14px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    align-self: flex-start;
+  }
+  .bezel {
+    width: 320px;
+    height: 320px;
+    background: #020617;
+    padding: 10px;
+    border-radius: 48px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #334155;
+    position: relative;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 38px;
+    overflow: hidden;
+    position: relative;
+  }
+  .r60-guide {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 38px;
+    box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.85);
+    display: none;
+  }
+  .r60-guide::after {
+    content: "R60 安全區內縮線";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #38bdf8;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  body.show-r60 .r60-guide { display: block; }
+  .notes {
+    margin-top: 12px;
+    font-size: 0.83rem;
+    color: #cbd5e1;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .flow-box {
+    margin-top: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .flow-box h2 { margin: 0 0 12px; color: var(--gold); font-size: 1.1rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+  th { background: #0f172a; color: #e2e8f0; }
+</style>
+</head>
+<body class="show-r60">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>VanGogh-Mosaico-Frame — UI 視覺設計確認稿</h1>
+      <p>目標硬體：ESP-Mosaico 480×480 全彩 AMOLED（四角落具 R60 實體圓角）｜設計原則：油畫滿版延伸、資訊避開 R60 圓角</p>
+    </div>
+    <div class="controls">
+      <button id="btnR60" class="toggle active" onclick="toggleR60()">顯示 / 隱藏 R60 安全區參考線</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Screen 1: Weather Gallery -->
+    <div class="card">
+      <h2>模式 1：梵谷氣象畫框（預設主頁）</h2>
+      <p class="sub">依天氣與時段自動切換名畫｜離線時自動降級顯示本機快取畫作</p>
+      <div class="bezel">
+        <div class="screen">
+          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b1d47"/>
+                <stop offset="55%" stop-color="#1d4d8f"/>
+                <stop offset="100%" stop-color="#132a4f"/>
+              </linearGradient>
+            </defs>
+            <!-- Stylized Starry Night backdrop -->
+            <rect width="480" height="480" fill="url(#sky)"/>
+            <path d="M-10 190 Q90 120 190 185 T390 165 T500 180" fill="none" stroke="#60a5fa" stroke-width="26" stroke-linecap="round" opacity="0.55"/>
+            <path d="M10 230 Q120 170 230 220 T460 205" fill="none" stroke="#93c5fd" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+            <circle cx="365" cy="128" r="44" fill="#fde047" opacity="0.22"/>
+            <circle cx="365" cy="128" r="24" fill="#facc15"/>
+            <circle cx="135" cy="120" r="18" fill="#fef08a" opacity="0.35"/>
+            <circle cx="135" cy="120" r="9" fill="#fef9c3"/>
+            <circle cx="245" cy="105" r="13" fill="#fde047" opacity="0.45"/>
+            <!-- Cypress silhouette -->
+            <path d="M72 480 C68 350 96 250 112 165 C124 255 138 355 142 480 Z" fill="#091322"/>
+            <!-- Rolling hills -->
+            <path d="M0 370 Q160 325 310 360 T480 345 L480 480 L0 480 Z" fill="#172554"/>
+
+            <!-- Bottom-center minimal glass pill (R60 safe!) -->
+            <rect x="86" y="388" width="308" height="62" rx="31" fill="#0f172a" fill-opacity="0.72" stroke="#f8fafc" stroke-opacity="0.22"/>
+            <text x="112" y="416" font-size="18" font-weight="bold" fill="#f8fafc">12/15 週二 · 台中</text>
+            <text x="112" y="438" font-size="14" fill="#cbd5e1">星夜 · 降雨機率 20%</text>
+            <text x="368" y="427" text-anchor="end" font-size="28" font-weight="bold" fill="#fde047">21°C</text>
+
+            <!-- Subtle top-center mode dots (R60 safe) -->
+            <circle cx="226" cy="28" r="4" fill="#fde047"/>
+            <circle cx="240" cy="28" r="4" fill="#ffffff" opacity="0.35"/>
+            <circle cx="254" cy="28" r="4" fill="#ffffff" opacity="0.35"/>
+          </svg>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>排版說明：</strong>氣象資訊膠囊置於<strong>底部中段</strong>（<code>x=86..394, y=388..450</code>），完全避開四個 R60 圓角且不遮擋畫作主體。
+      </div>
+    </div>
+
+    <!-- Screen 2: Daily Book & Van Gogh Quote Calendar -->
+    <div class="card">
+      <h2>模式 2：每日一本書＆梵谷語錄日曆</h2>
+      <p class="sub">每日早晨自動刷新｜搭配當日行事曆提醒與書摘語錄</p>
+      <div class="bezel">
+        <div class="screen">
+          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="480" fill="#fbf6ec"/>
+            <!-- Top warm ochre header bar -->
+            <rect x="0" y="0" width="480" height="122" fill="#1e3a5f"/>
+            <text x="240" y="54" text-anchor="middle" font-size="16" fill="#fde68a" letter-spacing="2">DEC · 2026</text>
+            <text x="240" y="102" text-anchor="middle" font-size="44" font-weight="bold" fill="#ffffff">15 星期二</text>
+
+            <!-- Quote card -->
+            <text x="54" y="176" font-size="38" fill="#d97706" font-family="Georgia, serif">“</text>
+            <text x="72" y="206" font-size="22" font-weight="bold" fill="#1e293b">我夢見了畫，然後畫下了夢。</text>
+            <text x="72" y="242" font-size="18" fill="#475569">只要心裡有光，每一頁翻開的</text>
+            <text x="72" y="270" font-size="18" fill="#475569">書本都能遇見懂它的讀者。</text>
+            <text x="414" y="308" text-anchor="end" font-size="15" fill="#92400e">— 文森・梵谷 致西奧書信</text>
+
+            <!-- Divider -->
+            <line x1="68" y1="334" x2="412" y2="334" stroke="#e2d5bc" stroke-width="2"/>
+
+            <!-- Agenda reminder pill -->
+            <rect x="76" y="354" width="328" height="72" rx="14" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="96" y="382" font-size="14" font-weight="bold" fill="#92400e">今日行程提醒</text>
+            <text x="96" y="408" font-size="16" fill="#1e293b">14:00 誠品春季新書提案簡報</text>
+
+            <!-- Mode dots -->
+            <circle cx="226" cy="452" r="4" fill="#1e3a5f" opacity="0.3"/>
+            <circle cx="240" cy="452" r="4" fill="#d97706"/>
+            <circle cx="254" cy="452" r="4" fill="#1e3a5f" opacity="0.3"/>
+          </svg>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>排版說明：</strong>紙本書頁暖米白底色搭配深藍頁首，日期與行程置中對齊，確保視覺清爽易讀。
+      </div>
+    </div>
+
+    <!-- Screen 3: Digital Business Card / Booklist QR -->
+    <div class="card">
+      <h2>模式 3：數位業務名片／書單 QR Code</h2>
+      <p class="sub">按機身 AI 鍵一鍵瞬間切換｜書展與客戶拜訪專用立牌</p>
+      <div class="bezel">
+        <div class="screen">
+          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="480" fill="#111827"/>
+            <!-- Subtle gold accent ring -->
+            <rect x="128" y="106" width="224" height="224" rx="20" fill="#ffffff"/>
+            <!-- Stylized QR matrix -->
+            <rect x="148" y="126" width="48" height="48" fill="#111827"/>
+            <rect x="156" y="134" width="32" height="32" fill="#ffffff"/>
+            <rect x="164" y="142" width="16" height="16" fill="#111827"/>
+
+            <rect x="284" y="126" width="48" height="48" fill="#111827"/>
+            <rect x="292" y="134" width="32" height="32" fill="#ffffff"/>
+            <rect x="300" y="142" width="16" height="16" fill="#111827"/>
+
+            <rect x="148" y="262" width="48" height="48" fill="#111827"/>
+            <rect x="156" y="270" width="32" height="32" fill="#ffffff"/>
+            <rect x="164" y="278" width="16" height="16" fill="#111827"/>
+
+            <rect x="212" y="140" width="18" height="18" fill="#111827"/>
+            <rect x="242" y="140" width="18" height="18" fill="#111827"/>
+            <rect x="212" y="176" width="54" height="18" fill="#111827"/>
+            <rect x="164" y="206" width="36" height="18" fill="#111827"/>
+            <rect x="218" y="206" width="44" height="44" fill="#d97706" rx="6"/>
+            <rect x="278" y="206" width="36" height="18" fill="#111827"/>
+            <rect x="212" y="268" width="36" height="36" fill="#111827"/>
+            <rect x="268" y="268" width="48" height="18" fill="#111827"/>
+            <rect x="286" y="294" width="30" height="16" fill="#111827"/>
+
+            <!-- Header & Footer inside R60 safe area -->
+            <text x="240" y="64" text-anchor="middle" font-size="22" font-weight="bold" fill="#fde047">本月精選書單 &amp; LINE 名片</text>
+            <text x="240" y="90" text-anchor="middle" font-size="14" fill="#94a3b8">歡迎掃描洽談團購與新書合作</text>
+
+            <text x="240" y="368" text-anchor="middle" font-size="21" font-weight="bold" fill="#ffffff">林小梵｜圖書業務代表</text>
+            <text x="240" y="396" text-anchor="middle" font-size="15" fill="#cbd5e1">點擊螢幕切換：LINE 名片 / 本月書單</text>
+
+            <circle cx="226" cy="442" r="4" fill="#ffffff" opacity="0.35"/>
+            <circle cx="240" cy="442" r="4" fill="#ffffff" opacity="0.35"/>
+            <circle cx="254" cy="442" r="4" fill="#fde047"/>
+          </svg>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>排版說明：</strong>白底高對比 QR Code 置中（224×224px），在書展燈光下手機距離 30cm 也能秒掃。
+      </div>
+    </div>
+
+    <!-- Screen 4: Christmas Easter Egg -->
+    <div class="card">
+      <h2>模式 4：聖誕節限定開機彩蛋 (12/25)</h2>
+      <p class="sub">RTC 判斷 12 月 25 日或首次配網完成時優先觸發</p>
+      <div class="bezel">
+        <div class="screen">
+          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="xmas" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#1e3a8a"/>
+                <stop offset="100%" stop-color="#09142b"/>
+              </radialGradient>
+            </defs>
+            <rect width="480" height="480" fill="url(#xmas)"/>
+            <!-- Golden stars -->
+            <circle cx="240" cy="110" r="34" fill="#fde047" opacity="0.2"/>
+            <polygon points="240,86 247,104 266,104 251,115 256,133 240,122 224,133 229,115 214,104 233,104" fill="#fde047"/>
+            <!-- Stylized Van Gogh Cypress Christmas Tree -->
+            <polygon points="240,136 168,265 312,265" fill="#14532d"/>
+            <polygon points="240,185 152,320 328,320" fill="#166534"/>
+            <circle cx="215" cy="230" r="7" fill="#ef4444"/>
+            <circle cx="268" cy="245" r="7" fill="#facc15"/>
+            <circle cx="200" cy="292" r="8" fill="#38bdf8"/>
+            <circle cx="255" cy="296" r="8" fill="#ef4444"/>
+            <!-- Snow dots -->
+            <circle cx="110" cy="150" r="4" fill="#ffffff" opacity="0.7"/>
+            <circle cx="370" cy="170" r="5" fill="#ffffff" opacity="0.7"/>
+            <circle cx="130" cy="260" r="3" fill="#ffffff" opacity="0.6"/>
+            <circle cx="355" cy="275" r="4" fill="#ffffff" opacity="0.6"/>
+            <!-- Greeting banner -->
+            <text x="240" y="378" text-anchor="middle" font-size="30" font-weight="bold" fill="#fde047" font-family="Georgia, serif">Merry Christmas</text>
+            <text x="240" y="410" text-anchor="middle" font-size="16" fill="#e2e8f0">願星夜與好書，陪你走過每一個日常</text>
+          </svg>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>觸發條件：</strong>系統時間為 12/25 或首次完成 Captive Portal 配網後自動顯示，點擊任意處或隔日後自動切回日常模式。
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-box">
+    <h2>按鍵與觸控互動規格（Loop 1 確認基準）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>操作方式</th>
+          <th>觸發動作</th>
+          <th>系統回應與狀態切換</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>短按 AI 實體按鍵</strong></td>
+          <td>一鍵切換工作模式</td>
+          <td>在「梵谷氣象畫框」↔「數位業務名片／QR Code」之間瞬間切換（若正在待機則直接喚醒並顯示目標頁）。</td>
+        </tr>
+        <tr>
+          <td><strong>長按 AI 按鍵（≥ 5 秒）</strong></td>
+          <td>重設／開啟配網模式</td>
+          <td>啟動 <code>VanGogh-Frame</code> Wi-Fi 熱點與 Captive Portal 網頁，螢幕顯示配網引導 QR Code。</td>
+        </tr>
+        <tr>
+          <td><strong>觸控左右滑動</strong></td>
+          <td>瀏覽三大常駐模式</td>
+          <td>循環切換：模式 1（氣象畫框）⇄ 模式 2（書香語錄日曆）⇄ 模式 3（數位名片 QR）。</td>
+        </tr>
+        <tr>
+          <td><strong>待機喚醒（拔線電池模式）</strong></td>
+          <td>短按按鍵或輕觸螢幕</td>
+          <td>點亮 AMOLED 並恢復上次畫面，無操作達設定秒數後自動淡出熄屏以延長電池續航。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleR60() {
+  document.body.classList.toggle('show-r60');
+  document.getElementById('btnR60').classList.toggle('active');
+}
+</script>
+</body>
+</html>
