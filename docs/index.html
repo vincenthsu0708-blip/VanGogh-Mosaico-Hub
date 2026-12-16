@@ -442,7 +442,7 @@
     <section id="tab-downloads" class="tab-panel active">
       <div class="safety-banner">
         <strong>🛡️ ESP-Mosaico 防變磚安全保護已啟用：</strong>
-        本頁使用 <code>esptool-js@0.7.1</code> 原生支援 <strong>ESP32-S31</strong>，寫入前會強制核對晶片型號與 <code>0xE9</code> 標頭，並鎖定 <code>eraseAll: false</code> 僅寫入 <code>main_app (0x210000)</code>（及選配 <code>ui_apps (0xf00000)</code>）。<strong>絕不覆寫 Bootloader、分區表、Vibe Mode (0x20000)、sysmeta Wi-Fi 設定與 NVS。</strong>
+        本頁使用 <code>esptool-js@0.7.1</code> 原生支援 <strong>ESP32-S31</strong>，寫入前會強制核對晶片型號、<code>0xAA 0x50</code> 合規分區表與 <code>0xE9</code> 映像標頭，並鎖定 <code>eraseAll: false</code> 僅寫入 <code>partition-table (0x8000)</code>、<code>main_app (0x210000)</code> 與 <code>ui_apps (0xf00000)</code>。<strong>絕不覆寫 Bootloader、otadata、Vibe Mode (0x20000)、sysmeta Wi-Fi 設定與 NVS。</strong>
       </div>
 
       <!-- Device Connection + Safe Flasher Workbench -->
@@ -459,6 +459,7 @@
           <button id="btn-connect" class="btn btn-primary">🔌 1. 連接並驗證 ESP32-S31</button>
           <button id="btn-disconnect" class="btn btn-outline" disabled>⏏️ 斷開連線</button>
           <button id="btn-reset" class="btn btn-outline" disabled>🔄 重啟裝置離開下載模式</button>
+          <button id="btn-monitor" class="btn btn-outline">📟 監看開機 Log (115200)</button>
         </div>
 
         <div id="device-status" class="file-meta">狀態：尚未連接裝置（等待選擇序列埠）</div>
@@ -576,6 +577,8 @@
 
   <script type="module">
     const ESPTOOL_CDN = "https://unpkg.com/esptool-js@0.7.1/bundle.js";
+    const PT_OFFSET = 0x8000;
+    const PT_MAX_BYTES = 4096;      // 4 KiB partition table sector
     const APP_OFFSET = 0x210000;
     const APP_MAX_BYTES = 0xcf0000; // 13,565,952 bytes
     const UI_OFFSET = 0xf00000;
@@ -589,6 +592,9 @@
       chipName: "",
       connected: false,
       flashing: false,
+      monitoring: false,
+      monitorPort: null,
+      monitorReader: null,
       localAppBytes: null,
       localAppName: "",
       localUiBytes: null,
@@ -769,13 +775,22 @@
       }
     }
 
+    function validatePartitionTable(bytes, filename) {
+      if (!(bytes instanceof Uint8Array) || bytes.length < 32 || bytes.length > PT_MAX_BYTES) {
+        throw new Error(`${filename} 分區表大小異常（${bytes ? bytes.length : 0} bytes）。`);
+      }
+      if (bytes[0] !== 0xaa || bytes[1] !== 0x50) {
+        throw new Error(`${filename} 非合法 ESP32 分區表標頭（預期 0xAA 0x50）。已阻擋寫入！`);
+      }
+    }
+
     async function safeFlashSegments(segments) {
       if (!state.connected || !state.loader) {
         throw new Error("請先連接並驗證 ESP32-S31。");
       }
-      // Double-check every address is strictly within allowed non-system partitions
+      // Double-check every address is strictly within allowed System Update partitions
       for (const seg of segments) {
-        if (seg.address !== APP_OFFSET && seg.address !== UI_OFFSET) {
+        if (seg.address !== PT_OFFSET && seg.address !== APP_OFFSET && seg.address !== UI_OFFSET) {
           throw new Error(`安全攔截：禁止寫入受保護位址 0x${seg.address.toString(16)}！`);
         }
       }
@@ -784,7 +799,7 @@
       updateButtons();
       try {
         setProgress(2, "準備壓縮並寫入 Flash...");
-        logLine(`開始安全寫入（共 ${segments.length} 個區段，eraseAll=false，保留 Vibe Mode）...`);
+        logLine(`開始安全寫入（共 ${segments.length} 個區段，eraseAll=false，保留 Vibe Mode 與 Wi-Fi）...`);
 
         await state.loader.writeFlash({
           fileArray: segments.map((s) => ({ data: s.data, address: s.address })),
@@ -803,18 +818,79 @@
           },
         });
 
-        setProgress(100, "✅ 安全寫入完成！正在重啟 ESP-Mosaico...");
-        logLine("✅ Flash 寫入與 MD5 校驗完成！Vibe Mode 與 Wi-Fi 設定完整保留。");
+        setProgress(100, "✅ 安全寫入完成！請拔插 Type-C 或短按 Reset 鍵重啟。");
+        logLine("✅ Flash 寫入與 MD5 校驗完成！Vibe Mode (0x20000) 與 Wi-Fi 設定完整保留。");
         await hardResetDevice();
+        await disconnectDevice(true);
+        $("device-status").textContent = "✅ 寫入完成並已自動斷開序列埠！若螢幕未自動亮起，請拔插 Type-C 或短按機身 Reset 鍵（勿按 Boot）。";
+        logLine("💡 提示：ESP32-S31 原生 USB 離開 ROM 下載模式時，若未自動重啟，請拔插 Type-C 或短按 Reset 鍵（不要按 Boot）。");
       } finally {
         state.flashing = false;
         updateButtons();
       }
     }
 
+    async function toggleSerialMonitor() {
+      const btn = $("btn-monitor");
+      if (state.monitoring) {
+        state.monitoring = false;
+        try { if (state.monitorReader) await state.monitorReader.cancel(); } catch (_) {}
+        try { if (state.monitorPort) await state.monitorPort.close(); } catch (_) {}
+        state.monitorReader = null;
+        state.monitorPort = null;
+        btn.textContent = "📟 監看開機 Log (115200)";
+        logLine("已停止監看開機 Serial Log。");
+        return;
+      }
+      if (state.connected) {
+        await disconnectDevice(true);
+      }
+      if (!("serial" in navigator)) {
+        logLine("❌ 此瀏覽器不支援 Web Serial API。");
+        return;
+      }
+      try {
+        const port = await navigator.serial.requestPort({
+          filters: [
+            { usbVendorId: 0x303a },
+            { usbVendorId: 0x10c4 },
+            { usbVendorId: 0x1a86 },
+          ],
+        });
+        await port.open({ baudRate: 115200 });
+        state.monitorPort = port;
+        state.monitoring = true;
+        btn.textContent = "⏹️ 停止監看 Log";
+        logLine("📟 開始監看 115200 Serial Log（可按一下機身 Reset 鍵觀察完整開機流程）...");
+        const decoder = new TextDecoderStream();
+        port.readable.pipeTo(decoder.writable).catch(() => {});
+        const reader = decoder.readable.getReader();
+        state.monitorReader = reader;
+        let buf = "";
+        while (state.monitoring) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) {
+            buf += value;
+            const lines = buf.split(/\r?\n/);
+            buf = lines.pop() || "";
+            for (const line of lines) {
+              if (line.trim()) logLine(`[UART] ${line}`);
+            }
+          }
+        }
+      } catch (err) {
+        logLine(`⚠️ Serial Monitor 結束：${err.message || err}`);
+      } finally {
+        state.monitoring = false;
+        btn.textContent = "📟 監看開機 Log (115200)";
+      }
+    }
+
     $("btn-connect").addEventListener("click", connectDevice);
     $("btn-disconnect").addEventListener("click", () => disconnectDevice(false));
     $("btn-reset").addEventListener("click", hardResetDevice);
+    $("btn-monitor").addEventListener("click", toggleSerialMonitor);
 
     // Local BYOF file handlers
     function wireDropZone(zoneId, inputId, labelId, isUi) {
@@ -913,18 +989,20 @@
               <div class="actions">
                 <button class="btn btn-green btn-cloud-flash"
                   data-ready="${ready ? "1" : "0"}"
+                  data-pt-url="${t.pt_bin || ""}"
+                  data-pt-sha="${t.pt_sha256 || ""}"
                   data-app-url="${t.app_bin || ""}"
                   data-app-sha="${t.app_sha256 || ""}"
                   data-ui-url="${t.ui_bin || ""}"
                   data-ui-sha="${t.ui_sha256 || ""}"
                   disabled>
-                  ⚡ 一鍵安全寫入 ESP-Mosaico (${t.app_offset || "0x210000"})
+                  ⚡ 一鍵安全寫入 ESP-Mosaico (0x8000 + 0x210000 + 0xf00000)
                 </button>
                 ${ready ? `<a class="btn btn-outline" href="./${t.app_bin}" download>⬇️ 下載 ${t.app_filename}</a>` : ""}
                 ${t.irisfw_path ? `<a class="btn btn-outline" href="./${t.irisfw_path}" download>📦 下載 .irisfw (ESP-Iris)</a>` : ""}
               </div>
               <div class="file-meta">
-                版本：${t.version} ｜ 建置時間：${t.built_at} ｜ 目標偏移：${t.app_offset || "0x210000"}
+                版本：${t.version} ｜ 建置時間：${t.built_at} ｜ 目標偏移：0x8000 / ${t.app_offset || "0x210000"} / ${t.ui_offset || "0xf00000"}
                 ${t.app_size ? `<br/>大小：${formatBytes(t.app_size)} ｜ SHA-256：${t.app_sha256}` : ""}
               </div>
             </div>
@@ -948,6 +1026,26 @@
       container.querySelectorAll(".btn-cloud-flash").forEach((btn) => {
         btn.addEventListener("click", async () => {
           try {
+            const segments = [];
+
+            const ptUrl = btn.dataset.ptUrl;
+            const ptSha = (btn.dataset.ptSha || "").toLowerCase();
+            if (ptUrl) {
+              logLine(`正在下載合規分區表：${ptUrl}...`);
+              const ptRes = await fetch(`./${ptUrl}`, { cache: "no-store" });
+              if (!ptRes.ok) throw new Error(`分區表下載失敗 (HTTP ${ptRes.status})`);
+              const ptBytes = new Uint8Array(await ptRes.arrayBuffer());
+              validatePartitionTable(ptBytes, ptUrl);
+              if (ptSha) {
+                const actualPt = await sha256Hex(ptBytes);
+                if (actualPt !== ptSha) {
+                  throw new Error(`分區表 SHA-256 校驗失敗！`);
+                }
+              }
+              logLine(`✅ 分區表 0xAA 0x50 與 SHA-256 校驗通過 (${ptBytes.length} bytes)`);
+              segments.push({ data: ptBytes, address: PT_OFFSET });
+            }
+
             const appUrl = btn.dataset.appUrl;
             const appSha = (btn.dataset.appSha || "").toLowerCase();
             logLine(`正在下載雲端韌體：${appUrl}...`);
@@ -960,16 +1058,25 @@
               if (actual !== appSha) {
                 throw new Error(`SHA-256 校驗失敗！預期 ${appSha.slice(0, 12)}... 實際 ${actual.slice(0, 12)}...`);
               }
-              logLine(`✅ SHA-256 校驗通過 (${actual.slice(0, 16)}...)`);
+              logLine(`✅ 主程式 SHA-256 校驗通過 (${actual.slice(0, 16)}...)`);
             }
-            const segments = [{ data: appBytes, address: APP_OFFSET }];
+            segments.push({ data: appBytes, address: APP_OFFSET });
+
             const uiUrl = btn.dataset.uiUrl;
+            const uiSha = (btn.dataset.uiSha || "").toLowerCase();
             if (uiUrl) {
+              logLine(`正在下載 UI 資源包：${uiUrl}...`);
               const uiRes = await fetch(`./${uiUrl}`, { cache: "no-store" });
-              if (uiRes.ok) {
-                const uiBytes = new Uint8Array(await uiRes.arrayBuffer());
-                segments.push({ data: uiBytes, address: UI_OFFSET });
+              if (!uiRes.ok) throw new Error(`UI 資源包下載失敗 (HTTP ${uiRes.status})`);
+              const uiBytes = new Uint8Array(await uiRes.arrayBuffer());
+              if (uiSha) {
+                const actualUi = await sha256Hex(uiBytes);
+                if (actualUi !== uiSha) {
+                  throw new Error(`UI 資源包 SHA-256 校驗失敗！`);
+                }
               }
+              logLine(`✅ UI 資源包 SHA-256 校驗通過 (${formatBytes(uiBytes.length)})`);
+              segments.push({ data: uiBytes, address: UI_OFFSET });
             }
             await safeFlashSegments(segments);
           } catch (err) {
@@ -991,12 +1098,16 @@
       }
       pGrid.innerHTML += `
         <div class="part-pill writable">
+          <div class="pname">✏️ partition_table (合規)</div>
+          <div class="paddr">0x8000 (0x1000) · 註冊 ui_apps</div>
+        </div>
+        <div class="part-pill writable">
           <div class="pname">✏️ main_app (ota_0)</div>
           <div class="paddr">0x210000 (0xcf0000) · 安全寫入目標</div>
         </div>
         <div class="part-pill writable">
           <div class="pname">✏️ ui_apps (0x40)</div>
-          <div class="paddr">0xf00000 (0x100000) · 選配 UI 資源</div>
+          <div class="paddr">0xf00000 (0x100000) · GSP UI 資源</div>
         </div>
       `;
 

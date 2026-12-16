@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-15 22:25 UTC+8",
+  "updated_at": "2026-12-16 09:12 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
   "commit": "eab70b2",
-  "current_version": "0.3.0",
-  "summary": "Phase 3 已完成！5 大 C 模組已串接至 4 模式梵谷 ESP-GSP 480×480 畫面，通過無頭 GSP 模擬器驗證，並已於雲端編譯產出首版 vangogh_frame.bin（1.5 MB）與 ui_apps.bin（220 KB）上架至本頁，現在即可用 Chrome / Edge 直接安全寫入 ESP-Mosaico！",
+  "current_version": "0.3.1",
+  "summary": "已修正首版從出廠分區直寫時缺少 ui_apps 分區表條目導致黑屏的問題（v0.3.1）；現已於網頁一鍵寫入補上合規 partition-table.bin (0x8000) 與瀏覽器 Serial Log 監看功能。",
   "phases": [
     {
       "id": "phase0",
