@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16 09:36 UTC+8",
+  "updated_at": "2026-12-16 09:58 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
   "commit": "eab70b2",
-  "current_version": "0.3.2",
-  "summary": "已通過實機開機與觸控驗證！v0.3.2 已修正 Vibe Mode 顯示版號為 v0.3.2，並全面升級為 6 幅 480×480 真實梵谷油畫原圖＋半透明美術館資訊牌。",
+  "current_version": "0.4.0",
+  "summary": "v0.4.0 已上架！全面升級為繁體中文介面、自動 Wi-Fi 連線與 IP 定位、Open-Meteo 即時氣溫與換畫，點擊頂部地點氣溫 Bar 即可檢視紫外線 (UV)、空氣品質 (AQI/PM2.5) 與一週天氣預報。",
   "phases": [
     {
       "id": "phase0",
