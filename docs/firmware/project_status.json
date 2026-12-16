@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16 12:19 UTC+8",
+  "updated_at": "2026-12-16 14:24 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "feat/phase3-gsp-ui",
-  "commit": "v0.7.0",
-  "current_version": "0.7.0",
-  "summary": "v0.7.0（Phase D 送禮直覺體驗升級）已上架！新增設定頁即時電量與首頁現代感低電量浮動膠囊、首頁 AQI 同框顯示與離線純淨隱藏（沒網路不顯示氣溫與 AQI），以及設定頁內建「Wi-Fi 網路」一鍵設定入口。",
+  "commit": "v0.8.0",
+  "current_version": "0.8.0",
+  "summary": "v0.8.0（Phase E 聖誕彩蛋、天氣圖示預報與 App 內掃碼配網）已上架！新增長按語錄 3 秒《聖誕星夜》限定彩蛋、離線語錄自動垂直置中、一週預報天氣圖示＋動態溫差條，以及 App 內 QR Code 手機掃碼 Wi-Fi 配網與記憶自動連線。",
   "phases": [
     {
       "id": "phase0",
@@ -50,59 +50,66 @@
     },
     {
       "id": "phaseE",
-      "name": "Phase E｜手機掃碼設定中心與自訂 LINE 名片 QR Code（SPI NAND）",
-      "status": "pending",
-      "version": "v0.8.0-plan",
-      "summary": "畫框內建短暫熱點＋手機掃碼網頁，30 秒貼上 LINE 連結或上傳行動條碼截圖存進 /nand，一鍵展示專屬業務名片。"
+      "name": "Phase E｜長按聖誕彩蛋、離線置中語錄、一週天氣圖示預報與 App 內 Wi-Fi 配網",
+      "status": "done",
+      "version": "v0.8.0",
+      "summary": "長按語錄 3 秒顯示《聖誕星夜》＋「我夢見了畫，然後畫下了夢。」；離線語錄自動置中；一週預報改版為星期＋天氣圖示＋降雨率＋溫差長條；設定頁內建 SoftAP QR Code 手機掃碼配網與 NVS 記憶自動連線。"
     },
     {
       "id": "phaseF",
-      "name": "Phase F｜Google / Apple 行事曆即時同步與 I2S 喇叭＋震動提醒",
+      "name": "Phase F｜手機掃碼自訂 LINE 名片 QR Code（重用熱點網頁＋SPI NAND）",
       "status": "pending",
       "version": "v0.9.0-plan",
-      "summary": "串接 .ics 行事曆訂閱，支援今日下一行程顯示、行程異動／到點溫和雙音提示音與震動提醒（含夜間勿擾）。"
+      "summary": "延伸現有手機掃碼設定頁，30 秒貼上 LINE 連結或上傳行動條碼存進 /nand，一鍵展示專屬業務名片。"
+    },
+    {
+      "id": "phaseG",
+      "name": "Phase G｜Google / Apple 行事曆即時同步與 I2S 喇叭＋震動提醒",
+      "status": "pending",
+      "version": "v0.10.0-plan",
+      "summary": "串接 .ics 行事曆訂閱，支援今日下一行程顯示、行程異動／到點透過 Mosaico I2S 喇叭與震動馬達溫和提醒（含夜間勿擾）。"
     }
   ],
   "user_actions": [
     {
-      "id": "action_flash_v070",
+      "id": "action_flash_v080",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.7.0 Phase D 實機驗收",
-      "title": "1. 網頁一鍵安全寫入 v0.7.0 並驗證電量、首頁 AQI／離線純淨模式與設定頁 Wi-Fi",
-      "subtitle": "v0.7.0 已通過 ESP32-S31 編譯、0xE9 校驗與 480×480 模擬器驗證，寫入時完整保留 Vibe Mode 與既定 Wi-Fi。",
+      "badge": "需要您執行・v0.8.0 Phase E 實機驗收",
+      "title": "1. 網頁一鍵安全寫入 v0.8.0 並驗證四大新功能",
+      "subtitle": "v0.8.0 已通過 ESP32-S31 編譯、0xE9 校驗、零缺字檢查與模擬器驗證，安全寫入不清除 Vibe Mode。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
             "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），切至「📦 韌體下載與網頁直寫」分頁。",
-            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.7.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.8.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
           ]
         },
         {
-          "heading": "Phase D 四大功能實機測試清單",
+          "heading": "v0.8.0 四大新功能實機測試清單",
           "items": [
-            "離線純淨模式：開機尚未連上 Wi-Fi 前（或移至無網路環境），確認首頁完全不顯示 `--°` 與 AQI，呈現純淨梵谷油畫＋語錄。",
-            "首頁 AQI 同框顯示：連上 Wi-Fi 同步完成後，確認氣溫（76px）正下方出現「AQI xx · 良好／普通」，點擊仍可展開 UV／AQI／7 天預報。",
-            "設定頁電量與低電量膠囊：輕觸畫面 → 右上角「設定」，確認右上角顯示即時電量（如「電量 86% · 充電中」）；若拔線放電至 ≤20%，首頁底部將浮出珊瑚橘框「電量 xx% · 請充電」膠囊，插回 Type-C 立即消失。",
-            "設定頁 Wi-Fi 入口：在設定頁第 1 列看到「Wi-Fi 網路（已連線 · 重設／未連線 · 點此設定）」，點擊後確認畫面顯示「前往設定中...」並自動進入 Vibe Mode Wi-Fi 設定頁。"
+            "離線語錄置中：開機連上網路前（或無 Wi-Fi 時），確認首頁無氣溫/AQI，且語錄自動位於畫面垂直正中央；連上網路取得氣溫後自動移回下方。",
+            "長按語錄 3 秒聖誕彩蛋：在首頁手指按住語錄區持續 3 秒不放，確認畫面切換為 12/25 限定《聖誕星夜》並顯示「我夢見了畫，然後畫下了夢。」；輕觸畫面或 30 秒後恢復原畫。",
+            "一週預報天氣圖示與溫差條：點擊首頁氣溫／AQI 區塊，確認 7 天列表顯示「今天／週X ＋ 日期 ＋ 天氣圖示 ＋ 降雨% ＋ 最低溫 ＋ 動態金色溫差條 ＋ 最高溫」。",
+            "App 內 Wi-Fi 掃碼配網與記憶：進入設定頁 → 點「Wi-Fi 網路」→ 用手機相機掃描畫面 QR Code 連上 VanGogh-XXXX 熱點 → 在彈出的中文網頁選 Wi-Fi 並輸入密碼（可順便測試輸錯密碼重試）→ 成功後自動返回首頁並更新天氣；重新開機確認自動連上已記憶的 Wi-Fi。"
           ]
         }
       ]
     },
     {
-      "id": "action_confirm_phaseE_F",
+      "id": "action_next_phaseF_G",
       "priority": "medium",
       "status": "pending",
-      "badge": "下一步確認・Phase E / F",
-      "title": "2. 確認 v0.7.0 實機滿意後，啟動 Phase E（手機自訂 LINE 名片）或 Phase F（行事曆聲音提醒）",
-      "subtitle": "若希望先做行事曆同步，可一併告知她平常使用 Google 日曆或 Apple iCloud 行事曆。",
+      "badge": "下一步確認・Phase F / G",
+      "title": "2. 確認 v0.8.0 滿意後，啟動 Phase F（自訂 LINE 名片）或 Phase G（行事曆聲音提醒）",
+      "subtitle": "現在 App 已內建手機掃碼熱點與網頁入口，Phase F 可直接無縫擴充 LINE 名片上傳！",
       "steps": [
         {
           "heading": "下一階段選項",
           "items": [
-            "Phase E（v0.8.0）：手機掃碼開啟極簡網頁，30 秒自行上傳／產生 LINE 名片 QR Code 存進 SPI NAND。",
-            "Phase F（v0.9.0）：串接 Google / Apple .ics 行事曆，行程更新或到點透過 Mosaico I2S 喇叭播放溫和提示音＋震動提醒。"
+            "Phase F（v0.9.0）：在手機掃碼網頁新增「LINE 名片 QR Code」設定，直接產生並存入 SPI NAND。",
+            "Phase G（v0.10.0）：串接 Google / Apple .ics 行事曆，透過 I2S 喇叭＋震動馬達即時提醒。"
           ]
         }
       ]
