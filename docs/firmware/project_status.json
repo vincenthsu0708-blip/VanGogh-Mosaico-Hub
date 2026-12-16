@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16 09:58 UTC+8",
+  "updated_at": "2026-12-16 10:35 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
   "commit": "eab70b2",
   "current_version": "0.4.0",
-  "summary": "v0.4.0 已上架！全面升級為繁體中文介面、自動 Wi-Fi 連線與 IP 定位、Open-Meteo 即時氣溫與換畫，點擊頂部地點氣溫 Bar 即可檢視紫外線 (UV)、空氣品質 (AQI/PM2.5) 與一週天氣預報。",
+  "summary": "Phase A 完成：已重新比對全系列 20 幅梵谷畫作並替換 5 幅錯圖（12 日落時的播種者、13 朗盧橋、15 聖瑪莉海灘的漁船、16 盛開的桃花、19 黃皮小說靜物），全數 20/20 圖文 100% 吻合並同步更新至線上畫廊預覽頁！下一步將進入 Phase B（Van Gogh Museum 美學純淨畫框＋輕觸 HUD＋畫上語錄）。",
   "phases": [
     {
       "id": "phase0",
