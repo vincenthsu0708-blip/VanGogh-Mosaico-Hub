@@ -1,112 +1,108 @@
 {
-  "updated_at": "2026-12-16 11:43 UTC+8",
+  "updated_at": "2026-12-16 12:19 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "feat/phase3-gsp-ui",
-  "commit": "v0.6.0",
-  "current_version": "0.6.0",
-  "summary": "v0.6.0（Phase A + B + C 全數完工）已上架！全介面字體放大（76px 待機氣溫、22px 語錄與定位）、Van Gogh Museum 美術館極簡風格、30 句中英隨機語錄，並補齊 6 項 NVS 持久化設定（亮度預設 70%、中英切換、無接 USB 30 秒電池休眠、天氣連動／輪播互斥反灰、語錄更新頻率）。",
+  "commit": "v0.7.0",
+  "current_version": "0.7.0",
+  "summary": "v0.7.0（Phase D 送禮直覺體驗升級）已上架！新增設定頁即時電量與首頁現代感低電量浮動膠囊、首頁 AQI 同框顯示與離線純淨隱藏（沒網路不顯示氣溫與 AQI），以及設定頁內建「Wi-Fi 網路」一鍵設定入口。",
   "phases": [
     {
       "id": "phase0",
       "name": "Phase 0｜環境對齊與官方工作區建立",
       "status": "done",
       "version": "v0.1.0",
-      "summary": "鎖定 esp-mosaico-vibe (ecaaed5)、esp-mosaico-utils (180e78f8)、esp-mosaico-bsp (6077c569) 與 ESP-IDF 6.2 (esp32s31)，確認保留 Vibe Mode 恢復契約。"
+      "summary": "鎖定 esp-mosaico-vibe、esp-mosaico-utils、esp-mosaico-bsp 與 ESP-IDF 6.2 (esp32s31)，完整保留 Vibe Mode 恢復契約。"
     },
     {
       "id": "phase1",
-      "name": "Phase 1｜五大 C 模組骨架與 20 幅梵谷畫作",
-      "status": "done",
-      "version": "v0.1.0",
-      "summary": "完成 vg_display_hal / vg_portal / vg_weather / vg_calendar / vg_power 模組骨架、480×480 R60 UI 設計稿與 20 幅 480×480 梵谷畫作預處理。"
-    },
-    {
-      "id": "phase2",
-      "name": "Phase 2｜獨立公開 Hub 與 ESP32-S31 網頁安全直寫中心",
-      "status": "done",
-      "version": "v0.2.0",
-      "summary": "建立公開倉庫 VanGogh-Mosaico-Hub 與 GitHub Pages，整合 esptool-js@0.7.1（鎖定 0x8000 / 0x210000 / 0xf00000 保護 Vibe Mode 與 Wi-Fi）、即時 Serial Monitor、進度頁與畫作／語錄預覽。"
-    },
-    {
-      "id": "phase3",
-      "name": "Phase 3｜實機 Wi-Fi 定位、即時氣象／UV／AQI／一週預報",
+      "name": "Phase 1–3｜核心架構、公開 Hub 安全直寫與實機氣象同步",
       "status": "done",
       "version": "v0.4.0",
-      "summary": "通過 ESP-Mosaico 實機燒錄驗證：自動讀取 Vibe Mode 共享 Wi-Fi、IP 自動定位、Open-Meteo 即時氣溫與天氣、點擊開啟紫外線／空氣品質與 7 天預報，並載入真實梵谷油畫。"
+      "summary": "建立獨立公開 Hub（esptool-js@0.7.1 原生 ESP32-S31 安全寫入與 Serial Monitor），並完成實機 Wi-Fi 共享連線、IP 定位、Open-Meteo 氣溫／UV／AQI／7 天預報。"
     },
     {
       "id": "phaseA",
       "name": "Phase A｜20 幅梵谷名畫全數視覺校對與錯圖修正",
       "status": "done",
       "version": "v0.4.1",
-      "summary": "完成全系列 20 幅畫作目視審查，替換 5 幅 Wikimedia 錯圖（#12 烏鴉群飛的麥田、#13 朗盧橋、#15 夜間露天咖啡座、#16 盛開的桃花、#19 奧維爾教堂）並同步更新線上畫廊頁。"
+      "summary": "目視審查 20 幅畫作，替換 5 幅錯圖並同步更新線上畫廊頁。"
     },
     {
       "id": "phaseB",
-      "name": "Phase B｜Van Gogh Museum 美術館極簡風格、無框待機字體與 30 句雙語語錄",
+      "name": "Phase B｜Van Gogh Museum 風格、無框待機字體與 30 句雙語語錄",
       "status": "done",
       "version": "v0.5.1",
-      "summary": "導入梵谷博物館視覺規範（#FFCE00 / #141414 / #F7F5EE）、iPhone 待機畫面無框置中超大氣溫、輕觸浮出 6 秒自動隱藏 HUD、兩行展覽畫名標籤、30 句畫上外陰影隨機語錄與線上語錄預覽頁。"
+      "summary": "導入梵谷博物館視覺規範、iPhone 待機畫面無框置中氣溫、輕觸浮出 HUD、兩行展覽畫名標籤與 30 句畫上外陰影隨機語錄。"
     },
     {
       "id": "phaseC",
-      "name": "Phase C｜全介面字體放大、完整 6 項設定頁與 NVS 持久化",
+      "name": "Phase C｜全介面字體放大、6 項設定頁與 NVS 持久化",
       "status": "done",
       "version": "v0.6.0",
-      "summary": "全面放大字體（76px 氣溫／22px 定位與語錄／18px 標籤與設定），完成亮度 70% 硬體調光、中英切換、BQ27220 無接 USB 休眠、天氣連動／輪播互斥反灰、語錄頻率與獨立 vg_prefs NVS 儲存。"
+      "summary": "全面放大字體（76px 氣溫／22px 語錄與定位），完成亮度 70% 硬體調光、中英切換、無接 USB 電池休眠、天氣連動／輪播互斥反灰、語錄頻率與 vg_prefs 持久儲存。"
     },
     {
-      "id": "phase4",
-      "name": "Phase 4｜v0.6.0 實機驗收、NAND 擴充 20 幅全彩畫作與業務名片",
-      "status": "in_progress",
-      "version": "v1.0.0-wip",
-      "summary": "待 v0.6.0 實機驗收設定與休眠功能後，規劃後續透過 SPI NAND 載入全系列 20 幅油畫、客製化數位名片與季節／聖誕彩蛋模式。"
+      "id": "phaseD",
+      "name": "Phase D｜零教學送禮直覺體驗：電量膠囊、首頁 AQI／離線隱藏與設定頁 Wi-Fi",
+      "status": "done",
+      "version": "v0.7.0",
+      "summary": "設定頁顯示 BQ27220 即時電量與充電狀態、低電量（≤20%）首頁現代感充電提醒膠囊、首頁氣溫下方同步顯示 AQI 且離線自動隱藏，並於設定頁加入一鍵 Wi-Fi 設定入口。"
+    },
+    {
+      "id": "phaseE",
+      "name": "Phase E｜手機掃碼設定中心與自訂 LINE 名片 QR Code（SPI NAND）",
+      "status": "pending",
+      "version": "v0.8.0-plan",
+      "summary": "畫框內建短暫熱點＋手機掃碼網頁，30 秒貼上 LINE 連結或上傳行動條碼截圖存進 /nand，一鍵展示專屬業務名片。"
+    },
+    {
+      "id": "phaseF",
+      "name": "Phase F｜Google / Apple 行事曆即時同步與 I2S 喇叭＋震動提醒",
+      "status": "pending",
+      "version": "v0.9.0-plan",
+      "summary": "串接 .ics 行事曆訂閱，支援今日下一行程顯示、行程異動／到點溫和雙音提示音與震動提醒（含夜間勿擾）。"
     }
   ],
   "user_actions": [
     {
-      "id": "action_flash_v060",
+      "id": "action_flash_v070",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.6.0 Phase C 實機驗收",
-      "title": "1. 網頁一鍵安全寫入 v0.6.0 並驗證放大字體與 6 項設定功能",
-      "subtitle": "v0.6.0（vangogh_frame.bin + ui_apps.bin + partition-table.bin）已通過 0xE9、版本號 0.6.0 與 480×480 模擬器驗證，寫入時自動保留 Vibe Mode 與 Wi-Fi 設定。",
+      "badge": "需要您執行・v0.7.0 Phase D 實機驗收",
+      "title": "1. 網頁一鍵安全寫入 v0.7.0 並驗證電量、首頁 AQI／離線純淨模式與設定頁 Wi-Fi",
+      "subtitle": "v0.7.0 已通過 ESP32-S31 編譯、0xE9 校驗與 480×480 模擬器驗證，寫入時完整保留 Vibe Mode 與既定 Wi-Fi。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
-            "用 Type-C 資料線將 ESP-Mosaico 接上電腦，進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電）。",
-            "切至「📦 韌體下載與網頁直寫」分頁，按「🔌 1. 連接並驗證 ESP32-S31」後，點擊 v0.6.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。",
-            "重啟後確認：頂部地點（22px）與氣溫（76px）及下方畫上語錄（22px）字體清晰且無裁切；輕觸畫面浮出 HUD，點擊右上角「設定」進入 6 項設定頁。"
+            "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），切至「📦 韌體下載與網頁直寫」分頁。",
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.7.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
           ]
         },
         {
-          "heading": "Phase C 六大功能實機測試清單",
+          "heading": "Phase D 四大功能實機測試清單",
           "items": [
-            "螢幕亮度：開機預設 70%，點擊循環切換 30% / 50% / 70% / 85% / 100%，確認螢幕背光即時明暗變化。",
-            "介面語言：預設繁體中文，點擊切換 English 後確認設定頁、預報頁與畫上語錄同步切換為英文。",
-            "畫作模式互斥反灰：預設「天氣連動」時，下方「輪播間隔」應顯示為灰色鎖定且不可點擊；切為「定時輪播」後解鎖 5分鐘／30分鐘／1小時／每日。",
-            "語錄更新頻率：測試切換每小時／每次換畫／每日／隱藏語錄，選「隱藏語錄」回到畫框確認畫上文字消失。",
-            "無接 USB 電池休眠：拔除 Type-C 線靜置 30 秒（預設），確認螢幕自動熄滅省電；輕觸螢幕或插回 USB 後立即恢復顯示。",
-            "NVS 持久記憶：調整亮度或語言後重開機，確認設定值完整保留，且 Wi-Fi 連線不受影響。"
+            "離線純淨模式：開機尚未連上 Wi-Fi 前（或移至無網路環境），確認首頁完全不顯示 `--°` 與 AQI，呈現純淨梵谷油畫＋語錄。",
+            "首頁 AQI 同框顯示：連上 Wi-Fi 同步完成後，確認氣溫（76px）正下方出現「AQI xx · 良好／普通」，點擊仍可展開 UV／AQI／7 天預報。",
+            "設定頁電量與低電量膠囊：輕觸畫面 → 右上角「設定」，確認右上角顯示即時電量（如「電量 86% · 充電中」）；若拔線放電至 ≤20%，首頁底部將浮出珊瑚橘框「電量 xx% · 請充電」膠囊，插回 Type-C 立即消失。",
+            "設定頁 Wi-Fi 入口：在設定頁第 1 列看到「Wi-Fi 網路（已連線 · 重設／未連線 · 點此設定）」，點擊後確認畫面顯示「前往設定中...」並自動進入 Vibe Mode Wi-Fi 設定頁。"
           ]
         }
       ]
     },
     {
-      "id": "action_next_v070",
+      "id": "action_confirm_phaseE_F",
       "priority": "medium",
       "status": "pending",
-      "badge": "後續規劃・v0.7.0 選配方向",
-      "title": "2. 確認 v0.6.0 實機體驗後，決定下一階段優先項目",
-      "subtitle": "目前核心畫框、天氣預報、30 句語錄與設定系統皆已就緒，待實機體驗後可挑選下一步擴充功能。",
+      "badge": "下一步確認・Phase E / F",
+      "title": "2. 確認 v0.7.0 實機滿意後，啟動 Phase E（手機自訂 LINE 名片）或 Phase F（行事曆聲音提醒）",
+      "subtitle": "若希望先做行事曆同步，可一併告知她平常使用 Google 日曆或 Apple iCloud 行事曆。",
       "steps": [
         {
-          "heading": "可選擴充方向",
+          "heading": "下一階段選項",
           "items": [
-            "透過 SPI NAND (/nand) 存放完整 20 幅 480×480 梵谷油畫（突破 1 MiB ui_apps 分區上限）。",
-            "補齊「業務數位名片」模式（自訂姓名、頭銜、LINE／LinkedIn QR Code）。",
-            "節慶彩蛋（如聖誕節、跨年專屬畫作與語錄）。"
+            "Phase E（v0.8.0）：手機掃碼開啟極簡網頁，30 秒自行上傳／產生 LINE 名片 QR Code 存進 SPI NAND。",
+            "Phase F（v0.9.0）：串接 Google / Apple .ics 行事曆，行程更新或到點透過 Mosaico I2S 喇叭播放溫和提示音＋震動提醒。"
           ]
         }
       ]
