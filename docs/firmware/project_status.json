@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16 10:44 UTC+8",
+  "updated_at": "2026-12-16 11:05 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
   "commit": "eab70b2",
-  "current_version": "0.5.0",
-  "summary": "Phase B (v0.5.0) 已完成並上架！全面升級為 Van Gogh Museum 純淨畫框美學、輕觸 6 秒自動隱藏 HUD、兩行展覽畫名牌、畫上外陰影 30 句中英雙語隨機語錄與中英即時切換；下一步將進入 Phase C (v0.6.0) 亮度 70%、無接 USB 休眠、天氣連動 vs 輪播互斥與 NVS 儲存。",
+  "current_version": "0.5.1",
+  "summary": "v0.5.1 已上架！頂部地點與氣溫改為 iPhone 待機畫面風格無框置中超大字體（64px 氣溫＋外陰影），完全不遮擋油畫天空；並於預覽分頁新增 30 句中英雙語隨機語錄總覽。",
   "phases": [
     {
       "id": "phase0",

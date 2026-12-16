@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 句中英雙語隨機語錄 — VanGogh-Mosaico-Frame</title>
+  <style>
+    :root {
+      --bg: #141414;
+      --surface: #1f1f1f;
+      --border: #2e2e2e;
+      --yellow: #ffce00;
+      --ivory: #f7f5ee;
+      --muted: #b8b3a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ivory);
+      line-height: 1.6;
+      padding: 28px 18px 64px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      border-left: 6px solid var(--yellow);
+      background: var(--surface);
+      padding: 22px 24px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .spotlight {
+      background: linear-gradient(135deg, #1f1f1f, #181818);
+      border: 1px solid var(--yellow);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .spot-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: #141414;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .spot-zh { font-size: 22px; font-weight: 700; margin: 0 0 8px; }
+    .spot-en { font-size: 15px; color: var(--muted); margin: 0 0 10px; font-style: italic; }
+    .spot-author { font-size: 14px; color: var(--yellow); margin: 0 0 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      color: #141414;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border-left: 4px solid var(--yellow);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .num { font-size: 11px; color: var(--yellow); font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+    .zh { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+    .en { font-size: 13px; color: var(--muted); margin: 0 0 8px; font-style: italic; }
+    .au { font-size: 12px; color: var(--yellow); margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📖 30 句中英雙語隨機語錄總覽</h1>
+      <p class="sub">VanGogh-Mosaico-Frame 內建梵谷書信與書香選摘（v0.5.0+）· 直接以外陰影壓印於畫作之上，中／英雙語即時同步。</p>
+    </header>
+
+    <section class="spotlight">
+      <div class="spot-tag">隨機抽一句 · Random Quote Preview</div>
+      <p class="spot-zh" id="spot-zh"></p>
+      <p class="spot-en" id="spot-en"></p>
+      <p class="spot-author" id="spot-au"></p>
+      <div>
+        <button class="btn" id="btn-rand">🎲 隨機換一句</button>
+        <a class="btn btn-outline" href="./index.html#preview">← 返回燒錄中心</a>
+      </div>
+    </section>
+
+    <section class="grid" id="quote-grid"></section>
+  </div>
+
+  <script>
+    const QUOTES = [
+      ["我夢見了畫，然後畫下了夢。", "I dream my painting, and I paint my dream.", "文森・梵谷 / Vincent van Gogh"],
+      ["偉大的事物由一連串微小的事匯聚而成。", "Great things are done by a series of small things brought together.", "文森・梵谷 / Vincent van Gogh"],
+      ["若真心熱愛自然，處處都能發現美。", "If you truly love nature, you will find beauty everywhere.", "文森・梵谷 / Vincent van Gogh"],
+      ["我總是做著還不會的事，好學會如何去做。", "I am always doing what I cannot do yet, in order to learn how to do it.", "文森・梵谷 / Vincent van Gogh"],
+      ["黑夜往往比白晝更有生命力與色彩。", "The night is more alive and more richly colored than the day.", "文森・梵谷 / Vincent van Gogh"],
+      ["書本是一盞燈，總在意想不到的夜晚亮起。", "A book is a lantern that lights up the most unexpected nights.", "書香選摘 / Literary Note"],
+      ["把一本好書遞到對的人手中，就是溫柔策展。", "Placing the right book in the right hands is gentle curation.", "書香選摘 / Literary Note"],
+      ["仰望星空，總讓我忍不住開始做夢。", "Looking at the stars always makes me dream.", "文森・梵谷 / Vincent van Gogh"],
+      ["平凡的日子裡，藏著最動人的光影。", "Ordinary days hide the most moving light and shadow.", "文森・梵谷 / Vincent van Gogh"],
+      ["沒有什麼比熱愛人們更具藝術性。", "There is nothing more truly artistic than to love people.", "文森・梵谷 / Vincent van Gogh"],
+      ["在心中保有一片花田，四季皆是春天。", "Keep a field of blossoms within, and every season is spring.", "文森・梵谷 / Vincent van Gogh"],
+      ["慢慢走，才能看清陽光落在葉片上的顏色。", "Walk slowly to see the color of sunlight resting on every leaf.", "文森・梵谷 / Vincent van Gogh"],
+      ["每一頁翻開的書，都是通往遠方的窗。", "Every turned page is a window opening onto distant worlds.", "書香選摘 / Literary Note"],
+      ["內心若有光，再暗的夜也能畫出星辰。", "With light inside, even the darkest night can be painted with stars.", "文森・梵谷 / Vincent van Gogh"],
+      ["別害怕犯錯，筆觸正因真實而動人。", "Do not fear mistakes; honest brushstrokes move the heart.", "文森・梵谷 / Vincent van Gogh"],
+      ["風起的時候，麥田會唱出金色的歌。", "When the wind rises, the wheat field sings a golden song.", "文森・梵谷 / Vincent van Gogh"],
+      ["閱讀讓人用一生，活出千百種人生。", "Reading lets us live a thousand lives within a single lifetime.", "書香選摘 / Literary Note"],
+      ["色彩本身就能訴說語言無法表達的情感。", "Color expresses something in itself beyond what words can say.", "文森・梵谷 / Vincent van Gogh"],
+      ["即使是最微小的花朵，也向著陽光綻放。", "Even the smallest flower turns boldly toward the sun.", "文森・梵谷 / Vincent van Gogh"],
+      ["靜下心來聽雨，世界會變得柔軟而清晰。", "Listen quietly to the rain, and the world turns soft and clear.", "書香選摘 / Literary Note"],
+      ["真正重要的東西，必須用心去感受。", "What is essential is invisible to the eye; feel with the heart.", "小王子 / The Little Prince"],
+      ["願你今天遇見一本書，也遇見更好的自己。", "May you meet a good book today, and a better version of yourself.", "書香選摘 / Literary Note"],
+      ["靈感不會憑空而來，它藏在日復一日的耕耘。", "Inspiration grows quietly from faithful work day after day.", "文森・梵谷 / Vincent van Gogh"],
+      ["在繁忙之中留一點空白，讓靈魂深呼吸。", "Leave a quiet margin in busy days so the soul can breathe.", "書香選摘 / Literary Note"],
+      ["黃色是希望的顏色，也是太陽的溫度。", "How wonderful yellow is! It stands for the sun and for hope.", "文森・梵谷 / Vincent van Gogh"],
+      ["畫布上的每一道紋理，都是時間的禮物。", "Every texture upon the canvas is a quiet gift of time.", "文森・梵谷 / Vincent van Gogh"],
+      ["好書如良友，安靜陪伴每個需要光亮的時刻。", "A good book is a faithful friend in every quiet hour.", "書香選摘 / Literary Note"],
+      ["走進美術館，其實是走進自己的內心。", "Stepping into a museum is stepping into your own quiet heart.", "策展筆記 / Curatorial Note"],
+      ["只要還在創作與閱讀，生命就永遠年輕。", "As long as we create and read, life remains forever young.", "書香選摘 / Literary Note"],
+      ["願星夜的微風，溫柔守護你的每一個夜晚。", "May the starry night breeze gently guard your every evening.", "文森・梵谷 / Vincent van Gogh"],
+    ];
+
+    let cur = -1;
+    function pickRandom() {
+      let next = Math.floor(Math.random() * QUOTES.length);
+      if (next === cur) next = (next + 1) % QUOTES.length;
+      cur = next;
+      const [zh, en, au] = QUOTES[cur];
+      document.getElementById("spot-zh").textContent = zh;
+      document.getElementById("spot-en").textContent = en;
+      document.getElementById("spot-au").textContent = `— ${au}`;
+    }
+
+    const grid = document.getElementById("quote-grid");
+    QUOTES.forEach(([zh, en, au], idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="num">#${String(idx + 1).padStart(2, "0")}</div>
+        <p class="zh">${zh}</p>
+        <p class="en">${en}</p>
+        <p class="au">— ${au}</p>
+      `;
+      grid.appendChild(card);
+    });
+
+    document.getElementById("btn-rand").addEventListener("click", pickRandom);
+    pickRandom();
+  </script>
+</body>
+</html>
