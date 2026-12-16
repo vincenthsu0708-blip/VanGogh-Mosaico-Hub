@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16 14:24 UTC+8",
+  "updated_at": "2026-12-16 17:28 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "feat/phase3-gsp-ui",
-  "commit": "v0.8.0",
-  "current_version": "0.8.0",
-  "summary": "v0.8.0（Phase E 聖誕彩蛋、天氣圖示預報與 App 內掃碼配網）已上架！新增長按語錄 3 秒《聖誕星夜》限定彩蛋、離線語錄自動垂直置中、一週預報天氣圖示＋動態溫差條，以及 App 內 QR Code 手機掃碼 Wi-Fi 配網與記憶自動連線。",
+  "commit": "v0.8.1",
+  "current_version": "0.8.1",
+  "summary": "v0.8.1（Phase E 穩定修正版）已上架！修正 v0.8.0 因 GSP 命令佇列溢位導致的開機重開機問題，完整提供長按語錄 3 秒《聖誕星夜》彩蛋、離線語錄置中、一週天氣圖示＋溫差條與 App 內 QR Code Wi-Fi 配網。",
   "phases": [
     {
       "id": "phase0",
@@ -52,7 +52,7 @@
       "id": "phaseE",
       "name": "Phase E｜長按聖誕彩蛋、離線置中語錄、一週天氣圖示預報與 App 內 Wi-Fi 配網",
       "status": "done",
-      "version": "v0.8.0",
+      "version": "v0.8.1",
       "summary": "長按語錄 3 秒顯示《聖誕星夜》＋「我夢見了畫，然後畫下了夢。」；離線語錄自動置中；一週預報改版為星期＋天氣圖示＋降雨率＋溫差長條；設定頁內建 SoftAP QR Code 手機掃碼配網與 NVS 記憶自動連線。"
     },
     {
@@ -75,8 +75,8 @@
       "id": "action_flash_v080",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.8.0 Phase E 實機驗收",
-      "title": "1. 網頁一鍵安全寫入 v0.8.0 並驗證四大新功能",
+      "badge": "需要您執行・v0.8.1 實機驗收",
+      "title": "1. 網頁一鍵安全寫入 v0.8.1（修正重開機）並驗證四大新功能",
       "subtitle": "v0.8.0 已通過 ESP32-S31 編譯、0xE9 校驗、零缺字檢查與模擬器驗證，安全寫入不清除 Vibe Mode。",
       "steps": [
         {
