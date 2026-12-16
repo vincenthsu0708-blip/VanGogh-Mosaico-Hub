@@ -1,70 +1,112 @@
 {
-  "updated_at": "2026-12-16 11:05 UTC+8",
+  "updated_at": "2026-12-16 11:43 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
-  "branch": "main",
-  "commit": "eab70b2",
-  "current_version": "0.5.1",
-  "summary": "v0.5.1 已上架！頂部地點與氣溫改為 iPhone 待機畫面風格無框置中超大字體（64px 氣溫＋外陰影），完全不遮擋油畫天空；並於預覽分頁新增 30 句中英雙語隨機語錄總覽。",
+  "branch": "feat/phase3-gsp-ui",
+  "commit": "v0.6.0",
+  "current_version": "0.6.0",
+  "summary": "v0.6.0（Phase A + B + C 全數完工）已上架！全介面字體放大（76px 待機氣溫、22px 語錄與定位）、Van Gogh Museum 美術館極簡風格、30 句中英隨機語錄，並補齊 6 項 NVS 持久化設定（亮度預設 70%、中英切換、無接 USB 30 秒電池休眠、天氣連動／輪播互斥反灰、語錄更新頻率）。",
   "phases": [
     {
       "id": "phase0",
       "name": "Phase 0｜環境對齊與官方工作區建立",
       "status": "done",
       "version": "v0.1.0",
-      "summary": "鎖定 esp-mosaico-vibe (ecaaed5)、esp-mosaico-utils (180e78f8)、esp-mosaico-bsp (6077c569) 與 ESP-IDF esp32s31，確認保留 Vibe Mode 恢復契約。"
+      "summary": "鎖定 esp-mosaico-vibe (ecaaed5)、esp-mosaico-utils (180e78f8)、esp-mosaico-bsp (6077c569) 與 ESP-IDF 6.2 (esp32s31)，確認保留 Vibe Mode 恢復契約。"
     },
     {
       "id": "phase1",
-      "name": "Phase 1｜五大 C 模組骨架、UI 設計稿與 20 幅梵谷畫作",
+      "name": "Phase 1｜五大 C 模組骨架與 20 幅梵谷畫作",
       "status": "done",
       "version": "v0.1.0",
-      "summary": "完成 vg_display_hal / vg_portal / vg_weather / vg_calendar / vg_power 模組骨架、480×480 R60 四模式 UI 確認稿與 20 幅 480×480 梵谷畫作預處理。"
+      "summary": "完成 vg_display_hal / vg_portal / vg_weather / vg_calendar / vg_power 模組骨架、480×480 R60 UI 設計稿與 20 幅 480×480 梵谷畫作預處理。"
     },
     {
       "id": "phase2",
       "name": "Phase 2｜獨立公開 Hub 與 ESP32-S31 網頁安全直寫中心",
       "status": "done",
       "version": "v0.2.0",
-      "summary": "已比照 M5DeviceHub 建立獨立公開倉庫 VanGogh-Mosaico-Hub 並啟用 GitHub Pages，整合 esptool-js@0.7.1（鎖定 App-Only 0x210000 保護 Vibe Mode）、專案進度頁與畫作／UI 預覽。"
+      "summary": "建立公開倉庫 VanGogh-Mosaico-Hub 與 GitHub Pages，整合 esptool-js@0.7.1（鎖定 0x8000 / 0x210000 / 0xf00000 保護 Vibe Mode 與 Wi-Fi）、即時 Serial Monitor、進度頁與畫作／語錄預覽。"
     },
     {
       "id": "phase3",
-      "name": "Phase 3｜ESP-GSP 畫面串接、模擬器驗證與首版 .bin 上架",
+      "name": "Phase 3｜實機 Wi-Fi 定位、即時氣象／UV／AQI／一週預報",
       "status": "done",
-      "version": "v0.3.0",
-      "summary": "已完成 5 大 C 模組串接、4 模式 480×480 R60 ESP-GSP 畫面、無頭模擬器驗證與雲端 ESP32-S31 編譯，首版 vangogh_frame.bin 與 ui_apps.bin 已上架。"
+      "version": "v0.4.0",
+      "summary": "通過 ESP-Mosaico 實機燒錄驗證：自動讀取 Vibe Mode 共享 Wi-Fi、IP 自動定位、Open-Meteo 即時氣溫與天氣、點擊開啟紫外線／空氣品質與 7 天預報，並載入真實梵谷油畫。"
+    },
+    {
+      "id": "phaseA",
+      "name": "Phase A｜20 幅梵谷名畫全數視覺校對與錯圖修正",
+      "status": "done",
+      "version": "v0.4.1",
+      "summary": "完成全系列 20 幅畫作目視審查，替換 5 幅 Wikimedia 錯圖（#12 烏鴉群飛的麥田、#13 朗盧橋、#15 夜間露天咖啡座、#16 盛開的桃花、#19 奧維爾教堂）並同步更新線上畫廊頁。"
+    },
+    {
+      "id": "phaseB",
+      "name": "Phase B｜Van Gogh Museum 美術館極簡風格、無框待機字體與 30 句雙語語錄",
+      "status": "done",
+      "version": "v0.5.1",
+      "summary": "導入梵谷博物館視覺規範（#FFCE00 / #141414 / #F7F5EE）、iPhone 待機畫面無框置中超大氣溫、輕觸浮出 6 秒自動隱藏 HUD、兩行展覽畫名標籤、30 句畫上外陰影隨機語錄與線上語錄預覽頁。"
+    },
+    {
+      "id": "phaseC",
+      "name": "Phase C｜全介面字體放大、完整 6 項設定頁與 NVS 持久化",
+      "status": "done",
+      "version": "v0.6.0",
+      "summary": "全面放大字體（76px 氣溫／22px 定位與語錄／18px 標籤與設定），完成亮度 70% 硬體調光、中英切換、BQ27220 無接 USB 休眠、天氣連動／輪播互斥反灰、語錄頻率與獨立 vg_prefs NVS 儲存。"
     },
     {
       "id": "phase4",
-      "name": "Phase 4｜實體 ESP-Mosaico 實測、氣象同步與聖誕彩蛋",
+      "name": "Phase 4｜v0.6.0 實機驗收、NAND 擴充 20 幅全彩畫作與業務名片",
       "status": "in_progress",
       "version": "v1.0.0-wip",
-      "summary": "進入實體 ESP-Mosaico 實機燒錄驗證，後續補齊 Open-Meteo 線上氣象抓取、Captive Portal 配網表單與全彩 480×480 實畫載入。"
+      "summary": "待 v0.6.0 實機驗收設定與休眠功能後，規劃後續透過 SPI NAND 載入全系列 20 幅油畫、客製化數位名片與季節／聖誕彩蛋模式。"
     }
   ],
   "user_actions": [
     {
-      "id": "action_flash_v030",
+      "id": "action_flash_v060",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.3.0 實機直寫驗證",
-      "title": "1. 立即用瀏覽器將 v0.3.0 安全寫入 ESP-Mosaico 實機",
-      "subtitle": "首版 vangogh_frame.bin（0x210000）與 ui_apps.bin（0xf00000）已上架並通過 0xE9 與 SHA-256 校驗，不會覆寫 Vibe Mode 與 Wi-Fi 設定。",
+      "badge": "需要您執行・v0.6.0 Phase C 實機驗收",
+      "title": "1. 網頁一鍵安全寫入 v0.6.0 並驗證放大字體與 6 項設定功能",
+      "subtitle": "v0.6.0（vangogh_frame.bin + ui_apps.bin + partition-table.bin）已通過 0xE9、版本號 0.6.0 與 480×480 模擬器驗證，寫入時自動保留 Vibe Mode 與 Wi-Fi 設定。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
-            "用 Type-C 資料線將 ESP-Mosaico 接上電腦。",
-            "按住機身 Boot 鍵（GPIO61）不放，短按 Reset（或重新插電）進入 ROM 下載模式。",
-            "切至「📦 韌體下載與網頁直寫」分頁，先按「🔌 1. 連接並驗證 ESP32-S31」。",
-            "確認顯示「已連線並通過安全驗證：ESP32-S31」後，點擊 v0.3.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico (0x210000)」。",
-            "寫入完成後自動重啟，即可在 480×480 螢幕上點擊「Next Art」切換 6 種梵谷畫作與「Quote -> / Card -> / Christmas Egg ->」切換 4 種模式！"
+            "用 Type-C 資料線將 ESP-Mosaico 接上電腦，進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電）。",
+            "切至「📦 韌體下載與網頁直寫」分頁，按「🔌 1. 連接並驗證 ESP32-S31」後，點擊 v0.6.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。",
+            "重啟後確認：頂部地點（22px）與氣溫（76px）及下方畫上語錄（22px）字體清晰且無裁切；輕觸畫面浮出 HUD，點擊右上角「設定」進入 6 項設定頁。"
           ]
         },
         {
-          "heading": "若需回到 Vibe Mode 設定 Wi-Fi 或系統救援",
+          "heading": "Phase C 六大功能實機測試清單",
           "items": [
-            "斷電後按住機身 AI 鍵（GPIO7）再上電，即可進入 Vibe Mode（本頁絕不覆寫 0x20000 救援分區）。"
+            "螢幕亮度：開機預設 70%，點擊循環切換 30% / 50% / 70% / 85% / 100%，確認螢幕背光即時明暗變化。",
+            "介面語言：預設繁體中文，點擊切換 English 後確認設定頁、預報頁與畫上語錄同步切換為英文。",
+            "畫作模式互斥反灰：預設「天氣連動」時，下方「輪播間隔」應顯示為灰色鎖定且不可點擊；切為「定時輪播」後解鎖 5分鐘／30分鐘／1小時／每日。",
+            "語錄更新頻率：測試切換每小時／每次換畫／每日／隱藏語錄，選「隱藏語錄」回到畫框確認畫上文字消失。",
+            "無接 USB 電池休眠：拔除 Type-C 線靜置 30 秒（預設），確認螢幕自動熄滅省電；輕觸螢幕或插回 USB 後立即恢復顯示。",
+            "NVS 持久記憶：調整亮度或語言後重開機，確認設定值完整保留，且 Wi-Fi 連線不受影響。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action_next_v070",
+      "priority": "medium",
+      "status": "pending",
+      "badge": "後續規劃・v0.7.0 選配方向",
+      "title": "2. 確認 v0.6.0 實機體驗後，決定下一階段優先項目",
+      "subtitle": "目前核心畫框、天氣預報、30 句語錄與設定系統皆已就緒，待實機體驗後可挑選下一步擴充功能。",
+      "steps": [
+        {
+          "heading": "可選擴充方向",
+          "items": [
+            "透過 SPI NAND (/nand) 存放完整 20 幅 480×480 梵谷油畫（突破 1 MiB ui_apps 分區上限）。",
+            "補齊「業務數位名片」模式（自訂姓名、頭銜、LINE／LinkedIn QR Code）。",
+            "節慶彩蛋（如聖誕節、跨年專屬畫作與語錄）。"
           ]
         }
       ]
