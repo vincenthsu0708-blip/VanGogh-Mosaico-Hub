@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16 09:12 UTC+8",
+  "updated_at": "2026-12-16 09:36 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
   "commit": "eab70b2",
-  "current_version": "0.3.1",
-  "summary": "已修正首版從出廠分區直寫時缺少 ui_apps 分區表條目導致黑屏的問題（v0.3.1）；現已於網頁一鍵寫入補上合規 partition-table.bin (0x8000) 與瀏覽器 Serial Log 監看功能。",
+  "current_version": "0.3.2",
+  "summary": "已通過實機開機與觸控驗證！v0.3.2 已修正 Vibe Mode 顯示版號為 v0.3.2，並全面升級為 6 幅 480×480 真實梵谷油畫原圖＋半透明美術館資訊牌。",
   "phases": [
     {
       "id": "phase0",
