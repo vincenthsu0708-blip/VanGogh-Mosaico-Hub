@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-17 13:43 UTC+8",
+  "updated_at": "2026-12-17 14:36 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "feat/phase3-gsp-ui",
-  "commit": "v0.10.1",
-  "current_version": "0.10.1",
-  "summary": "v0.10.1：全 32 幅梵谷名畫直接內建進 main_app（零 Wi-Fi 下載、零 NAND 讀圖耗電，開機離線即用），並搭配 32 幅時段×WMO 天氣連動選畫表。",
+  "commit": "v0.10.2",
+  "current_version": "0.10.2",
+  "summary": "v0.10.2：補齊全 32 幅畫名、設定頁與 AQI 繁體中文字型缺字，並將 ui_apps.bin 瘦身至 862 KiB（全 32 幅內建 main_app，開機離線即用）。",
   "phases": [
     {
       "id": "phase0",
@@ -66,8 +66,8 @@
       "id": "phaseG",
       "name": "Phase G｜全 32 幅內建畫庫＋手機掃碼自訂 LINE 名片 QR Code（SPI NAND）",
       "status": "in_progress",
-      "version": "v0.10.1",
-      "summary": "已完成：全 32 幅畫作內建於 main_app（省電、離線即用）＋ 32 幅時段×天氣選畫表。待辦：手機掃碼自訂 LINE 名片 QR Code 存入 /nand。"
+      "version": "v0.10.2",
+      "summary": "已完成：全 32 幅畫作內建於 main_app（省電、離線即用）、32 幅時段×天氣選畫表與完整中文字型修復。待辦：手機掃碼自訂 LINE 名片 QR Code 存入 /nand。"
     },
     {
       "id": "phaseH",
@@ -79,26 +79,25 @@
   ],
   "user_actions": [
     {
-      "id": "action_flash_v0101",
+      "id": "action_flash_v0102",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.10.1 實機驗收",
-      "title": "1. 一鍵寫入 v0.10.1（全 32 幅內建，免下載）並驗證換畫與天氣連動",
-      "subtitle": "從 v0.9.x 升級請同時寫入 main_app 與 ui_apps；已刷過 v0.10.0 者 ui_apps 相同，可直接寫入。",
+      "badge": "需要您執行・v0.10.2 實機驗收",
+      "title": "1. 一鍵寫入 v0.10.2（務必同時寫入 main_app 與 ui_apps）驗證完整中文字型",
+      "subtitle": "已補齊 32 幅畫名缺少的 42 個繁體字形與設定頁／Wi-Fi／AQI 漏字，ui_apps.bin 已更新。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
             "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），切至「📦 韌體下載與網頁直寫」分頁。",
-            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.10.1 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.10.2 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」（會自動同時寫入 main_app 與 ui_apps）。"
           ]
         },
         {
-          "heading": "v0.10.1 實機驗收清單",
+          "heading": "v0.10.2 實機驗收清單",
           "items": [
-            "開機後不需連網、不需等待，連按「換幅名畫」應立刻輪播全部 31 幅（編號 1～31，含《奧維爾教堂》《雨》《雪景》等）。",
-            "長按語錄 3 秒仍可觸發《聖誕星夜》彩蛋（編號 0）。",
-            "連上 Wi-Fi 後，天氣連動會依時段（清晨／白天／黃昏／黑夜）× WMO 氣候挑選對應畫作。"
+            "連按「換幅名畫」確認 31 幅畫作標題中文全部正常顯示（如《夜間露天咖啡座》《鳶尾花》《奧維爾教堂》《包紮耳朵的自畫像》《紅葡萄園》）。",
+            "確認設定頁「介面語言」與 Wi-Fi 配網引導字樣皆無缺字。"
           ]
         }
       ]
