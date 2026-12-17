@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-17 10:46 UTC+8",
+  "updated_at": "2026-12-17 10:56 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "feat/phase3-gsp-ui",
-  "commit": "v0.9.3",
-  "current_version": "0.9.3",
-  "summary": "v0.9.3（Phase F 穩定省電版）已上架！修正 v0.9.2 因 DFS 降頻與 QSPI 顯示 DMA 衝突造成的重開機，完整保留 Wi-Fi MAX_MODEM 與電池週期關射頻、CO5300 面板休眠、電池自動降亮度、IMU 休眠停檢與 ≤ 5% 自動關機保護。",
+  "commit": "v0.9.4",
+  "current_version": "0.9.4",
+  "summary": "v0.9.4（Phase F 完整省電穩定版）已上架！修正 CO5300 面板休眠喚醒黑畫面問題（改為 AMOLED 零發光秒醒），完整保留搖一搖／翻轉、梵谷閱讀專注番茄鐘、Wi-Fi 週期關閉射頻、電池自動降亮度、IMU 休眠停檢與 ≤ 5% 硬體關機保護。",
   "phases": [
     {
       "id": "phase0",
@@ -59,7 +59,7 @@
       "id": "phaseF",
       "name": "Phase F｜翻轉／搖一搖互動（Shake & Flip）＋梵谷「閱讀專注番茄鐘」",
       "status": "done",
-      "version": "v0.9.3",
+      "version": "v0.9.4",
       "summary": "BMI270 搖一搖換畫抽語錄、面朝下靜音休眠、閱讀專注番茄鐘（I2S 細雨／八音盒），加上 v0.9.2 五大電池續航優化（Wi-Fi 週期關閉、CO5300 面板 Sleep In、ESP32-S31 DFS、IMU 休眠停檢與 ≤5% 自動關機保護）。"
     },
     {
@@ -82,8 +82,8 @@
       "id": "action_flash_v090",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.9.3 穩定省電版驗收",
-      "title": "1. 網頁一鍵安全寫入 v0.9.3（修正重開機）並實測省電續航",
+      "badge": "需要您執行・v0.9.4 實機驗收",
+      "title": "1. 網頁一鍵安全寫入 v0.9.4（修正喚醒黑畫面）並實測拔線休眠與喚醒",
       "subtitle": "v0.9.0 已通過 ESP32-S31 編譯、0xE9 校驗、零缺字檢查與模擬器驗證，安全寫入不影響既定 Wi-Fi 與設定。",
       "steps": [
         {
