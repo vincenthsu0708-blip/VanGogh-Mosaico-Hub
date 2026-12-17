@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16 17:28 UTC+8",
+  "updated_at": "2026-12-17 09:48 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "feat/phase3-gsp-ui",
-  "commit": "v0.8.1",
-  "current_version": "0.8.1",
-  "summary": "v0.8.1（Phase E 穩定修正版）已上架！修正 v0.8.0 因 GSP 命令佇列溢位導致的開機重開機問題，完整提供長按語錄 3 秒《聖誕星夜》彩蛋、離線語錄置中、一週天氣圖示＋溫差條與 App 內 QR Code Wi-Fi 配網。",
+  "commit": "v0.9.0",
+  "current_version": "0.9.0",
+  "summary": "v0.9.0（Phase F 翻轉／搖一搖互動＋梵谷閱讀專注番茄鐘）已上架！v0.8.1 實機驗證通過後，新增 BMI270 搖一搖換畫抽語錄、面朝下靜音休眠、拿起喚醒，以及 15/25/45 分鐘閱讀番茄鐘（含 I2S 細雨白噪音、梵谷八音盒與完成鈴聲＋微震）。",
   "phases": [
     {
       "id": "phase0",
@@ -57,59 +57,65 @@
     },
     {
       "id": "phaseF",
-      "name": "Phase F｜手機掃碼自訂 LINE 名片 QR Code（重用熱點網頁＋SPI NAND）",
-      "status": "pending",
-      "version": "v0.9.0-plan",
-      "summary": "延伸現有手機掃碼設定頁，30 秒貼上 LINE 連結或上傳行動條碼存進 /nand，一鍵展示專屬業務名片。"
+      "name": "Phase F｜翻轉／搖一搖互動（Shake & Flip）＋梵谷「閱讀專注番茄鐘」",
+      "status": "done",
+      "version": "v0.9.0",
+      "summary": "BMI270 陀螺儀輕搖換畫抽語錄（搭馬達微震）、面朝下自動靜音休眠、拿起喚醒；新增 15/25/45 分鐘閱讀專注番茄鐘，I2S 喇叭即時合成細雨白噪音與梵谷八音盒，倒數完成播溫柔鈴聲＋微震。"
     },
     {
       "id": "phaseG",
-      "name": "Phase G｜Google / Apple 行事曆即時同步與 I2S 喇叭＋震動提醒",
+      "name": "Phase G｜手機掃碼自訂 LINE 名片 QR Code（重用熱點網頁＋SPI NAND）",
       "status": "pending",
       "version": "v0.10.0-plan",
+      "summary": "延伸現有手機掃碼設定頁，30 秒貼上 LINE 連結或上傳行動條碼存進 /nand，一鍵展示專屬業務名片。"
+    },
+    {
+      "id": "phaseH",
+      "name": "Phase H｜Google / Apple 行事曆即時同步與 I2S 喇叭＋震動提醒",
+      "status": "pending",
+      "version": "v0.11.0-plan",
       "summary": "串接 .ics 行事曆訂閱，支援今日下一行程顯示、行程異動／到點透過 Mosaico I2S 喇叭與震動馬達溫和提醒（含夜間勿擾）。"
     }
   ],
   "user_actions": [
     {
-      "id": "action_flash_v080",
+      "id": "action_flash_v090",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.8.1 實機驗收",
-      "title": "1. 網頁一鍵安全寫入 v0.8.1（修正重開機）並驗證四大新功能",
-      "subtitle": "v0.8.0 已通過 ESP32-S31 編譯、0xE9 校驗、零缺字檢查與模擬器驗證，安全寫入不清除 Vibe Mode。",
+      "badge": "需要您執行・v0.9.0 Phase F 實機驗收",
+      "title": "1. 網頁一鍵安全寫入 v0.9.0 並驗證「搖一搖／翻轉」與「閱讀專注番茄鐘」",
+      "subtitle": "v0.9.0 已通過 ESP32-S31 編譯、0xE9 校驗、零缺字檢查與模擬器驗證，安全寫入不影響既定 Wi-Fi 與設定。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
             "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），切至「📦 韌體下載與網頁直寫」分頁。",
-            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.8.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.9.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
           ]
         },
         {
-          "heading": "v0.8.0 四大新功能實機測試清單",
+          "heading": "Phase F 實機驗收測試清單",
           "items": [
-            "離線語錄置中：開機連上網路前（或無 Wi-Fi 時），確認首頁無氣溫/AQI，且語錄自動位於畫面垂直正中央；連上網路取得氣溫後自動移回下方。",
-            "長按語錄 3 秒聖誕彩蛋：在首頁手指按住語錄區持續 3 秒不放，確認畫面切換為 12/25 限定《聖誕星夜》並顯示「我夢見了畫，然後畫下了夢。」；輕觸畫面或 30 秒後恢復原畫。",
-            "一週預報天氣圖示與溫差條：點擊首頁氣溫／AQI 區塊，確認 7 天列表顯示「今天／週X ＋ 日期 ＋ 天氣圖示 ＋ 降雨% ＋ 最低溫 ＋ 動態金色溫差條 ＋ 最高溫」。",
-            "App 內 Wi-Fi 掃碼配網與記憶：進入設定頁 → 點「Wi-Fi 網路」→ 用手機相機掃描畫面 QR Code 連上 VanGogh-XXXX 熱點 → 在彈出的中文網頁選 Wi-Fi 並輸入密碼（可順便測試輸錯密碼重試）→ 成功後自動返回首頁並更新天氣；重新開機確認自動連上已記憶的 Wi-Fi。"
+            "搖一搖換畫＋抽語錄：在首頁輕搖一下 Mosaico，確認立即換成下一幅梵谷名畫＋隨機語錄，並感受到細膩的馬達微震。",
+            "面朝下靜音休眠＆翻正喚醒：將 Mosaico 螢幕朝下平放桌面約 1 秒，確認螢幕自動熄滅且聲音靜音；翻正或拿起後自動亮起。",
+            "梵谷閱讀專注番茄鐘：輕觸首頁 → 點右上金色框「閱讀專注」→ 切換 15／25／45 分鐘與背景音（細雨白噪音／梵谷八音盒／靜音）→ 點「開始專注」，確認倒數與金色進度條運作正常，喇叭播出溫柔雨聲或八音盒旋律；計時中若翻面朝下會自動暫時靜音熄屏。"
           ]
         }
       ]
     },
     {
-      "id": "action_next_phaseF_G",
+      "id": "action_next_phaseG_H",
       "priority": "medium",
       "status": "pending",
-      "badge": "下一步確認・Phase F / G",
-      "title": "2. 確認 v0.8.0 滿意後，啟動 Phase F（自訂 LINE 名片）或 Phase G（行事曆聲音提醒）",
-      "subtitle": "現在 App 已內建手機掃碼熱點與網頁入口，Phase F 可直接無縫擴充 LINE 名片上傳！",
+      "badge": "下一步規劃・Phase G / H",
+      "title": "2. v0.9.0 驗收完成後，啟動 Phase G（自訂 LINE 名片 QR）與 Phase H（行事曆聲音提醒）",
+      "subtitle": "目前喇叭、馬達與手機掃碼網頁都已就緒，接下來開發 LINE 名片與行事曆提醒會更加快速！",
       "steps": [
         {
-          "heading": "下一階段選項",
+          "heading": "後續階段",
           "items": [
-            "Phase F（v0.9.0）：在手機掃碼網頁新增「LINE 名片 QR Code」設定，直接產生並存入 SPI NAND。",
-            "Phase G（v0.10.0）：串接 Google / Apple .ics 行事曆，透過 I2S 喇叭＋震動馬達即時提醒。"
+            "Phase G（v0.10.0-plan）：手機掃碼網頁自訂 LINE 名片 QR Code 存進 SPI NAND。",
+            "Phase H（v0.11.0-plan）：Google / Apple .ics 行事曆同步與 I2S 喇叭＋微震提醒。"
           ]
         }
       ]
