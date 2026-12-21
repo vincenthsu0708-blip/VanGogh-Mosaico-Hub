@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-21 16:43 UTC+8",
+  "updated_at": "2026-12-21 22:00 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.10.6",
-  "current_version": "0.10.6",
+  "commit": "v0.10.7",
+  "current_version": "0.10.7",
   "summary": "v0.10.6：首頁待機氣象列追加即時 PM2.5（AQI 32 良好 · PM2.5 12 μg/m³），點進去的即時空氣品質卡升級為兩行獨立顯示（綠字 AQI＋白字 PM2.5 μg/m³，完整顯示不截斷），並包含 v0.10.5《聖誕星夜》祝福與常駐鎖定（ui_apps.bin 843 KiB）。",
   "phases": [
     {
