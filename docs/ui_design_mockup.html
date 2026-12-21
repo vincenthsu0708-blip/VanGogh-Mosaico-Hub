@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.10.4 · 480×480 R60)</title>
+<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.10.5 · 480×480 R60)</title>
 <style>
   :root {
     --bg: #141414;
@@ -326,7 +326,7 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.10.4 UI 視覺設計確認稿</span></h1>
+      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.10.5 UI 視覺設計確認稿</span></h1>
       <p>目標硬體：ESP-Mosaico 480×480 AMOLED（R60 實體圓角）｜對齊現行 <code>components/app_hello/ui/main.json</code> 全 7 模式・8 畫面設計（Van Gogh Museum 視覺規範）</p>
     </div>
     <div class="controls">
@@ -582,15 +582,15 @@
     <div class="card">
       <span class="badge">畫面 8 · mode_xmas / 長按彩蛋 (#00)</span>
       <h2>《聖誕星夜》限定彩蛋 (12/25)</h2>
-      <p class="sub">12/25 自動觸發，或隨時長按主頁語錄 3 秒預覽（30 秒自動還原）</p>
+      <p class="sub">12/25 自動觸發，或隨時長按主頁語錄 3 秒常駐鎖定（禁搖晃換圖）</p>
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480">
             <img class="bg-art" src="./assets/weather/00_christmas_egg/christmas_starry_r60_preview.png" alt="聖誕星夜" />
             <div class="quote-box" style="top:280px">
-              <div class="q-line t-shadow" data-zh="冬天很快就要來了；我真慶幸聖誕節是在冬天——" data-en="It will soon be winter now; I am so glad">冬天很快就要來了；我真慶幸聖誕節是在冬天——</div>
-              <div class="q-line t-shadow" data-zh="這就是為什麼在所有季節裡，我最喜歡冬天。" data-en="Christmas comes in winter — that's why I like winter best.">這就是為什麼在所有季節裡，我最喜歡冬天。</div>
-              <div class="q-au t-shadow" data-zh="— 文森・梵谷" data-en="-- Vincent van Gogh">— 文森・梵谷</div>
+              <div class="q-line t-shadow" data-zh="★ Merry Christmas ★" data-en="">★ Merry Christmas ★</div>
+              <div class="q-line t-shadow" data-zh="願妳的星空一直明亮。" data-en="★ Merry Christmas ★">願妳的星空一直明亮。</div>
+              <div class="q-au t-shadow" data-zh="May your stars always shine." data-en="May your stars always shine.">May your stars always shine.</div>
             </div>
             <div style="position:absolute;left:110px;top:418px;width:260px;height:38px;background:rgba(20,20,20,0.72);border:1px solid rgba(255,206,0,0.5);border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#ffce00;font-weight:700" data-zh="✦ 12/25 聖誕限定版 ✦" data-en="✦ Christmas Special Edition ✦">✦ 12/25 聖誕限定版 ✦</div>
           </div>
@@ -598,19 +598,19 @@
         </div>
       </div>
       <div class="notes">
-        <strong>v0.10.4 專屬配對：</strong>長按語錄 3 秒即時切換至客製油畫《聖誕星夜》並自動顯示 <strong>#00 梵谷聖誕冬天名言</strong>，30 秒後自動還原原本的畫作與語錄。
+        <strong>v0.10.5 專屬祝福與鎖定：</strong>長按語錄 3 秒切換至《聖誕星夜》並常駐顯示 <strong>★ Merry Christmas ★／願妳的星空一直明亮。／May your stars always shine.</strong>；此狀態下<strong>禁止搖晃換圖、無 30 秒自動還原</strong>，輕點螢幕可正常開啟 HUD，僅於手動點按「換幅名畫」時才切換離開。
       </div>
     </div>
   </div>
 
   <div class="flow-box">
-    <h2>觸控、感測器與省電互動規格（v0.10.4 現行實作基準）</h2>
+    <h2>觸控、感測器與省電互動規格（v0.10.5 現行實作基準）</h2>
     <table>
       <thead>
         <tr>
           <th style="width:24%">操作／感測事件</th>
           <th style="width:24%">觸發條件</th>
-          <th>系統實際行為（v0.10.4）</th>
+          <th>系統實際行為（v0.10.5）</th>
         </tr>
       </thead>
       <tbody>
@@ -632,17 +632,17 @@
         <tr>
           <td><strong>長按語錄 3 秒</strong></td>
           <td>按住主頁語錄區 3 秒</td>
-          <td>觸發《聖誕星夜》限定彩蛋預覽並同步顯示 <code>#00</code> 聖誕冬天名言，30 秒後自動還原原畫作與語錄。</td>
+          <td>切換至《聖誕星夜》並常駐顯示 <code>#00</code> 專屬祝福（取消 30 秒自動還原、鎖定搖晃換圖），唯有輕點喚出 HUD 手動按「換幅名畫」才切換離開。</td>
         </tr>
         <tr>
           <td><strong>畫作與名言配對規則</strong></td>
           <td>自動聯動 vs. 手動切換</td>
-          <td>開機、氣象自動換畫、定時輪播、聖誕彩蛋時<strong>自動顯示該幅畫作專屬名言（00–31）</strong>；使用者手動按「換幅名畫」、「換句語錄」或搖一搖時則<strong>自由搭配、不強制綁定</strong>。</td>
+          <td>開機、氣象自動換畫、定時輪播、聖誕彩蛋時<strong>自動顯示該幅畫作專屬名言（00–31）</strong>；日常隨機語錄池排除 <code>#00</code>（僅從 <code>01–31</code> 抽取），手動切換時自由搭配。</td>
         </tr>
         <tr>
           <td><strong>BMI270 搖一搖（Shake）</strong></td>
           <td>手持輕搖畫框</td>
-          <td>於主頁立即切換下一幅內建名畫（32 幅離線秒切）並隨機抽取新語錄。</td>
+          <td>於一般主頁立即切換下一幅內建名畫（31 幅日常畫作離線秒切）並隨機抽取 <code>#01–#31</code> 語錄；於《聖誕星夜》鎖定狀態下則<strong>忽略搖晃、不換圖</strong>。</td>
         </tr>
         <tr>
           <td><strong>BMI270 面朝下（Flip）</strong></td>

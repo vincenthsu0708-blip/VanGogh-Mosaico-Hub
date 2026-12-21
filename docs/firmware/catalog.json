@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.10.5（CI 自動編譯發佈）：feat(xmas): v0.10.5 Christmas Starry Night blessing, shake lock & permanent hold。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.10.5（必同時寫入 main_app 與 ui_apps）：(1) 《聖誕星夜》#00 文案改為白字「★ Merry Christmas ★ / 願妳的星空一直明亮。」搭金黃字「May your stars always shine.」（12/25 卡片同步更新），並補齊繁中字型子集；(2) 長按 3 秒切換《聖誕星夜》後常駐鎖定（取消 30 秒自動還原、禁止搖晃換圖），輕點螢幕正常喚出 HUD，唯有手動按「換幅名畫」才離開；(3) 日常隨機語錄池排除 #00，確保專屬祝福只出現於《聖誕星夜》。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
