@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.10.7（CI 自動編譯發佈）：fix(ui): trim unused font_charset glyphs so v0.10.7 ui_apps.bin fits under 1 MiB。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.10.7（必同時寫入 main_app 與 ui_apps）：(1) 修復連網出現天氣後長按語錄 3 秒無反應問題（長按事件同步掛載至全主畫布 canvas_tap，並以 last_quote_y 快取避免每 5 秒電量輪詢干擾手勢）；(2) 語錄字體放大至 20px（與按鈕視覺等大，重排 5 句英文名言全數不截斷）；(3) 首頁城市天氣放大至 24px，AQI 與 PM2.5 同步放大至 20px 並移至大氣溫右側上下兩行並列顯示。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
