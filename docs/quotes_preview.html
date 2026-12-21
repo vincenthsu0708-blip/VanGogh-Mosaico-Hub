@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>30 句中英雙語隨機語錄 — VanGogh-Mosaico-Frame</title>
+  <title>32 幅畫作與中英雙語真實名言對應總覽 — VanGogh-Mosaico-Frame</title>
   <style>
     :root {
       --bg: #141414;
       --surface: #1f1f1f;
+      --surface-2: #262626;
       --border: #2e2e2e;
       --yellow: #ffce00;
       --ivory: #f7f5ee;
       --muted: #b8b3a6;
+      --tag-bg: rgba(255, 206, 0, 0.14);
     }
     * { box-sizing: border-box; }
     body {
@@ -19,26 +21,59 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--ivory);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 28px 18px 64px;
     }
-    .container { max-width: 980px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
     header {
       border-left: 6px solid var(--yellow);
       background: var(--surface);
       padding: 22px 24px;
-      border-radius: 6px;
-      margin-bottom: 24px;
-    }
-    h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); }
-    .sub { margin: 0; color: var(--muted); font-size: 14px; }
-    .spotlight {
-      background: linear-gradient(135deg, #1f1f1f, #181818);
-      border: 1px solid var(--yellow);
       border-radius: 8px;
+      margin-bottom: 22px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(22px, 3.8vw, 30px); }
+    .sub { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .rule-note {
+      display: inline-block;
+      background: var(--tag-bg);
+      border: 1px solid rgba(255, 206, 0, 0.35);
+      color: #f9e699;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 0;
+    }
+    .spotlight {
+      background: linear-gradient(135deg, #212121, #171717);
+      border: 1px solid var(--yellow);
+      border-radius: 10px;
       padding: 24px;
       margin-bottom: 24px;
-      text-align: center;
+      display: grid;
+      grid-template-columns: 144px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .spotlight { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+    .spot-thumb {
+      width: 144px;
+      height: 144px;
+      border-radius: 20px;
+      background: #0c0c0c;
+      padding: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .spot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 14px;
     }
     .spot-tag {
       display: inline-block;
@@ -48,11 +83,19 @@
       font-size: 12px;
       padding: 3px 10px;
       border-radius: 4px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
-    .spot-zh { font-size: 22px; font-weight: 700; margin: 0 0 8px; }
-    .spot-en { font-size: 15px; color: var(--muted); margin: 0 0 10px; font-style: italic; }
-    .spot-author { font-size: 14px; color: var(--yellow); margin: 0 0 16px; }
+    .spot-art {
+      font-size: 14px;
+      color: #e6dfd0;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .spot-zh { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+    .spot-en { font-size: 14.5px; color: var(--muted); margin: 0 0 10px; font-style: italic; }
+    .spot-author { font-size: 14px; color: var(--yellow); margin: 0 0 16px; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 640px) { .actions { justify-content: center; } }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -60,116 +103,553 @@
       background: var(--yellow);
       color: #141414;
       border: none;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 6px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       text-decoration: none;
     }
+    .btn:hover { filter: brightness(1.06); }
     .btn-outline {
       background: transparent;
       color: var(--ivory);
       border: 1px solid var(--border);
-      margin-left: 8px;
     }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--yellow);
+      color: #141414;
+      border-color: var(--yellow);
+      font-weight: 700;
+    }
+    .count-info { font-size: 13px; color: var(--muted); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--surface);
+      border: 1px solid var(--border);
       border-left: 4px solid var(--yellow);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
     }
-    .num { font-size: 11px; color: var(--yellow); font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
-    .zh { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
-    .en { font-size: 13px; color: var(--muted); margin: 0 0 8px; font-style: italic; }
-    .au { font-size: 12px; color: var(--yellow); margin: 0; }
+    .card:hover { border-color: rgba(255, 206, 0, 0.55); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .thumb {
+      width: 64px;
+      height: 64px;
+      flex: 0 0 64px;
+      border-radius: 12px;
+      background: #0c0c0c;
+      padding: 3px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 9px;
+    }
+    .art-meta { min-width: 0; }
+    .num {
+      display: inline-block;
+      font-size: 11px;
+      color: #141414;
+      background: var(--yellow);
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .art-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ivory);
+    }
+    .art-ctx {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .zh { font-size: 15.5px; font-weight: 700; margin: 0; color: var(--ivory); }
+    .en { font-size: 13px; color: var(--muted); margin: 0; font-style: italic; }
+    .au {
+      font-size: 12.5px;
+      color: var(--yellow);
+      margin: auto 0 0;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>📖 30 句中英雙語隨機語錄總覽</h1>
-      <p class="sub">VanGogh-Mosaico-Frame 內建梵谷書信與書香選摘（v0.5.0+）· 直接以外陰影壓印於畫作之上，中／英雙語即時同步。</p>
+      <h1>📖 全系列 32 幅畫作與真實名言對應總覽（中英完整版）</h1>
+      <p class="sub">VanGogh-Mosaico-Frame 32 幅畫作（00–31）專屬對應之梵谷書信與文學名家真實名言，中／英雙語與署名完整同步。</p>
+      <p class="rule-note">💡 搭配規則：每幅畫作預設對應專屬名言（自動氣象聯動／輪播／聖誕彩蛋時同步呈現）；當使用者手動切換畫作或語錄時，則自由切換、不再強制配對。</p>
     </header>
 
     <section class="spotlight">
-      <div class="spot-tag">隨機抽一句 · Random Quote Preview</div>
-      <p class="spot-zh" id="spot-zh"></p>
-      <p class="spot-en" id="spot-en"></p>
-      <p class="spot-author" id="spot-au"></p>
+      <div class="spot-thumb">
+        <img id="spot-img" src="" alt="" />
+      </div>
       <div>
-        <button class="btn" id="btn-rand">🎲 隨機換一句</button>
-        <a class="btn btn-outline" href="./index.html#preview">← 返回燒錄中心</a>
+        <div class="spot-tag" id="spot-tag">隨機預覽 · Random Paired Quote</div>
+        <p class="spot-art" id="spot-art"></p>
+        <p class="spot-zh" id="spot-zh"></p>
+        <p class="spot-en" id="spot-en"></p>
+        <p class="spot-author" id="spot-au"></p>
+        <div class="actions">
+          <button class="btn" id="btn-rand">🎲 隨機抽一組畫作與名言</button>
+          <a class="btn btn-outline" href="./weather_gallery_preview.html">🖼️ 32 幅畫作實圖預覽</a>
+          <a class="btn btn-outline" href="./index.html#preview">← 返回燒錄中心</a>
+        </div>
       </div>
     </section>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">全部 32 幅</button>
+        <button class="chip" data-filter="vangogh">文森・梵谷書信 (22)</button>
+        <button class="chip" data-filter="literary">文學與藝術名家 (10)</button>
+      </div>
+      <div class="count-info" id="count-info">顯示 32 / 32 組對應</div>
+    </div>
 
     <section class="grid" id="quote-grid"></section>
   </div>
 
   <script>
     const QUOTES = [
-      ["我夢見了畫，然後畫下了夢。", "I dream my painting, and I paint my dream.", "文森・梵谷 / Vincent van Gogh"],
-      ["偉大的事物由一連串微小的事匯聚而成。", "Great things are done by a series of small things brought together.", "文森・梵谷 / Vincent van Gogh"],
-      ["若真心熱愛自然，處處都能發現美。", "If you truly love nature, you will find beauty everywhere.", "文森・梵谷 / Vincent van Gogh"],
-      ["我總是做著還不會的事，好學會如何去做。", "I am always doing what I cannot do yet, in order to learn how to do it.", "文森・梵谷 / Vincent van Gogh"],
-      ["黑夜往往比白晝更有生命力與色彩。", "The night is more alive and more richly colored than the day.", "文森・梵谷 / Vincent van Gogh"],
-      ["書本是一盞燈，總在意想不到的夜晚亮起。", "A book is a lantern that lights up the most unexpected nights.", "書香選摘 / Literary Note"],
-      ["把一本好書遞到對的人手中，就是溫柔策展。", "Placing the right book in the right hands is gentle curation.", "書香選摘 / Literary Note"],
-      ["仰望星空，總讓我忍不住開始做夢。", "Looking at the stars always makes me dream.", "文森・梵谷 / Vincent van Gogh"],
-      ["平凡的日子裡，藏著最動人的光影。", "Ordinary days hide the most moving light and shadow.", "文森・梵谷 / Vincent van Gogh"],
-      ["沒有什麼比熱愛人們更具藝術性。", "There is nothing more truly artistic than to love people.", "文森・梵谷 / Vincent van Gogh"],
-      ["在心中保有一片花田，四季皆是春天。", "Keep a field of blossoms within, and every season is spring.", "文森・梵谷 / Vincent van Gogh"],
-      ["慢慢走，才能看清陽光落在葉片上的顏色。", "Walk slowly to see the color of sunlight resting on every leaf.", "文森・梵谷 / Vincent van Gogh"],
-      ["每一頁翻開的書，都是通往遠方的窗。", "Every turned page is a window opening onto distant worlds.", "書香選摘 / Literary Note"],
-      ["內心若有光，再暗的夜也能畫出星辰。", "With light inside, even the darkest night can be painted with stars.", "文森・梵谷 / Vincent van Gogh"],
-      ["別害怕犯錯，筆觸正因真實而動人。", "Do not fear mistakes; honest brushstrokes move the heart.", "文森・梵谷 / Vincent van Gogh"],
-      ["風起的時候，麥田會唱出金色的歌。", "When the wind rises, the wheat field sings a golden song.", "文森・梵谷 / Vincent van Gogh"],
-      ["閱讀讓人用一生，活出千百種人生。", "Reading lets us live a thousand lives within a single lifetime.", "書香選摘 / Literary Note"],
-      ["色彩本身就能訴說語言無法表達的情感。", "Color expresses something in itself beyond what words can say.", "文森・梵谷 / Vincent van Gogh"],
-      ["即使是最微小的花朵，也向著陽光綻放。", "Even the smallest flower turns boldly toward the sun.", "文森・梵谷 / Vincent van Gogh"],
-      ["靜下心來聽雨，世界會變得柔軟而清晰。", "Listen quietly to the rain, and the world turns soft and clear.", "書香選摘 / Literary Note"],
-      ["真正重要的東西，必須用心去感受。", "What is essential is invisible to the eye; feel with the heart.", "小王子 / The Little Prince"],
-      ["願你今天遇見一本書，也遇見更好的自己。", "May you meet a good book today, and a better version of yourself.", "書香選摘 / Literary Note"],
-      ["靈感不會憑空而來，它藏在日復一日的耕耘。", "Inspiration grows quietly from faithful work day after day.", "文森・梵谷 / Vincent van Gogh"],
-      ["在繁忙之中留一點空白，讓靈魂深呼吸。", "Leave a quiet margin in busy days so the soul can breathe.", "書香選摘 / Literary Note"],
-      ["黃色是希望的顏色，也是太陽的溫度。", "How wonderful yellow is! It stands for the sun and for hope.", "文森・梵谷 / Vincent van Gogh"],
-      ["畫布上的每一道紋理，都是時間的禮物。", "Every texture upon the canvas is a quiet gift of time.", "文森・梵谷 / Vincent van Gogh"],
-      ["好書如良友，安靜陪伴每個需要光亮的時刻。", "A good book is a faithful friend in every quiet hour.", "書香選摘 / Literary Note"],
-      ["走進美術館，其實是走進自己的內心。", "Stepping into a museum is stepping into your own quiet heart.", "策展筆記 / Curatorial Note"],
-      ["只要還在創作與閱讀，生命就永遠年輕。", "As long as we create and read, life remains forever young.", "書香選摘 / Literary Note"],
-      ["願星夜的微風，溫柔守護你的每一個夜晚。", "May the starry night breeze gently guard your every evening.", "文森・梵谷 / Vincent van Gogh"],
+      {
+        id: "00",
+        art: "《聖誕星夜》",
+        ctx: "12/25 聖誕限定",
+        img: "./assets/weather/00_christmas_egg/christmas_starry_r60_preview.png",
+        zh: "冬天很快就要來了；我真慶幸聖誕節是在冬天——這就是為什麼在所有季節裡，我最喜歡冬天。",
+        en: "It will soon be winter now; I am so glad Christmas comes in winter — that's why I like winter best of all the seasons.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "01",
+        art: "《向日葵》",
+        ctx: "晴天白天",
+        img: "./assets/weather/01_sunny_day/sunflowers_r60_preview.png",
+        zh: "陽光，一種我找不到更好詞彙形容的光芒，只能稱之為黃色——淡硫磺黃、淡檸檬黃、金黃。黃色多麼美麗！",
+        en: "Sunshine, a light which, for want of a better word I can only call yellow — pale sulphur yellow, pale lemon, gold. How beautiful yellow is!",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "02",
+        art: "《盛開的杏花》",
+        ctx: "多雲舒適白天",
+        img: "./assets/weather/02_partly_cloudy/almond_blossom_r60_preview.png",
+        zh: "若真心熱愛自然，處處都能發現美。",
+        en: "If you truly love nature, you will find beauty everywhere.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "03",
+        art: "《星夜》",
+        ctx: "晴朗深夜",
+        img: "./assets/weather/03_clear_night/starry_night_r60_preview.png",
+        zh: "就我而言，我對任何事都沒有把握，但仰望星空總讓我做夢。",
+        en: "For my part, I know nothing with any certainty, but the sight of the stars makes me dream.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "04",
+        art: "《隆河上的星夜》",
+        ctx: "傍晚與初夜",
+        img: "./assets/weather/04_evening_night/starry_rhone_r60_preview.png",
+        zh: "我常覺得黑夜比白晝更有生命力，色彩也更豐富。",
+        en: "It often seems to me that the night is much more alive and richly coloured than the day.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "05",
+        art: "《麥田群鴉》",
+        ctx: "陰雨、霧或雷雨",
+        img: "./assets/weather/05_rain_overcast/wheatfield_crows_r60_preview.png",
+        zh: "人必須長久而刻苦地工作，才能抵達真實。",
+        en: "One must work long and hard to arrive at the truthful.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "06",
+        art: "《夜間露天咖啡座》",
+        ctx: "週末夜晚／溫馨閱讀",
+        img: "./assets/weather/06_cozy_cafe/cafe_terrace_r60_preview.png",
+        zh: "沒有什麼比熱愛人們更具真正的藝術性。",
+        en: "There is nothing more truly artistic than to love people.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "07",
+        art: "《鳶尾花》",
+        ctx: "春季微風／花季晴天",
+        img: "./assets/weather/07_spring_garden/irises_r60_preview.png",
+        zh: "盡你所能去發現事物的美，大多數人發現的美都太少了。",
+        en: "Find things beautiful as much as you can, most people find too little beautiful.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "08",
+        art: "《黃房子》",
+        ctx: "晴朗溫暖午後",
+        img: "./assets/weather/08_warm_afternoon/yellow_house_r60_preview.png",
+        zh: "色彩本身就能表達某些東西。人不能沒有它，必須善用它。",
+        en: "Colour expresses something in itself. One can't do without it; one must make use of it.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "09",
+        art: "《在亞爾的臥室》",
+        ctx: "書房靜謐／睡前待機",
+        img: "./assets/weather/09_reading_room/bedroom_arles_r60_preview.png",
+        zh: "書本是一種獨一無二、可以隨身攜帶的魔法。",
+        en: "Books are a uniquely portable magic.",
+        author: "史蒂芬・金 / Stephen King",
+        group: "literary"
+      },
+      {
+        id: "10",
+        art: "《麥田裡的絲柏樹》",
+        ctx: "微風晴天／戶外風景",
+        img: "./assets/weather/10_cypresses/wheat_cypresses_r60_preview.png",
+        zh: "在大自然的一切之中，好比樹木，我看見了彷彿存在其中的表情與靈魂。",
+        en: "In all of nature, in trees for instance, I see expression and a soul, as it were.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "11",
+        art: "《紅葡萄園》",
+        ctx: "秋日黃昏／暖色調",
+        img: "./assets/weather/11_red_vineyard/red_vineyard_r60_preview.png",
+        zh: "熱愛許多事物是好的，因為真正的力量蘊含其中；愛得越多，成就越多，凡出於愛所做的事，都會做得很好。",
+        en: "It is good to love many things, for therein lies the true strength, and whosoever loves much performs much, and can accomplish much, and what is done in love is well done.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "12",
+        art: "《日落時的播種者》",
+        ctx: "日落黃昏／下班時刻",
+        img: "./assets/weather/12_sower_sunset/sower_sunset_r60_preview.png",
+        zh: "偉大的事物由一連串微小的事匯聚而成。",
+        en: "Great things are done by a series of small things brought together.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "13",
+        art: "《朗盧橋》",
+        ctx: "晴朗早晨／清新風景",
+        img: "./assets/weather/13_langlois_bridge/langlois_bridge_r60_preview.png",
+        zh: "永遠保持多走路、熱愛自然，因為這才是越來越懂得藝術的真正方式。",
+        en: "Always continue walking a lot and loving nature, for that's the real way to learn to understand art better and better.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "14",
+        art: "《橄欖樹》",
+        ctx: "豔陽午後／地中海風格",
+        img: "./assets/weather/14_olive_trees/olive_trees_r60_preview.png",
+        zh: "人應該傾聽的不是畫家的語言，而是大自然的語言。",
+        en: "It is not the language of painters but the language of nature which one should listen to.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "15",
+        art: "《聖瑪莉海灘的漁船》",
+        ctx: "夏日海風／晴天",
+        img: "./assets/weather/15_fishing_boats/fishing_boats_r60_preview.png",
+        zh: "說到底，沒有任何樂趣比得上閱讀！人對任何事物都比對一本書更快感到厭倦！",
+        en: "I declare after all there is no enjoyment like reading! How much sooner one tires of any thing than of a book!",
+        author: "珍・奧斯汀 / Jane Austen",
+        group: "literary"
+      },
+      {
+        id: "16",
+        art: "《盛開的桃花》",
+        ctx: "春日清晨／柔和晴天",
+        img: "./assets/weather/16_peach_blossom/peach_blossom_r60_preview.png",
+        zh: "童年時期，或許沒有哪段日子比我們與摯愛之書共度的時光活得更加充實。",
+        en: "There are perhaps no days of our childhood we lived so fully as those we spent with a favorite book.",
+        author: "馬塞爾・普魯斯特 / Marcel Proust",
+        group: "literary"
+      },
+      {
+        id: "17",
+        art: "《梵谷自畫像 (1889)》",
+        ctx: "致敬特輯",
+        img: "./assets/weather/17_self_portrait/self_portrait_r60_preview.png",
+        zh: "世上最偉大的事，就是一個人懂得如何屬於自己。",
+        en: "The greatest thing in the world is for a man to know that he is his own.",
+        author: "米歇爾・德・蒙田 / Michel de Montaigne",
+        group: "literary"
+      },
+      {
+        id: "18",
+        art: "《夾竹桃與書本》",
+        ctx: "書香特輯",
+        img: "./assets/weather/18_oleanders_books/oleanders_books_r60_preview.png",
+        zh: "讀書人在死前能活過千百種人生；不讀書的人只活過一次。",
+        en: "A reader lives a thousand lives before he dies. The man who never reads lives only one.",
+        author: "喬治・R・R・馬丁 / George R. R. Martin",
+        group: "literary"
+      },
+      {
+        id: "19",
+        art: "《奧維爾教堂》",
+        ctx: "黃昏／陰天過渡",
+        img: "./assets/weather/19_auvers_church/auvers_church_r60_preview.png",
+        zh: "唯有透過心靈才能看得清楚；真正重要的東西，用眼睛是看不見的。",
+        en: "It is only with the heart that one can see rightly; what is essential is invisible to the eye.",
+        author: "安東尼・聖修伯里 / Antoine de Saint-Exupéry",
+        group: "literary"
+      },
+      {
+        id: "20",
+        art: "《有絲柏和星星的道路》",
+        ctx: "黑夜／深夜輪播",
+        img: "./assets/weather/20_cypress_star/cypress_star_r60_preview.png",
+        zh: "清楚地意識到高處的星辰與無垠，那麼人生終究會顯得近乎迷人。",
+        en: "Be clearly aware of the stars and infinity on high. Then life seems almost enchanted after all.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "21",
+        art: "《雨中的奧維爾風景》",
+        ctx: "雨天／降雨",
+        img: "./assets/weather/21_auvers_rain/auvers_rain_r60_preview.png",
+        zh: "書本是最安靜也最忠誠的朋友，是最平易近人、最有智慧的顧問，也是最有耐心的老師。",
+        en: "Books are the quietest and most constant of friends; they are the most accessible and wisest of counselors, and the most patient of teachers.",
+        author: "查爾斯・W・艾略特 / Charles W. Eliot",
+        group: "literary"
+      },
+      {
+        id: "22",
+        art: "《有絲柏的果園》",
+        ctx: "白天／微風晴天",
+        img: "./assets/weather/22_orchard_cypresses/orchard_cypresses_r60_preview.png",
+        zh: "如果我對自然與我的工作沒有愛，我就會感到不快樂。",
+        en: "If I felt no love for nature and my work, then I would be unhappy.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "23",
+        art: "《包紮耳朵的自畫像》",
+        ctx: "自畫像特輯",
+        img: "./assets/weather/23_bandaged_ear/bandaged_ear_r60_preview.png",
+        zh: "我總是做著還不會的事，好學會如何去做。",
+        en: "I am always doing what I cannot do yet, in order to learn how to do it.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "24",
+        art: "《收割者與升起的太陽》",
+        ctx: "清晨／日出晨光",
+        img: "./assets/weather/24_reaper_sunrise/reaper_sunrise_r60_preview.png",
+        zh: "我夢見我的畫，之後我將畫下我的夢。",
+        en: "I dream my picture, and afterwards I paint my dream.",
+        author: "讓-巴蒂斯特-卡米耶・柯洛 / Jean-Baptiste-Camille Corot",
+        group: "literary"
+      },
+      {
+        id: "25",
+        art: "《盛開的果園》",
+        ctx: "清晨／春日晴朗",
+        img: "./assets/weather/25_flowering_orchards/flowering_orchards_r60_preview.png",
+        zh: "為了生活而閱讀。",
+        en: "Read in order to live.",
+        author: "古斯塔夫・福樓拜 / Gustave Flaubert",
+        group: "literary"
+      },
+      {
+        id: "26",
+        art: "《絲柏樹》",
+        ctx: "白天／豔陽晴天",
+        img: "./assets/weather/26_cypresses_met/cypresses_met_r60_preview.png",
+        zh: "長時間地凝視事物，會使你成熟，並賦予你更深層的意義。",
+        en: "It is looking at things for a long time that ripens you and gives you a deeper meaning.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "27",
+        art: "《日落時的柳樹》",
+        ctx: "黃昏／落日餘暉",
+        img: "./assets/weather/27_willows_sunset/willows_sunset_r60_preview.png",
+        zh: "如果一個人無法享受一再重讀一本書的樂趣，那這本書就根本不值得一讀。",
+        en: "If one cannot enjoy reading a book over and over again, there is no use in reading it at all.",
+        author: "奧斯卡・王爾德 / Oscar Wilde",
+        group: "literary"
+      },
+      {
+        id: "28",
+        art: "《麥田（聖雷米系列）》",
+        ctx: "晴天／開闊好天氣",
+        img: "./assets/weather/28_wheat_field/wheat_field_r60_preview.png",
+        zh: "許多畫家在空白畫布前感到恐懼，但空白畫布害怕的是真正充滿熱情、敢於打破「你做不到」魔咒的畫家。",
+        en: "Many painters are afraid in front of the blank canvas, but the blank canvas is afraid of the real, passionate painter who dares and who has broken the spell of 'you can't' once and for all.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "29",
+        art: "《雨》",
+        ctx: "雨天／大雨陣雨",
+        img: "./assets/weather/29_rain_st_remy/rain_st_remy_r60_preview.png",
+        zh: "世上有線條與色彩的藝術，但也有文字的藝術，它同樣會流傳不朽。",
+        en: "There's an art of lines and colors, but there's an art of words that will endure just the same.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "30",
+        art: "《雪景》",
+        ctx: "起霧／寒流低溫",
+        img: "./assets/weather/30_landscape_snow/landscape_snow_r60_preview.png",
+        zh: "總有一個清晨，風向會轉變，冰雪會消融。因此我依然懷抱希望。",
+        en: "One morning the wind turns, and there is a thaw. And so I must still have hope.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      },
+      {
+        id: "31",
+        art: "《陰雲下的奧維爾麥田》",
+        ctx: "起霧／濃雲陰天",
+        img: "./assets/weather/31_thunderclouds/thunderclouds_r60_preview.png",
+        zh: "有時候當大自然如此迷人，我的心智會呈現一種驚人的清明，那時我不再意識到自己，畫作就彷彿在夢中向我湧來。",
+        en: "I have a terrible clarity of mind at times, when nature is so lovely these days, and then I'm no longer aware of myself and the painting comes to me as if in a dream.",
+        author: "文森・梵谷 / Vincent van Gogh",
+        group: "vangogh"
+      }
     ];
 
     let cur = -1;
+    let activeFilter = "all";
+
+    function updateFilterCounts() {
+      const vgCount = QUOTES.filter(q => q.group === "vangogh").length;
+      const litCount = QUOTES.filter(q => q.group === "literary").length;
+      document.querySelector('[data-filter="all"]').textContent = `全部 ${QUOTES.length} 幅`;
+      document.querySelector('[data-filter="vangogh"]').textContent = `文森・梵谷書信 (${vgCount})`;
+      document.querySelector('[data-filter="literary"]').textContent = `文學與藝術名家 (${litCount})`;
+    }
+
+    function showSpotlight(idx) {
+      cur = idx;
+      const q = QUOTES[cur];
+      const img = document.getElementById("spot-img");
+      img.src = q.img;
+      img.alt = q.art;
+      document.getElementById("spot-tag").textContent = `編號 #${q.id} · 專屬畫作名言預覽`;
+      document.getElementById("spot-art").textContent = `${q.art}（${q.ctx}）`;
+      document.getElementById("spot-zh").textContent = q.zh;
+      document.getElementById("spot-en").textContent = q.en;
+      document.getElementById("spot-au").textContent = `— ${q.author}`;
+    }
+
     function pickRandom() {
       let next = Math.floor(Math.random() * QUOTES.length);
       if (next === cur) next = (next + 1) % QUOTES.length;
-      cur = next;
-      const [zh, en, au] = QUOTES[cur];
-      document.getElementById("spot-zh").textContent = zh;
-      document.getElementById("spot-en").textContent = en;
-      document.getElementById("spot-au").textContent = `— ${au}`;
+      showSpotlight(next);
     }
 
-    const grid = document.getElementById("quote-grid");
-    QUOTES.forEach(([zh, en, au], idx) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="num">#${String(idx + 1).padStart(2, "0")}</div>
-        <p class="zh">${zh}</p>
-        <p class="en">${en}</p>
-        <p class="au">— ${au}</p>
-      `;
-      grid.appendChild(card);
+    function renderGrid() {
+      const grid = document.getElementById("quote-grid");
+      grid.innerHTML = "";
+      const list = activeFilter === "all" ? QUOTES : QUOTES.filter(q => q.group === activeFilter);
+      document.getElementById("count-info").textContent = `顯示 ${list.length} / ${QUOTES.length} 組對應`;
+
+      list.forEach((q) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="thumb"><img src="${q.img}" alt="${q.art}" loading="lazy" /></div>
+            <div class="art-meta">
+              <span class="num">#${q.id}</span>
+              <h2 class="art-title">${q.art}</h2>
+              <p class="art-ctx">${q.ctx}</p>
+            </div>
+          </div>
+          <p class="zh">${q.zh}</p>
+          <p class="en">${q.en}</p>
+          <p class="au">— ${q.author}</p>
+        `;
+        card.addEventListener("click", () => {
+          showSpotlight(QUOTES.indexOf(q));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        card.style.cursor = "pointer";
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderGrid();
     });
 
     document.getElementById("btn-rand").addEventListener("click", pickRandom);
+    updateFilterCounts();
+    renderGrid();
     pickRandom();
   </script>
 </body>
