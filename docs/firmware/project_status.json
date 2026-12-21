@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17 16:48 UTC+8",
+  "updated_at": "2026-12-21 15:30 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "feat/phase3-gsp-ui",
-  "commit": "v0.10.3",
-  "current_version": "0.10.3",
+  "commit": "v0.10.4",
+  "current_version": "0.10.4",
   "summary": "v0.10.2：補齊全 32 幅畫名、設定頁與 AQI 繁體中文字型缺字，並將 ui_apps.bin 瘦身至 862 KiB（全 32 幅內建 main_app，開機離線即用）。",
   "phases": [
     {
