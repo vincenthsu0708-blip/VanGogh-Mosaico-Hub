@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-21 15:30 UTC+8",
+  "updated_at": "2026-12-21 16:23 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.10.4",
-  "current_version": "0.10.4",
+  "commit": "v0.10.5",
+  "current_version": "0.10.5",
   "summary": "v0.10.4：全系列 32 幅畫作（00–31）一對一專屬中英真實名言對應（含 5 則《小王子》與巴布・狄倫雨天名言），自動聯動時預設配對、手動切換自由搭配；語錄升級 4 行 18px 底部對齊並重建繁中字型子集（ui_apps.bin 805 KiB）。",
   "phases": [
     {
