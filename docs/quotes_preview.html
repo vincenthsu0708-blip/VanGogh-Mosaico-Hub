@@ -245,8 +245,9 @@
     <div class="toolbar">
       <div class="filters" id="filters">
         <button class="chip active" data-filter="all">全部 32 幅</button>
-        <button class="chip" data-filter="vangogh">文森・梵谷書信 (22)</button>
-        <button class="chip" data-filter="literary">文學與藝術名家 (10)</button>
+        <button class="chip" data-filter="vangogh">文森・梵谷書信 (20)</button>
+        <button class="chip" data-filter="littleprince">《小王子》聖修伯里 (5)</button>
+        <button class="chip" data-filter="literary">文學與音樂名家 (7)</button>
       </div>
       <div class="count-info" id="count-info">顯示 32 / 32 組對應</div>
     </div>
@@ -421,10 +422,10 @@
         art: "《盛開的桃花》",
         ctx: "春日清晨／柔和晴天",
         img: "./assets/weather/16_peach_blossom/peach_blossom_r60_preview.png",
-        zh: "童年時期，或許沒有哪段日子比我們與摯愛之書共度的時光活得更加充實。",
-        en: "There are perhaps no days of our childhood we lived so fully as those we spent with a favorite book.",
-        author: "馬塞爾・普魯斯特 / Marcel Proust",
-        group: "literary"
+        zh: "正是你為你的玫瑰花費的時間，才使你的玫瑰變得如此重要。",
+        en: "It is the time you have wasted for your rose that makes your rose so important.",
+        author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry",
+        group: "littleprince"
       },
       {
         id: "17",
@@ -453,27 +454,27 @@
         img: "./assets/weather/19_auvers_church/auvers_church_r60_preview.png",
         zh: "唯有透過心靈才能看得清楚；真正重要的東西，用眼睛是看不見的。",
         en: "It is only with the heart that one can see rightly; what is essential is invisible to the eye.",
-        author: "安東尼・聖修伯里 / Antoine de Saint-Exupéry",
-        group: "literary"
+        author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry",
+        group: "littleprince"
       },
       {
         id: "20",
         art: "《有絲柏和星星的道路》",
         ctx: "黑夜／深夜輪播",
         img: "./assets/weather/20_cypress_star/cypress_star_r60_preview.png",
-        zh: "清楚地意識到高處的星辰與無垠，那麼人生終究會顯得近乎迷人。",
-        en: "Be clearly aware of the stars and infinity on high. Then life seems almost enchanted after all.",
-        author: "文森・梵谷 / Vincent van Gogh",
-        group: "vangogh"
+        zh: "星星之所以美麗，是因為有一朵看不見的花。",
+        en: "The stars are beautiful, because of a flower that cannot be seen.",
+        author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry",
+        group: "littleprince"
       },
       {
         id: "21",
         art: "《雨中的奧維爾風景》",
         ctx: "雨天／降雨",
         img: "./assets/weather/21_auvers_rain/auvers_rain_r60_preview.png",
-        zh: "書本是最安靜也最忠誠的朋友，是最平易近人、最有智慧的顧問，也是最有耐心的老師。",
-        en: "Books are the quietest and most constant of friends; they are the most accessible and wisest of counselors, and the most patient of teachers.",
-        author: "查爾斯・W・艾略特 / Charles W. Eliot",
+        zh: "有些人能感受到雨，但其他人只是被淋濕。",
+        en: "Some people feel the rain. Others just get wet.",
+        author: "巴布・狄倫 / Bob Dylan",
         group: "literary"
       },
       {
@@ -531,20 +532,20 @@
         art: "《日落時的柳樹》",
         ctx: "黃昏／落日餘暉",
         img: "./assets/weather/27_willows_sunset/willows_sunset_r60_preview.png",
-        zh: "如果一個人無法享受一再重讀一本書的樂趣，那這本書就根本不值得一讀。",
-        en: "If one cannot enjoy reading a book over and over again, there is no use in reading it at all.",
-        author: "奧斯卡・王爾德 / Oscar Wilde",
-        group: "literary"
+        zh: "你知道嗎……當一個人非常悲傷的時候，就會喜歡看日落。",
+        en: "You know—one loves the sunset, when one is so sad.",
+        author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry",
+        group: "littleprince"
       },
       {
         id: "28",
         art: "《麥田（聖雷米系列）》",
         ctx: "晴天／開闊好天氣",
         img: "./assets/weather/28_wheat_field/wheat_field_r60_preview.png",
-        zh: "許多畫家在空白畫布前感到恐懼，但空白畫布害怕的是真正充滿熱情、敢於打破「你做不到」魔咒的畫家。",
-        en: "Many painters are afraid in front of the blank canvas, but the blank canvas is afraid of the real, passionate painter who dares and who has broken the spell of 'you can't' once and for all.",
-        author: "文森・梵谷 / Vincent van Gogh",
-        group: "vangogh"
+        zh: "金黃色的麥子會讓我想起你，我也會愛上風吹過麥田的聲音。",
+        en: "The wheat, which is golden, will bring me back the thought of you. And I shall love to listen to the wind in the wheat.",
+        author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry",
+        group: "littleprince"
       },
       {
         id: "29",
@@ -583,10 +584,12 @@
 
     function updateFilterCounts() {
       const vgCount = QUOTES.filter(q => q.group === "vangogh").length;
+      const lpCount = QUOTES.filter(q => q.group === "littleprince").length;
       const litCount = QUOTES.filter(q => q.group === "literary").length;
       document.querySelector('[data-filter="all"]').textContent = `全部 ${QUOTES.length} 幅`;
       document.querySelector('[data-filter="vangogh"]').textContent = `文森・梵谷書信 (${vgCount})`;
-      document.querySelector('[data-filter="literary"]').textContent = `文學與藝術名家 (${litCount})`;
+      document.querySelector('[data-filter="littleprince"]').textContent = `《小王子》聖修伯里 (${lpCount})`;
+      document.querySelector('[data-filter="literary"]').textContent = `文學與音樂名家 (${litCount})`;
     }
 
     function showSpotlight(idx) {
