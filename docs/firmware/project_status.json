@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-21 16:23 UTC+8",
+  "updated_at": "2026-12-21 16:43 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.10.5",
-  "current_version": "0.10.5",
+  "commit": "v0.10.6",
+  "current_version": "0.10.6",
   "summary": "v0.10.5：《聖誕星夜》#00 改為「★ Merry Christmas ★／願妳的星空一直明亮。／May your stars always shine.」（同步更新 12/25 卡片與字型子集）；長按 3 秒進入後常駐鎖定、取消 30 秒還原且禁止搖晃換圖，輕點喚出 HUD 手動按「換幅名畫」才離開；日常隨機語錄池排除 #00（ui_apps.bin 806 KiB）。",
   "phases": [
     {
