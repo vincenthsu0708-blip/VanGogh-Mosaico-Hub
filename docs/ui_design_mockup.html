@@ -3,95 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VanGogh-Mosaico-Frame UI 視覺設計確認稿 (480×480 R60)</title>
+<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.10.4 · 480×480 R60)</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --ink: #f8fafc;
-    --muted: #94a3b8;
-    --gold: #f5c542;
-    --border: #334155;
+    --bg: #141414;
+    --panel: #1f1f1f;
+    --panel-2: #262626;
+    --ink: #f7f5ee;
+    --muted: #b8b3a6;
+    --gold: #ffce00;
+    --green: #7ce38b;
+    --border: #2e2e2e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
     line-height: 1.55;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
   header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 18px;
+    border-left: 6px solid var(--gold);
+    background: var(--panel);
+    padding: 20px 24px;
+    border-radius: 8px;
     margin-bottom: 24px;
   }
-  header h1 { margin: 0; font-size: 1.55rem; color: var(--gold); }
-  header p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
-  .controls { display: flex; gap: 10px; align-items: center; }
-  button.toggle {
-    background: #334155;
-    color: #fff;
-    border: 1px solid #475569;
+  header h1 { margin: 0; font-size: clamp(20px, 3.4vw, 28px); color: var(--ink); }
+  header h1 span { color: var(--gold); }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button.toggle, a.toggle {
+    background: var(--panel-2);
+    color: var(--ink);
+    border: 1px solid #3f3f3f;
     padding: 8px 14px;
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
   }
-  button.toggle.active { background: #0ea5e9; border-color: #38bdf8; }
+  button.toggle.active { background: var(--gold); color: #141414; border-color: var(--gold); }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(355px, 1fr));
+    gap: 22px;
   }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 12px;
     padding: 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
+  .card-head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 206, 0, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(255, 206, 0, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
   .card h2 {
     margin: 0 0 4px;
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     color: #fff;
     align-self: flex-start;
   }
   .card .sub {
     margin: 0 0 14px;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     color: var(--muted);
     align-self: flex-start;
   }
+  .mini-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mini-btn {
+    background: #2a2a2a;
+    color: var(--muted);
+    border: 1px solid #3c3c3c;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .mini-btn.active { background: var(--gold); color: #141414; border-color: var(--gold); font-weight: 700; }
+
+  /* 320×320 preview scaled cleanly from 480×480 (scale = 2/3, R60 -> 40px) */
   .bezel {
-    width: 320px;
-    height: 320px;
-    background: #020617;
+    width: 340px;
+    height: 340px;
+    background: #070707;
     padding: 10px;
     border-radius: 48px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #334155;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), inset 0 0 0 2px #343434;
     position: relative;
   }
   .screen {
-    width: 100%;
-    height: 100%;
-    border-radius: 38px;
+    width: 320px;
+    height: 320px;
+    border-radius: 40px;
     overflow: hidden;
     position: relative;
+    background: #141414;
+  }
+  .canvas-480 {
+    width: 480px;
+    height: 480px;
+    transform: scale(0.6666667);
+    transform-origin: top left;
+    position: relative;
+    overflow: hidden;
+    background: #141414;
+    color: #f7f5ee;
+    user-select: none;
+  }
+  .bg-art {
+    position: absolute;
+    inset: 0;
+    width: 480px;
+    height: 480px;
+    object-fit: cover;
   }
   .r60-guide {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    border-radius: 38px;
+    border-radius: 40px;
     box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.85);
     display: none;
   }
@@ -103,258 +166,493 @@
     transform: translateX(-50%);
     font-size: 10px;
     color: #38bdf8;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.88);
     padding: 1px 6px;
     border-radius: 4px;
   }
   body.show-r60 .r60-guide { display: block; }
+
+  /* Shared real-UI typography */
+  .t-shadow { text-shadow: 0 2px 6px rgba(0,0,0,0.92), 2px 2px 0 rgba(0,0,0,0.85); }
+  .w-hero {
+    position: absolute;
+    left: 34px; top: 16px; width: 412px; height: 152px;
+    text-align: center;
+  }
+  .w-city { font-size: 22px; font-weight: 700; margin-top: 6px; line-height: 30px; }
+  .w-temp { font-size: 76px; font-weight: 800; line-height: 82px; letter-spacing: -2px; }
+  .w-aqi  { font-size: 18px; font-weight: 700; color: #ffce00; line-height: 26px; }
+
+  .quote-box {
+    position: absolute;
+    left: 24px; top: 296px; width: 432px; height: 126px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    transition: top 0.2s ease;
+  }
+  .quote-box.offline { top: 177px; }
+  .q-line { font-size: 18px; font-weight: 700; line-height: 24px; color: #f7f5ee; }
+  .q-au   { font-size: 18px; font-weight: 700; line-height: 24px; color: #ffce00; margin-top: 4px; }
+
+  .low-bat-pill {
+    position: absolute;
+    left: 106px; top: 424px; width: 268px; height: 36px;
+    background: rgba(185, 28, 28, 0.9);
+    border: 1px solid #fca5a5;
+    border-radius: 18px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .low-bat-pill.show { display: flex; }
+
+  /* HUD Overlay */
+  .hud {
+    position: absolute;
+    left: 0; top: 292px; width: 480px; height: 188px;
+    background: rgba(20, 20, 20, 0.9);
+    padding: 0 36px;
+  }
+  .hud-bar { width: 408px; height: 3px; background: #ffce00; }
+  .hud-title { font-size: 22px; font-weight: 700; margin-top: 9px; line-height: 30px; }
+  .hud-sub { font-size: 15px; color: #c8c3b4; line-height: 22px; margin-bottom: 10px; }
+  .hud-row1 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 8px; }
+  .hud-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .hbtn {
+    height: 44px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700;
+    background: #242424; color: #f7f5ee;
+  }
+  .hbtn.gold { background: #ffce00; color: #141414; }
+  .hbtn.warm { background: #2a261a; color: #ffce00; border: 1px solid rgba(255,206,0,0.35); }
+
+  /* Forecast Mode */
+  .fc-hdr { position: absolute; left: 24px; top: 16px; width: 432px; text-align: center; font-size: 20px; font-weight: 700; color: #ffce00; }
+  .fc-cards { position: absolute; left: 24px; top: 52px; width: 432px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fc-mini { background: #1f1f1f; border-radius: 8px; padding: 8px 12px; height: 58px; display: flex; flex-direction: column; justify-content: center; }
+  .fc-mini .k { font-size: 13px; color: #b8b3a6; }
+  .fc-mini .v { font-size: 18px; font-weight: 700; color: #f7f5ee; }
+  .fc-list { position: absolute; left: 24px; top: 118px; width: 432px; height: 298px; background: #1c1c1c; border-radius: 10px; padding: 8px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .fc-row { display: grid; grid-template-columns: 58px 34px 52px 44px 1fr 44px; align-items: center; font-size: 16px; font-weight: 600; }
+  .fc-rain { color: #60a5fa; font-size: 14px; text-align: center; }
+  .fc-lo { color: #94a3b8; text-align: right; padding-right: 8px; }
+  .fc-hi { color: #f7f5ee; padding-left: 8px; }
+  .fc-track { height: 7px; background: #2d2d2d; border-radius: 4px; position: relative; overflow: hidden; }
+  .fc-bar { position: absolute; top: 0; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #38bdf8, #ffce00); }
+  .btn-back-gold {
+    position: absolute; left: 110px; width: 260px; height: 44px;
+    background: #ffce00; color: #141414; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+  }
+
+  /* Pomodoro Mode */
+  .pomo-dim { position: absolute; inset: 0; background: rgba(20,20,20,0.72); }
+  .pomo-title { position: absolute; left: 32px; top: 24px; width: 416px; text-align: center; font-size: 22px; font-weight: 700; color: #ffce00; }
+  .pomo-sub { position: absolute; left: 28px; top: 58px; width: 424px; text-align: center; font-size: 16px; color: #c8c3b4; }
+  .pomo-time { position: absolute; left: 0; top: 100px; width: 480px; text-align: center; font-size: 76px; font-weight: 800; line-height: 86px; }
+  .pomo-track { position: absolute; left: 60px; top: 200px; width: 360px; height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
+  .pomo-fill { width: 65%; height: 100%; background: #ffce00; }
+  .pomo-durs { position: absolute; left: 48px; top: 228px; width: 384px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+  .pomo-dur {
+    height: 42px; background: #242424; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700; color: #f7f5ee; border: 2px solid transparent; cursor: pointer;
+  }
+  .pomo-dur.sel { border-color: #ffce00; color: #ffce00; }
+  .pomo-sound {
+    position: absolute; left: 48px; top: 284px; width: 384px; height: 48px;
+    background: #1f1f1f; border-radius: 8px; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 700;
+  }
+  .pomo-act { position: absolute; left: 48px; top: 346px; width: 384px; display: grid; grid-template-columns: 244px 128px; gap: 12px; }
+  .pomo-go { height: 50px; background: #ffce00; color: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; }
+  .pomo-rst { height: 50px; background: #2a2a2a; color: #f7f5ee; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+  .pomo-back { position: absolute; left: 110px; top: 412px; width: 260px; height: 44px; background: #242424; color: #f7f5ee; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; }
+
+  /* Settings Mode */
+  .set-hdr { position: absolute; left: 44px; top: 18px; width: 392px; display: flex; justify-content: space-between; align-items: center; }
+  .set-title { font-size: 21px; font-weight: 700; color: #ffce00; }
+  .set-bat { font-size: 17px; font-weight: 700; color: #7ce38b; }
+  .set-list { position: absolute; left: 40px; top: 56px; width: 400px; display: flex; flex-direction: column; gap: 5px; }
+  .set-row {
+    height: 42px; background: #1f1f1f; border-radius: 6px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 700;
+  }
+  .set-row.locked { background: #181818; color: #666; }
+  .set-row .val { color: #ffce00; }
+  .set-row.locked .val { color: #666; }
+
+  /* Wi-Fi & Card QR */
+  .qr-box {
+    background: #f7f5ee; border-radius: 10px; padding: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
   .notes {
     margin-top: 12px;
-    font-size: 0.83rem;
-    color: #cbd5e1;
+    font-size: 0.82rem;
+    color: #d6d2c7;
     width: 100%;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: 8px;
   }
+  .notes strong { color: var(--gold); }
   .flow-box {
     margin-top: 28px;
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 20px 22px;
   }
-  .flow-box h2 { margin: 0 0 12px; color: var(--gold); font-size: 1.1rem; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
-  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
-  th { background: #0f172a; color: #e2e8f0; }
+  .flow-box h2 { margin: 0 0 12px; color: var(--gold); font-size: 1.12rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: #161616; color: var(--gold); }
+  code { color: #fde68a; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.85em; }
 </style>
 </head>
 <body class="show-r60">
 <div class="wrap">
   <header>
     <div>
-      <h1>VanGogh-Mosaico-Frame — UI 視覺設計確認稿</h1>
-      <p>目標硬體：ESP-Mosaico 480×480 全彩 AMOLED（四角落具 R60 實體圓角）｜設計原則：油畫滿版延伸、資訊避開 R60 圓角</p>
+      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.10.4 UI 視覺設計確認稿</span></h1>
+      <p>目標硬體：ESP-Mosaico 480×480 AMOLED（R60 實體圓角）｜對齊現行 <code>components/app_hello/ui/main.json</code> 全 7 模式・8 畫面設計（Van Gogh Museum 視覺規範）</p>
     </div>
     <div class="controls">
-      <button id="btnR60" class="toggle active" onclick="toggleR60()">顯示 / 隱藏 R60 安全區參考線</button>
+      <button id="btnR60" class="toggle active" onclick="toggleR60()">R60 安全線：開</button>
+      <button id="btnLang" class="toggle" onclick="toggleLang()">介面語言：繁體中文</button>
+      <a class="toggle" href="./index.html#preview">← 返回燒錄中心</a>
     </div>
   </header>
 
   <div class="grid">
-    <!-- Screen 1: Weather Gallery -->
+    <!-- 1. Home Standby Weather Gallery -->
     <div class="card">
-      <h2>模式 1：梵谷氣象畫框（預設主頁）</h2>
-      <p class="sub">依天氣與時段自動切換名畫｜離線時自動降級顯示本機快取畫作</p>
+      <span class="badge">畫面 1 · mode_weather（預設主頁）</span>
+      <h2>梵谷氣象畫框＋專屬真實名言</h2>
+      <p class="sub">無框 iPhone 待機氣溫＋32 幅一對一中英真實名言（4 行 18px 底部對齊）</p>
+      <div class="mini-bar">
+        <button class="mini-btn active" id="mOnline" onclick="setHomeState('online')">在線氣象</button>
+        <button class="mini-btn" id="mOffline" onclick="setHomeState('offline')">離線語錄置中</button>
+        <button class="mini-btn" id="mLowBat" onclick="toggleLowBat()">低電量膠囊 (≤20%)</button>
+      </div>
       <div class="bezel">
         <div class="screen">
-          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0b1d47"/>
-                <stop offset="55%" stop-color="#1d4d8f"/>
-                <stop offset="100%" stop-color="#132a4f"/>
-              </linearGradient>
-            </defs>
-            <!-- Stylized Starry Night backdrop -->
-            <rect width="480" height="480" fill="url(#sky)"/>
-            <path d="M-10 190 Q90 120 190 185 T390 165 T500 180" fill="none" stroke="#60a5fa" stroke-width="26" stroke-linecap="round" opacity="0.55"/>
-            <path d="M10 230 Q120 170 230 220 T460 205" fill="none" stroke="#93c5fd" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
-            <circle cx="365" cy="128" r="44" fill="#fde047" opacity="0.22"/>
-            <circle cx="365" cy="128" r="24" fill="#facc15"/>
-            <circle cx="135" cy="120" r="18" fill="#fef08a" opacity="0.35"/>
-            <circle cx="135" cy="120" r="9" fill="#fef9c3"/>
-            <circle cx="245" cy="105" r="13" fill="#fde047" opacity="0.45"/>
-            <!-- Cypress silhouette -->
-            <path d="M72 480 C68 350 96 250 112 165 C124 255 138 355 142 480 Z" fill="#091322"/>
-            <!-- Rolling hills -->
-            <path d="M0 370 Q160 325 310 360 T480 345 L480 480 L0 480 Z" fill="#172554"/>
-
-            <!-- Bottom-center minimal glass pill (R60 safe!) -->
-            <rect x="86" y="388" width="308" height="62" rx="31" fill="#0f172a" fill-opacity="0.72" stroke="#f8fafc" stroke-opacity="0.22"/>
-            <text x="112" y="416" font-size="18" font-weight="bold" fill="#f8fafc">12/15 週二 · 台中</text>
-            <text x="112" y="438" font-size="14" fill="#cbd5e1">星夜 · 降雨機率 20%</text>
-            <text x="368" y="427" text-anchor="end" font-size="28" font-weight="bold" fill="#fde047">21°C</text>
-
-            <!-- Subtle top-center mode dots (R60 safe) -->
-            <circle cx="226" cy="28" r="4" fill="#fde047"/>
-            <circle cx="240" cy="28" r="4" fill="#ffffff" opacity="0.35"/>
-            <circle cx="254" cy="28" r="4" fill="#ffffff" opacity="0.35"/>
-          </svg>
+          <div class="canvas-480">
+            <img class="bg-art" src="./assets/weather/03_clear_night/starry_night_r60_preview.png" alt="星夜" />
+            <div class="w-hero" id="home-hero">
+              <div class="w-city t-shadow" data-zh="台北市 · 晴朗夜空" data-en="Taipei · Clear Night">台北市 · 晴朗夜空</div>
+              <div class="w-temp t-shadow">22°C</div>
+              <div class="w-aqi t-shadow" data-zh="AQI 28 · 良好" data-en="AQI 28 · Good">AQI 28 · 良好</div>
+            </div>
+            <div class="quote-box" id="home-quote">
+              <div class="q-line t-shadow" data-zh="就我而言，我對任何事都沒有把握，" data-en="For my part, I know nothing with any certainty,">就我而言，我對任何事都沒有把握，</div>
+              <div class="q-line t-shadow" data-zh="但仰望星空總讓我做夢。" data-en="but the sight of the stars makes me dream.">但仰望星空總讓我做夢。</div>
+              <div class="q-au t-shadow" data-zh="— 文森・梵谷" data-en="-- Vincent van Gogh">— 文森・梵谷</div>
+            </div>
+            <div class="low-bat-pill" id="home-lowbat" data-zh="電量偏低 18% · 請充電" data-en="Low Battery 18% · Charge">電量偏低 18% · 請充電</div>
+          </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>排版說明：</strong>氣象資訊膠囊置於<strong>底部中段</strong>（<code>x=86..394, y=388..450</code>），完全避開四個 R60 圓角且不遮擋畫作主體。
+        <strong>v0.10.4 規格：</strong>語錄區位於 <code>y=296, h=126</code>（離線時置中 <code>y=177</code>），最多支援 4 行 18px 底部對齊；預設自動對應當下畫作名言（#03《星夜》），手動切換時則自由搭配。
       </div>
     </div>
 
-    <!-- Screen 2: Daily Book & Van Gogh Quote Calendar -->
+    <!-- 2. Home HUD Overlay -->
     <div class="card">
-      <h2>模式 2：每日一本書＆梵谷語錄日曆</h2>
-      <p class="sub">每日早晨自動刷新｜搭配當日行事曆提醒與書摘語錄</p>
+      <span class="badge">畫面 2 · hud_overlay（輕觸浮出）</span>
+      <h2>主頁 HUD 浮出選單（6 秒自動隱退）</h2>
+      <p class="sub">Van Gogh Museum 黃線展覽畫名標籤＋5 顆直覺快捷鍵</p>
       <div class="bezel">
         <div class="screen">
-          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="480" fill="#fbf6ec"/>
-            <!-- Top warm ochre header bar -->
-            <rect x="0" y="0" width="480" height="122" fill="#1e3a5f"/>
-            <text x="240" y="54" text-anchor="middle" font-size="16" fill="#fde68a" letter-spacing="2">DEC · 2026</text>
-            <text x="240" y="102" text-anchor="middle" font-size="44" font-weight="bold" fill="#ffffff">15 星期二</text>
-
-            <!-- Quote card -->
-            <text x="54" y="176" font-size="38" fill="#d97706" font-family="Georgia, serif">“</text>
-            <text x="72" y="206" font-size="22" font-weight="bold" fill="#1e293b">我夢見了畫，然後畫下了夢。</text>
-            <text x="72" y="242" font-size="18" fill="#475569">只要心裡有光，每一頁翻開的</text>
-            <text x="72" y="270" font-size="18" fill="#475569">書本都能遇見懂它的讀者。</text>
-            <text x="414" y="308" text-anchor="end" font-size="15" fill="#92400e">— 文森・梵谷 致西奧書信</text>
-
-            <!-- Divider -->
-            <line x1="68" y1="334" x2="412" y2="334" stroke="#e2d5bc" stroke-width="2"/>
-
-            <!-- Agenda reminder pill -->
-            <rect x="76" y="354" width="328" height="72" rx="14" fill="#fef3c7" stroke="#f59e0b"/>
-            <text x="96" y="382" font-size="14" font-weight="bold" fill="#92400e">今日行程提醒</text>
-            <text x="96" y="408" font-size="16" fill="#1e293b">14:00 誠品春季新書提案簡報</text>
-
-            <!-- Mode dots -->
-            <circle cx="226" cy="452" r="4" fill="#1e3a5f" opacity="0.3"/>
-            <circle cx="240" cy="452" r="4" fill="#d97706"/>
-            <circle cx="254" cy="452" r="4" fill="#1e3a5f" opacity="0.3"/>
-          </svg>
+          <div class="canvas-480">
+            <img class="bg-art" src="./assets/weather/01_sunny_day/sunflowers_r60_preview.png" alt="向日葵" />
+            <div class="w-hero">
+              <div class="w-city t-shadow" data-zh="台中市 · 晴朗" data-en="Taichung · Sunny">台中市 · 晴朗</div>
+              <div class="w-temp t-shadow">26°C</div>
+              <div class="w-aqi t-shadow" data-zh="AQI 35 · 良好" data-en="AQI 35 · Good">AQI 35 · 良好</div>
+            </div>
+            <div class="hud">
+              <div class="hud-bar"></div>
+              <div class="hud-title" data-zh="《向日葵》" data-en="Sunflowers">《向日葵》</div>
+              <div class="hud-sub">Sunflowers (1888) · Public Domain</div>
+              <div class="hud-row1">
+                <div class="hbtn gold" data-zh="換幅名畫" data-en="Next Art">換幅名畫</div>
+                <div class="hbtn" data-zh="換句語錄" data-en="Quote">換句語錄</div>
+                <div class="hbtn warm" data-zh="專注鐘" data-en="Focus">專注鐘</div>
+              </div>
+              <div class="hud-row2">
+                <div class="hbtn" data-zh="數位名片" data-en="Card QR">數位名片</div>
+                <div class="hbtn" data-zh="畫框設定" data-en="Settings">畫框設定</div>
+              </div>
+            </div>
+          </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>排版說明：</strong>紙本書頁暖米白底色搭配深藍頁首，日期與行程置中對齊，確保視覺清爽易讀。
+        <strong>喚醒保護窗：</strong>休眠狀態下首次輕觸僅亮起畫作（600 ms 保護窗不開 HUD），第二次輕觸才浮出選單；點擊頂部氣溫區可直接跳轉「一週預報」。
       </div>
     </div>
 
-    <!-- Screen 3: Digital Business Card / Booklist QR -->
+    <!-- 3. 7-Day Forecast -->
     <div class="card">
-      <h2>模式 3：數位業務名片／書單 QR Code</h2>
-      <p class="sub">按機身 AI 鍵一鍵瞬間切換｜書展與客戶拜訪專用立牌</p>
+      <span class="badge">畫面 3 · mode_forecast（點擊氣溫進入）</span>
+      <h2>即時環境與一週天氣圖示預報</h2>
+      <p class="sub">UV 紫外線／AQI 雙指標＋7 天星期、圖示、降雨率與漸層溫差長條</p>
       <div class="bezel">
         <div class="screen">
-          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="480" fill="#111827"/>
-            <!-- Subtle gold accent ring -->
-            <rect x="128" y="106" width="224" height="224" rx="20" fill="#ffffff"/>
-            <!-- Stylized QR matrix -->
-            <rect x="148" y="126" width="48" height="48" fill="#111827"/>
-            <rect x="156" y="134" width="32" height="32" fill="#ffffff"/>
-            <rect x="164" y="142" width="16" height="16" fill="#111827"/>
-
-            <rect x="284" y="126" width="48" height="48" fill="#111827"/>
-            <rect x="292" y="134" width="32" height="32" fill="#ffffff"/>
-            <rect x="300" y="142" width="16" height="16" fill="#111827"/>
-
-            <rect x="148" y="262" width="48" height="48" fill="#111827"/>
-            <rect x="156" y="270" width="32" height="32" fill="#ffffff"/>
-            <rect x="164" y="278" width="16" height="16" fill="#111827"/>
-
-            <rect x="212" y="140" width="18" height="18" fill="#111827"/>
-            <rect x="242" y="140" width="18" height="18" fill="#111827"/>
-            <rect x="212" y="176" width="54" height="18" fill="#111827"/>
-            <rect x="164" y="206" width="36" height="18" fill="#111827"/>
-            <rect x="218" y="206" width="44" height="44" fill="#d97706" rx="6"/>
-            <rect x="278" y="206" width="36" height="18" fill="#111827"/>
-            <rect x="212" y="268" width="36" height="36" fill="#111827"/>
-            <rect x="268" y="268" width="48" height="18" fill="#111827"/>
-            <rect x="286" y="294" width="30" height="16" fill="#111827"/>
-
-            <!-- Header & Footer inside R60 safe area -->
-            <text x="240" y="64" text-anchor="middle" font-size="22" font-weight="bold" fill="#fde047">本月精選書單 &amp; LINE 名片</text>
-            <text x="240" y="90" text-anchor="middle" font-size="14" fill="#94a3b8">歡迎掃描洽談團購與新書合作</text>
-
-            <text x="240" y="368" text-anchor="middle" font-size="21" font-weight="bold" fill="#ffffff">林小梵｜圖書業務代表</text>
-            <text x="240" y="396" text-anchor="middle" font-size="15" fill="#cbd5e1">點擊螢幕切換：LINE 名片 / 本月書單</text>
-
-            <circle cx="226" cy="442" r="4" fill="#ffffff" opacity="0.35"/>
-            <circle cx="240" cy="442" r="4" fill="#ffffff" opacity="0.35"/>
-            <circle cx="254" cy="442" r="4" fill="#fde047"/>
-          </svg>
+          <div class="canvas-480">
+            <div class="fc-hdr" data-zh="台北市 · 即時環境與一週預報" data-en="Taipei · 7-Day Forecast">台北市 · 即時環境與一週預報</div>
+            <div class="fc-cards">
+              <div class="fc-mini"><div class="k" data-zh="UV 紫外線" data-en="UV Index">UV 紫外線</div><div class="v" data-zh="5 · 中量級" data-en="5 · Moderate">5 · 中量級</div></div>
+              <div class="fc-mini"><div class="k" data-zh="空氣品質 AQI" data-en="Air Quality">空氣品質 AQI</div><div class="v" style="color:#7ce38b" data-zh="28 · 良好" data-en="28 · Good">28 · 良好</div></div>
+            </div>
+            <div class="fc-list">
+              <div class="fc-row"><span data-zh="今日" data-en="Today">今日</span><span>☀️</span><span class="fc-rain">10%</span><span class="fc-lo">18°</span><div class="fc-track"><div class="fc-bar" style="left:25%;width:50%"></div></div><span class="fc-hi">25°</span></div>
+              <div class="fc-row"><span data-zh="週二" data-en="Tue">週二</span><span>⛅</span><span class="fc-rain">20%</span><span class="fc-lo">17°</span><div class="fc-track"><div class="fc-bar" style="left:20%;width:48%"></div></div><span class="fc-hi">24°</span></div>
+              <div class="fc-row"><span data-zh="週三" data-en="Wed">週三</span><span>🌧️</span><span class="fc-rain">70%</span><span class="fc-lo">15°</span><div class="fc-track"><div class="fc-bar" style="left:10%;width:38%"></div></div><span class="fc-hi">20°</span></div>
+              <div class="fc-row"><span data-zh="週四" data-en="Thu">週四</span><span>☁️</span><span class="fc-rain">30%</span><span class="fc-lo">16°</span><div class="fc-track"><div class="fc-bar" style="left:15%;width:42%"></div></div><span class="fc-hi">22°</span></div>
+              <div class="fc-row"><span data-zh="週五" data-en="Fri">週五</span><span>☀️</span><span class="fc-rain">0%</span><span class="fc-lo">18°</span><div class="fc-track"><div class="fc-bar" style="left:28%;width:56%"></div></div><span class="fc-hi">26°</span></div>
+              <div class="fc-row"><span data-zh="週六" data-en="Sat">週六</span><span>☀️</span><span class="fc-rain">10%</span><span class="fc-lo">19°</span><div class="fc-track"><div class="fc-bar" style="left:35%;width:55%"></div></div><span class="fc-hi">27°</span></div>
+              <div class="fc-row"><span data-zh="週日" data-en="Sun">週日</span><span>⛅</span><span class="fc-rain">25%</span><span class="fc-lo">18°</span><div class="fc-track"><div class="fc-bar" style="left:26%;width:48%"></div></div><span class="fc-hi">25°</span></div>
+            </div>
+            <div class="btn-back-gold" style="top:424px" data-zh="返回畫框" data-en="Back to Gallery">返回畫框</div>
+          </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>排版說明：</strong>白底高對比 QR Code 置中（224×224px），在書展燈光下手機距離 30cm 也能秒掃。
+        <strong>資料來源：</strong>Open-Meteo 免費免金鑰 API，電池模式下每 30 分鐘喚醒 Wi-Fi 同步一次，其餘時間關閉射頻省電。
       </div>
     </div>
 
-    <!-- Screen 4: Christmas Easter Egg -->
+    <!-- 4. Reading Focus Pomodoro -->
     <div class="card">
-      <h2>模式 4：聖誕節限定開機彩蛋 (12/25)</h2>
-      <p class="sub">RTC 判斷 12 月 25 日或首次配網完成時優先觸發</p>
+      <span class="badge">畫面 4 · mode_pomodoro（Phase F / v0.10.3）</span>
+      <h2>梵谷閱讀專注番茄鐘</h2>
+      <p class="sub">15 / 25 / 45 分鐘動態黃框切換＋I2S 喇叭細雨／八音盒白噪音</p>
       <div class="bezel">
         <div class="screen">
-          <svg viewBox="0 0 480 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="xmas" cx="50%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#1e3a8a"/>
-                <stop offset="100%" stop-color="#09142b"/>
-              </radialGradient>
-            </defs>
-            <rect width="480" height="480" fill="url(#xmas)"/>
-            <!-- Golden stars -->
-            <circle cx="240" cy="110" r="34" fill="#fde047" opacity="0.2"/>
-            <polygon points="240,86 247,104 266,104 251,115 256,133 240,122 224,133 229,115 214,104 233,104" fill="#fde047"/>
-            <!-- Stylized Van Gogh Cypress Christmas Tree -->
-            <polygon points="240,136 168,265 312,265" fill="#14532d"/>
-            <polygon points="240,185 152,320 328,320" fill="#166534"/>
-            <circle cx="215" cy="230" r="7" fill="#ef4444"/>
-            <circle cx="268" cy="245" r="7" fill="#facc15"/>
-            <circle cx="200" cy="292" r="8" fill="#38bdf8"/>
-            <circle cx="255" cy="296" r="8" fill="#ef4444"/>
-            <!-- Snow dots -->
-            <circle cx="110" cy="150" r="4" fill="#ffffff" opacity="0.7"/>
-            <circle cx="370" cy="170" r="5" fill="#ffffff" opacity="0.7"/>
-            <circle cx="130" cy="260" r="3" fill="#ffffff" opacity="0.6"/>
-            <circle cx="355" cy="275" r="4" fill="#ffffff" opacity="0.6"/>
-            <!-- Greeting banner -->
-            <text x="240" y="378" text-anchor="middle" font-size="30" font-weight="bold" fill="#fde047" font-family="Georgia, serif">Merry Christmas</text>
-            <text x="240" y="410" text-anchor="middle" font-size="16" fill="#e2e8f0">願星夜與好書，陪你走過每一個日常</text>
-          </svg>
+          <div class="canvas-480">
+            <img class="bg-art" src="./assets/weather/09_reading_room/bedroom_arles_r60_preview.png" alt="在亞爾的臥室" />
+            <div class="pomo-dim"></div>
+            <div class="pomo-title" data-zh="梵谷閱讀專注" data-en="Van Gogh Focus">梵谷閱讀專注</div>
+            <div class="pomo-sub" data-zh="準備閱讀 · 選好時長點擊開始" data-en="Select duration &amp; tap Start">準備閱讀 · 選好時長點擊開始</div>
+            <div class="pomo-time t-shadow" id="pomo-clock">25:00</div>
+            <div class="pomo-track"><div class="pomo-fill"></div></div>
+            <div class="pomo-durs">
+              <div class="pomo-dur" onclick="setPomo(15, this)" data-zh="15 分" data-en="15 min">15 分</div>
+              <div class="pomo-dur sel" onclick="setPomo(25, this)" data-zh="25 分" data-en="25 min">25 分</div>
+              <div class="pomo-dur" onclick="setPomo(45, this)" data-zh="45 分" data-en="45 min">45 分</div>
+            </div>
+            <div class="pomo-sound">
+              <span style="color:#c8c3b4" data-zh="專注音效" data-en="Sound">專注音效</span>
+              <span style="color:#ffce00" data-zh="細雨白噪音" data-en="Soft Rain">細雨白噪音</span>
+            </div>
+            <div class="pomo-act">
+              <div class="pomo-go" data-zh="開始專注" data-en="Start Focus">開始專注</div>
+              <div class="pomo-rst" data-zh="重設" data-en="Reset">重設</div>
+            </div>
+            <div class="pomo-back" data-zh="返回畫框" data-en="Back to Gallery">返回畫框</div>
+          </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>觸發條件：</strong>系統時間為 12/25 或首次完成 Captive Portal 配網後自動顯示，點擊任意處或隔日後自動切回日常模式。
+        <strong>可互動預覽：</strong>點擊畫面上的 <strong>15 / 25 / 45 分</strong>可預覽 v0.10.3 修復後的黃色選取框動態跟隨效果；倒數結束自動播放柔和八音盒旋律。
+      </div>
+    </div>
+
+    <!-- 5. Settings -->
+    <div class="card">
+      <span class="badge">畫面 5 · mode_settings（NVS 持久化）</span>
+      <h2>畫框設定頁與電量狀態</h2>
+      <p class="sub">BQ27220 即時電量＋Wi-Fi 入口＋6 項個人化設定（互斥邏輯反灰）</p>
+      <div class="bezel">
+        <div class="screen">
+          <div class="canvas-480">
+            <div class="set-hdr">
+              <div class="set-title" data-zh="畫框設定" data-en="Settings">畫框設定</div>
+              <div class="set-bat" data-zh="電量 86% · 充電中" data-en="Bat 86% · Charging">電量 86% · 充電中</div>
+            </div>
+            <div class="set-list">
+              <div class="set-row"><span data-zh="Wi-Fi 網路配網" data-en="Wi-Fi Setup">Wi-Fi 網路配網</span><span class="val" data-zh="掃碼設定 ›" data-en="QR Setup ›">掃碼設定 ›</span></div>
+              <div class="set-row"><span data-zh="螢幕亮度" data-en="Brightness">螢幕亮度</span><span class="val">70%</span></div>
+              <div class="set-row"><span data-zh="介面語言" data-en="Language">介面語言</span><span class="val" data-zh="繁體中文" data-en="English">繁體中文</span></div>
+              <div class="set-row"><span data-zh="電池休眠" data-en="Battery Sleep">電池休眠</span><span class="val" data-zh="60 秒" data-en="60 sec">60 秒</span></div>
+              <div class="set-row"><span data-zh="選畫模式" data-en="Artwork Mode">選畫模式</span><span class="val" data-zh="天氣聯動" data-en="Weather Sync">天氣聯動</span></div>
+              <div class="set-row locked"><span data-zh="自動輪播（聯動鎖定）" data-en="Slideshow (Locked)">自動輪播（聯動鎖定）</span><span class="val" data-zh="30 分鐘" data-en="30 min">30 分鐘</span></div>
+              <div class="set-row"><span data-zh="語錄頻率" data-en="Quote Refresh">語錄頻率</span><span class="val" data-zh="每小時" data-en="Hourly">每小時</span></div>
+            </div>
+            <div class="btn-back-gold" style="top:392px;height:48px" data-zh="返回畫框" data-en="Back to Gallery">返回畫框</div>
+          </div>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>持久化與省電：</strong>所有設定即時寫入 <code>vg_prefs</code> NVS 分區；拔除 USB 供電時自動限制最高亮度 50% 以大幅延長續航。
+      </div>
+    </div>
+
+    <!-- 6. In-App Wi-Fi QR Provisioning -->
+    <div class="card">
+      <span class="badge">畫面 6 · mode_wifi（App 內配網）</span>
+      <h2>手機掃碼 SoftAP Wi-Fi 配網</h2>
+      <p class="sub">免電腦、免 App：掃碼加入熱點即自動跳出 Wi-Fi 選取頁</p>
+      <div class="bezel">
+        <div class="screen">
+          <div class="canvas-480" style="text-align:center">
+            <div style="position:absolute;left:32px;top:20px;width:416px;font-size:22px;font-weight:700;color:#ffce00" data-zh="連線 Wi-Fi" data-en="Wi-Fi Setup">連線 Wi-Fi</div>
+            <div style="position:absolute;left:24px;top:54px;width:432px;font-size:15px;color:#c8c3b4" data-zh="用手機相機掃描 QR Code 連上畫框熱點" data-en="Scan QR with phone camera to join hotspot">用手機相機掃描 QR Code 連上畫框熱點</div>
+            <div class="qr-box" style="position:absolute;left:152px;top:92px;width:176px;height:176px">
+              <svg viewBox="0 0 120 120" width="156" height="156">
+                <rect width="120" height="120" fill="#f7f5ee"/>
+                <rect x="6" y="6" width="30" height="30" fill="#141414"/><rect x="11" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="15" width="12" height="12" fill="#141414"/>
+                <rect x="84" y="6" width="30" height="30" fill="#141414"/><rect x="89" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="93" y="15" width="12" height="12" fill="#141414"/>
+                <rect x="6" y="84" width="30" height="30" fill="#141414"/><rect x="11" y="89" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="93" width="12" height="12" fill="#141414"/>
+                <rect x="46" y="10" width="10" height="10" fill="#141414"/><rect x="64" y="10" width="10" height="10" fill="#141414"/>
+                <rect x="46" y="28" width="28" height="10" fill="#141414"/><rect x="14" y="48" width="24" height="10" fill="#141414"/>
+                <rect x="48" y="48" width="24" height="24" fill="#141414"/><rect x="82" y="48" width="24" height="10" fill="#141414"/>
+                <rect x="46" y="84" width="22" height="22" fill="#141414"/><rect x="78" y="84" width="30" height="10" fill="#141414"/><rect x="90" y="102" width="18" height="10" fill="#141414"/>
+              </svg>
+            </div>
+            <div style="position:absolute;left:20px;top:290px;width:440px;font-size:17px;font-weight:700" data-zh="熱點：VanGogh-A1B2 · 密碼：88421930" data-en="Hotspot: VanGogh-A1B2 · Pass: 88421930">熱點：VanGogh-A1B2 · 密碼：88421930</div>
+            <div style="position:absolute;left:20px;top:318px;width:440px;font-size:14px;color:#c8c3b4" data-zh="連上後自動開啟設定頁，或瀏覽 192.168.4.1" data-en="Portal opens automatically, or visit 192.168.4.1">連上後自動開啟設定頁，或瀏覽 192.168.4.1</div>
+            <div style="position:absolute;left:36px;top:350px;width:408px;height:44px;background:#1f1f1f;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#ffce00;font-weight:700" data-zh="等待手機掃碼加入熱點..." data-en="Waiting for phone to join...">等待手機掃碼加入熱點...</div>
+            <div style="position:absolute;left:110px;top:408px;width:260px;height:46px;background:#2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700" data-zh="取消並返回" data-en="Cancel">取消並返回</div>
+          </div>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>送禮零門檻：</strong>透過 GSP Canvas 即時繪製真實 Wi-Fi QR Code，連線成功後自動儲存至 NVS 並於 3.5 秒後自動返回主頁。
+      </div>
+    </div>
+
+    <!-- 7. Digital Business Card QR -->
+    <div class="card">
+      <span class="badge">畫面 7 · mode_card（數位名片立牌）</span>
+      <h2>數位業務名片／書單 QR Code</h2>
+      <p class="sub">Van Gogh Museum 黑底黃線風格｜Phase G 將支援手機掃碼自訂 LINE QR</p>
+      <div class="bezel">
+        <div class="screen">
+          <div class="canvas-480" style="text-align:center">
+            <div style="position:absolute;left:44px;top:34px;width:392px;height:4px;background:#ffce00"></div>
+            <div style="position:absolute;left:48px;top:46px;width:384px;font-size:22px;font-weight:700" data-zh="梵谷智慧畫框" data-en="Van Gogh Smart Frame">梵谷智慧畫框</div>
+            <div style="position:absolute;left:48px;top:82px;width:384px;font-size:16px;font-weight:700;color:#ffce00" data-zh="圖書業務專員 · 數位名片" data-en="Book Specialist · Digital Card">圖書業務專員 · 數位名片</div>
+            <div class="qr-box" style="position:absolute;left:162px;top:118px;width:156px;height:156px">
+              <svg viewBox="0 0 120 120" width="136" height="136">
+                <rect width="120" height="120" fill="#f7f5ee"/>
+                <rect x="6" y="6" width="30" height="30" fill="#141414"/><rect x="11" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="15" width="12" height="12" fill="#141414"/>
+                <rect x="84" y="6" width="30" height="30" fill="#141414"/><rect x="89" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="93" y="15" width="12" height="12" fill="#141414"/>
+                <rect x="6" y="84" width="30" height="30" fill="#141414"/><rect x="11" y="89" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="93" width="12" height="12" fill="#141414"/>
+                <rect x="46" y="46" width="28" height="28" rx="4" fill="#d97706"/>
+                <rect x="46" y="12" width="12" height="12" fill="#141414"/><rect x="64" y="24" width="12" height="12" fill="#141414"/>
+                <rect x="14" y="54" width="22" height="10" fill="#141414"/><rect x="84" y="54" width="22" height="10" fill="#141414"/>
+                <rect x="48" y="86" width="26" height="22" fill="#141414"/><rect x="84" y="90" width="24" height="16" fill="#141414"/>
+              </svg>
+            </div>
+            <div style="position:absolute;left:48px;top:292px;width:384px;font-size:17px;font-weight:700" data-zh="掃碼加 LINE 洽談新書與團購" data-en="Scan to connect via LINE">掃碼加 LINE 洽談新書與團購</div>
+            <div style="position:absolute;left:48px;top:324px;width:384px;font-size:15px;color:#c8c3b4" data-zh="Wi-Fi：已連線 · 氣象同步正常" data-en="Wi-Fi: Connected · Weather Synced">Wi-Fi：已連線 · 氣象同步正常</div>
+            <div class="btn-back-gold" style="top:384px;height:50px" data-zh="返回畫框" data-en="Back to Gallery">返回畫框</div>
+          </div>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>Phase G 規劃：</strong>將透過官方 BSP <code>mosaico_nand_storage</code>（<code>/nand</code>）儲存使用者自訂的 LINE 名片 QR 圖檔，無自訂資料時自動降級顯示預設名片。
+      </div>
+    </div>
+
+    <!-- 8. Christmas Easter Egg -->
+    <div class="card">
+      <span class="badge">畫面 8 · mode_xmas / 長按彩蛋 (#00)</span>
+      <h2>《聖誕星夜》限定彩蛋 (12/25)</h2>
+      <p class="sub">12/25 自動觸發，或隨時長按主頁語錄 3 秒預覽（30 秒自動還原）</p>
+      <div class="bezel">
+        <div class="screen">
+          <div class="canvas-480">
+            <img class="bg-art" src="./assets/weather/00_christmas_egg/christmas_starry_r60_preview.png" alt="聖誕星夜" />
+            <div class="quote-box" style="top:280px">
+              <div class="q-line t-shadow" data-zh="冬天很快就要來了；我真慶幸聖誕節是在冬天——" data-en="It will soon be winter now; I am so glad">冬天很快就要來了；我真慶幸聖誕節是在冬天——</div>
+              <div class="q-line t-shadow" data-zh="這就是為什麼在所有季節裡，我最喜歡冬天。" data-en="Christmas comes in winter — that's why I like winter best.">這就是為什麼在所有季節裡，我最喜歡冬天。</div>
+              <div class="q-au t-shadow" data-zh="— 文森・梵谷" data-en="-- Vincent van Gogh">— 文森・梵谷</div>
+            </div>
+            <div style="position:absolute;left:110px;top:418px;width:260px;height:38px;background:rgba(20,20,20,0.72);border:1px solid rgba(255,206,0,0.5);border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#ffce00;font-weight:700" data-zh="✦ 12/25 聖誕限定版 ✦" data-en="✦ Christmas Special Edition ✦">✦ 12/25 聖誕限定版 ✦</div>
+          </div>
+          <div class="r60-guide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <strong>v0.10.4 專屬配對：</strong>長按語錄 3 秒即時切換至客製油畫《聖誕星夜》並自動顯示 <strong>#00 梵谷聖誕冬天名言</strong>，30 秒後自動還原原本的畫作與語錄。
       </div>
     </div>
   </div>
 
   <div class="flow-box">
-    <h2>按鍵與觸控互動規格（Loop 1 確認基準）</h2>
+    <h2>觸控、感測器與省電互動規格（v0.10.4 現行實作基準）</h2>
     <table>
       <thead>
         <tr>
-          <th>操作方式</th>
-          <th>觸發動作</th>
-          <th>系統回應與狀態切換</th>
+          <th style="width:24%">操作／感測事件</th>
+          <th style="width:24%">觸發條件</th>
+          <th>系統實際行為（v0.10.4）</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>短按 AI 實體按鍵</strong></td>
-          <td>一鍵切換工作模式</td>
-          <td>在「梵谷氣象畫框」↔「數位業務名片／QR Code」之間瞬間切換（若正在待機則直接喚醒並顯示目標頁）。</td>
+          <td><strong>休眠喚醒＋保護窗</strong></td>
+          <td>休眠狀態首次輕觸螢幕</td>
+          <td>AMOLED 零發光秒醒並恢復畫作；啟用 <strong>600 ms 喚醒保護窗</strong>（首次輕觸僅亮畫不開選單，第二次輕觸才浮出 HUD）。</td>
         </tr>
         <tr>
-          <td><strong>長按 AI 按鍵（≥ 5 秒）</strong></td>
-          <td>重設／開啟配網模式</td>
-          <td>啟動 <code>VanGogh-Frame</code> Wi-Fi 熱點與 Captive Portal 網頁，螢幕顯示配網引導 QR Code。</td>
+          <td><strong>輕觸畫布</strong></td>
+          <td>主頁清醒狀態單擊</td>
+          <td>浮出／隱藏底部 HUD（展覽畫名＋換幅名畫／換句語錄／專注鐘／數位名片／設定），6 秒無操作自動隱退。</td>
         </tr>
         <tr>
-          <td><strong>觸控左右滑動</strong></td>
-          <td>瀏覽三大常駐模式</td>
-          <td>循環切換：模式 1（氣象畫框）⇄ 模式 2（書香語錄日曆）⇄ 模式 3（數位名片 QR）。</td>
+          <td><strong>點擊頂部氣溫區</strong></td>
+          <td>在線氣象顯示時點擊</td>
+          <td>切換至「即時環境與一週預報」（UV／AQI 雙卡＋7 天圖示與溫差長條）。</td>
         </tr>
         <tr>
-          <td><strong>待機喚醒（拔線電池模式）</strong></td>
-          <td>短按按鍵或輕觸螢幕</td>
-          <td>點亮 AMOLED 並恢復上次畫面，無操作達設定秒數後自動淡出熄屏以延長電池續航。</td>
+          <td><strong>長按語錄 3 秒</strong></td>
+          <td>按住主頁語錄區 3 秒</td>
+          <td>觸發《聖誕星夜》限定彩蛋預覽並同步顯示 <code>#00</code> 聖誕冬天名言，30 秒後自動還原原畫作與語錄。</td>
+        </tr>
+        <tr>
+          <td><strong>畫作與名言配對規則</strong></td>
+          <td>自動聯動 vs. 手動切換</td>
+          <td>開機、氣象自動換畫、定時輪播、聖誕彩蛋時<strong>自動顯示該幅畫作專屬名言（00–31）</strong>；使用者手動按「換幅名畫」、「換句語錄」或搖一搖時則<strong>自由搭配、不強制綁定</strong>。</td>
+        </tr>
+        <tr>
+          <td><strong>BMI270 搖一搖（Shake）</strong></td>
+          <td>手持輕搖畫框</td>
+          <td>於主頁立即切換下一幅內建名畫（32 幅離線秒切）並隨機抽取新語錄。</td>
+        </tr>
+        <tr>
+          <td><strong>BMI270 面朝下（Flip）</strong></td>
+          <td>螢幕朝下覆蓋於桌面</td>
+          <td>立即進入 AMOLED 零發光靜音休眠，保護隱私並延長電池續航。</td>
+        </tr>
+        <tr>
+          <td><strong>電池省電與低電保護</strong></td>
+          <td>拔除 USB 電池供電</td>
+          <td>最高亮度鎖定 50%、Wi-Fi 於 30 分鐘氣象同步間隙關閉、休眠停檢 IMU；≤20% 顯示低電量膠囊，持續 ≤5%（或 &lt;3300 mV）自動深睡關機保護。</td>
         </tr>
       </tbody>
     </table>
@@ -362,9 +660,48 @@
 </div>
 
 <script>
+let isEn = false;
+
 function toggleR60() {
   document.body.classList.toggle('show-r60');
-  document.getElementById('btnR60').classList.toggle('active');
+  const on = document.body.classList.contains('show-r60');
+  const btn = document.getElementById('btnR60');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? 'R60 安全線：開' : 'R60 安全線：關';
+}
+
+function toggleLang() {
+  isEn = !isEn;
+  const btn = document.getElementById('btnLang');
+  btn.classList.toggle('active', isEn);
+  btn.textContent = isEn ? 'UI Language: English' : '介面語言：繁體中文';
+  document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+    el.textContent = isEn ? el.dataset.en : el.dataset.zh;
+  });
+}
+
+function setHomeState(mode) {
+  const hero = document.getElementById('home-hero');
+  const quote = document.getElementById('home-quote');
+  const online = mode === 'online';
+  hero.style.display = online ? 'block' : 'none';
+  quote.classList.toggle('offline', !online);
+  document.getElementById('mOnline').classList.toggle('active', online);
+  document.getElementById('mOffline').classList.toggle('active', !online);
+}
+
+function toggleLowBat() {
+  const pill = document.getElementById('home-lowbat');
+  const btn = document.getElementById('mLowBat');
+  const show = !pill.classList.contains('show');
+  pill.classList.toggle('show', show);
+  btn.classList.toggle('active', show);
+}
+
+function setPomo(mins, el) {
+  document.querySelectorAll('.pomo-dur').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('pomo-clock').textContent = `${mins}:00`;
 }
 </script>
 </body>
