@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.10.6（CI 自動編譯發佈）：feat(weather): v0.10.6 display PM2.5 on home weather hero & forecast air quality card。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.10.6（必同時寫入 main_app 與 ui_apps）：(1) 首頁待機氣象列升級為「AQI 32 良好 · PM2.5 12 μg/m³」，同步顯示即時 AQI 與 PM2.5；(2) 點進去的「即時環境與一週預報」空氣品質卡改為「空氣品質 · PM2.5」兩行獨立顯示（綠字 AQI 等級＋白字 PM2.5 數值 μg/m³），完整顯示不截斷；(3) 保留 v0.10.5《聖誕星夜》祝福文案與常駐鎖定（禁搖晃換圖）。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",

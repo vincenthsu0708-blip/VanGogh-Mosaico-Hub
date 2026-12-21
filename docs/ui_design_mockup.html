@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.10.5 · 480×480 R60)</title>
+<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.10.6 · 480×480 R60)</title>
 <style>
   :root {
     --bg: #141414;
@@ -326,7 +326,7 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.10.5 UI 視覺設計確認稿</span></h1>
+      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.10.6 UI 視覺設計確認稿</span></h1>
       <p>目標硬體：ESP-Mosaico 480×480 AMOLED（R60 實體圓角）｜對齊現行 <code>components/app_hello/ui/main.json</code> 全 7 模式・8 畫面設計（Van Gogh Museum 視覺規範）</p>
     </div>
     <div class="controls">
@@ -354,7 +354,7 @@
             <div class="w-hero" id="home-hero">
               <div class="w-city t-shadow" data-zh="台北市 · 晴朗夜空" data-en="Taipei · Clear Night">台北市 · 晴朗夜空</div>
               <div class="w-temp t-shadow">22°C</div>
-              <div class="w-aqi t-shadow" data-zh="AQI 28 · 良好" data-en="AQI 28 · Good">AQI 28 · 良好</div>
+              <div class="w-aqi t-shadow" data-zh="AQI 28 良好 · PM2.5 11 μg/m³" data-en="AQI 28 Good · PM2.5 11 μg/m³">AQI 28 良好 · PM2.5 11 μg/m³</div>
             </div>
             <div class="quote-box" id="home-quote">
               <div class="q-line t-shadow" data-zh="就我而言，我對任何事都沒有把握，" data-en="For my part, I know nothing with any certainty,">就我而言，我對任何事都沒有把握，</div>
@@ -367,7 +367,7 @@
         </div>
       </div>
       <div class="notes">
-        <strong>v0.10.4 規格：</strong>語錄區位於 <code>y=296, h=126</code>（離線時置中 <code>y=177</code>），最多支援 4 行 18px 底部對齊；預設自動對應當下畫作名言（#03《星夜》），手動切換時則自由搭配。
+        <strong>v0.10.6 規格：</strong>頂部氣象區同步顯示 <strong>AQI 與 PM2.5（μg/m³）</strong>；語錄區位於 <code>y=296, h=126</code>（離線時置中 <code>y=177</code>），最多支援 4 行 18px 底部對齊。
       </div>
     </div>
 
@@ -383,7 +383,7 @@
             <div class="w-hero">
               <div class="w-city t-shadow" data-zh="台中市 · 晴朗" data-en="Taichung · Sunny">台中市 · 晴朗</div>
               <div class="w-temp t-shadow">26°C</div>
-              <div class="w-aqi t-shadow" data-zh="AQI 35 · 良好" data-en="AQI 35 · Good">AQI 35 · 良好</div>
+              <div class="w-aqi t-shadow" data-zh="AQI 35 良好 · PM2.5 14 μg/m³" data-en="AQI 35 Good · PM2.5 14 μg/m³">AQI 35 良好 · PM2.5 14 μg/m³</div>
             </div>
             <div class="hud">
               <div class="hud-bar"></div>
@@ -412,14 +412,14 @@
     <div class="card">
       <span class="badge">畫面 3 · mode_forecast（點擊氣溫進入）</span>
       <h2>即時環境與一週天氣圖示預報</h2>
-      <p class="sub">UV 紫外線／AQI 雙指標＋7 天星期、圖示、降雨率與漸層溫差長條</p>
+      <p class="sub">UV 紫外線／AQI＋PM2.5 雙卡＋7 天星期、圖示、降雨率與漸層溫差長條</p>
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480">
             <div class="fc-hdr" data-zh="台北市 · 即時環境與一週預報" data-en="Taipei · 7-Day Forecast">台北市 · 即時環境與一週預報</div>
             <div class="fc-cards">
               <div class="fc-mini"><div class="k" data-zh="UV 紫外線" data-en="UV Index">UV 紫外線</div><div class="v" data-zh="5 · 中量級" data-en="5 · Moderate">5 · 中量級</div></div>
-              <div class="fc-mini"><div class="k" data-zh="空氣品質 AQI" data-en="Air Quality">空氣品質 AQI</div><div class="v" style="color:#7ce38b" data-zh="28 · 良好" data-en="28 · Good">28 · 良好</div></div>
+              <div class="fc-mini"><div class="k" data-zh="空氣品質 · PM2.5" data-en="Air Quality · PM2.5">空氣品質 · PM2.5</div><div class="v" style="color:#7ce38b;font-size:15px" data-zh="AQI 28 · 良好" data-en="AQI 28 · Good">AQI 28 · 良好</div><div style="font-size:13px;color:#f7f5ee;margin-top:1px">PM2.5 11.4 μg/m³</div></div>
             </div>
             <div class="fc-list">
               <div class="fc-row"><span data-zh="今日" data-en="Today">今日</span><span>☀️</span><span class="fc-rain">10%</span><span class="fc-lo">18°</span><div class="fc-track"><div class="fc-bar" style="left:25%;width:50%"></div></div><span class="fc-hi">25°</span></div>
