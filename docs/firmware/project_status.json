@@ -1,10 +1,10 @@
 {
   "updated_at": "2026-12-21 15:30 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
-  "branch": "feat/phase3-gsp-ui",
+  "branch": "main",
   "commit": "v0.10.4",
   "current_version": "0.10.4",
-  "summary": "v0.10.2：補齊全 32 幅畫名、設定頁與 AQI 繁體中文字型缺字，並將 ui_apps.bin 瘦身至 862 KiB（全 32 幅內建 main_app，開機離線即用）。",
+  "summary": "v0.10.4：全系列 32 幅畫作（00–31）一對一專屬中英真實名言對應（含 5 則《小王子》與巴布・狄倫雨天名言），自動聯動時預設配對、手動切換自由搭配；語錄升級 4 行 18px 底部對齊並重建繁中字型子集（ui_apps.bin 805 KiB）。",
   "phases": [
     {
       "id": "phase0",
@@ -29,17 +29,17 @@
     },
     {
       "id": "phaseB",
-      "name": "Phase B｜Van Gogh Museum 風格、無框待機字體與 30 句雙語語錄",
+      "name": "Phase B｜Van Gogh Museum 風格、無框待機字體與雙語語錄",
       "status": "done",
       "version": "v0.5.1",
-      "summary": "導入梵谷博物館視覺規範、iPhone 待機畫面無框置中氣溫、輕觸浮出 HUD、兩行展覽畫名標籤與 30 句畫上外陰影隨機語錄。"
+      "summary": "導入梵谷博物館視覺規範、iPhone 待機畫面無框置中氣溫、輕觸浮出 HUD、兩行展覽畫名標籤與雙語語錄（v0.10.4 升級為 32 幅一對一真實名言）。"
     },
     {
       "id": "phaseC",
       "name": "Phase C｜全介面字體放大、6 項設定頁與 NVS 持久化",
       "status": "done",
       "version": "v0.6.0",
-      "summary": "全面放大字體（76px 氣溫／22px 語錄與定位），完成亮度 70% 硬體調光、中英切換、無接 USB 電池休眠、天氣連動／輪播互斥反灰、語錄頻率與 vg_prefs 持久儲存。"
+      "summary": "全面放大字體（76px 氣溫／22px 定位），完成亮度 70% 硬體調光、中英切換、無接 USB 電池休眠、天氣連動／輪播互斥反灰、語錄頻率與 vg_prefs 持久儲存。"
     },
     {
       "id": "phaseD",
@@ -53,7 +53,7 @@
       "name": "Phase E｜長按聖誕彩蛋、離線置中語錄、一週天氣圖示預報與 App 內 Wi-Fi 配網",
       "status": "done",
       "version": "v0.8.1",
-      "summary": "長按語錄 3 秒顯示《聖誕星夜》＋「我夢見了畫，然後畫下了夢。」；離線語錄自動置中；一週預報改版為星期＋天氣圖示＋降雨率＋溫差長條；設定頁內建 SoftAP QR Code 手機掃碼配網與 NVS 記憶自動連線。"
+      "summary": "長按語錄 3 秒顯示《聖誕星夜》與專屬聖誕名言；離線語錄自動置中；一週預報改版為星期＋天氣圖示＋降雨率＋溫差長條；設定頁內建 SoftAP QR Code 手機掃碼配網與 NVS 記憶自動連線。"
     },
     {
       "id": "phaseF",
@@ -64,10 +64,10 @@
     },
     {
       "id": "phaseG",
-      "name": "Phase G｜全 32 幅內建畫庫＋手機掃碼自訂 LINE 名片 QR Code（SPI NAND）",
+      "name": "Phase G｜全 32 幅內建畫庫＋32 句專屬名言＋自訂 LINE 名片 QR Code（SPI NAND）",
       "status": "in_progress",
-      "version": "v0.10.2",
-      "summary": "已完成：全 32 幅畫作內建於 main_app（省電、離線即用）、32 幅時段×天氣選畫表與完整中文字型修復。待辦：手機掃碼自訂 LINE 名片 QR Code 存入 /nand。"
+      "version": "v0.10.4",
+      "summary": "已完成：全 32 幅內建於 main_app、32 幅時段×天氣選畫表、番茄鐘選取框修復（v0.10.3）、32 幅畫作一對一中英真實名言（含 5 則《小王子》與巴布・狄倫）＋4 行 18px 排版與完整字型重建（v0.10.4）。待辦：手機掃碼自訂 LINE 名片 QR Code 存入 /nand。"
     },
     {
       "id": "phaseH",
@@ -79,25 +79,27 @@
   ],
   "user_actions": [
     {
-      "id": "action_flash_v0102",
+      "id": "action_flash_v0104",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.10.2 實機驗收",
-      "title": "1. 一鍵寫入 v0.10.2（務必同時寫入 main_app 與 ui_apps）驗證完整中文字型",
-      "subtitle": "已補齊 32 幅畫名缺少的 42 個繁體字形與設定頁／Wi-Fi／AQI 漏字，ui_apps.bin 已更新。",
+      "badge": "需要您執行・v0.10.4 實機驗收",
+      "title": "1. 一鍵寫入 v0.10.4（務必同時寫入 main_app 與 ui_apps）驗證 32 幅專屬名言與 4 行排版",
+      "subtitle": "已升級全 32 幅畫作中英真實名言對應、4 行 18px 底部對齊排版並補齊 140 個新繁中字形，ui_apps.bin 已同步更新。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
             "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），切至「📦 韌體下載與網頁直寫」分頁。",
-            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.10.2 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」（會自動同時寫入 main_app 與 ui_apps）。"
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.10.4 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」（會自動同時寫入 main_app 與 ui_apps）。"
           ]
         },
         {
-          "heading": "v0.10.2 實機驗收清單",
+          "heading": "v0.10.4 實機驗收清單",
           "items": [
-            "連按「換幅名畫」確認 31 幅畫作標題中文全部正常顯示（如《夜間露天咖啡座》《鳶尾花》《奧維爾教堂》《包紮耳朵的自畫像》《紅葡萄園》）。",
-            "確認設定頁「介面語言」與 Wi-Fi 配網引導字樣皆無缺字。"
+            "開機預設《星夜》應顯示 #03 專屬星空名言；連線氣象同步換畫或長按語錄 3 秒看《聖誕星夜》時，名言應自動同步對應（長按顯示 #00 聖誕冬天名言）。",
+            "手動按「換句語錄」、「換幅名畫」或搖一搖時，確認語錄與畫作可自由切換、不強制綁定。",
+            "切換設定頁「介面語言」為英文與中文，確認 3–4 行長句（如《向日葵》《紅葡萄園》《陰雲下的奧維爾麥田》）與《小王子》署名皆完整顯示無缺字、無截斷。",
+            "順便確認閱讀專注鐘切換 15／25／45 分鐘時，黃色選取框正確跟隨（v0.10.3 修復）。"
           ]
         }
       ]
@@ -107,14 +109,14 @@
       "priority": "medium",
       "status": "pending",
       "badge": "下一步規劃・Phase G / H",
-      "title": "2. v0.9.0 驗收完成後，啟動 Phase G（自訂 LINE 名片 QR）與 Phase H（行事曆聲音提醒）",
-      "subtitle": "目前喇叭、馬達與手機掃碼網頁都已就緒，接下來開發 LINE 名片與行事曆提醒會更加快速！",
+      "title": "2. v0.10.4 驗收完成後，啟動 Phase G（自訂 LINE 名片 QR）與 Phase H（行事曆聲音提醒）",
+      "subtitle": "ui_apps.bin 尚餘約 220 KiB 空間，且喇叭、馬達與手機掃碼網頁都已就緒！",
       "steps": [
         {
           "heading": "後續階段",
           "items": [
-            "Phase G（v0.10.0-plan）：手機掃碼網頁自訂 LINE 名片 QR Code 存進 SPI NAND。",
-            "Phase H（v0.11.0-plan）：Google / Apple .ics 行事曆同步與 I2S 喇叭＋微震提醒。"
+            "Phase G（v0.11.0-plan）：手機掃碼網頁自訂 LINE 名片 QR Code 存進 SPI NAND（/nand）。",
+            "Phase H（v0.12.0-plan）：Google / Apple .ics 行事曆同步與 I2S 喇叭＋微震提醒。"
           ]
         }
       ]

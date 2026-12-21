@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.10.4（CI 自動編譯發佈）：feat(quotes): v0.10.4 32 painting-paired bilingual real quotes, 4-line 18px layout & NotoSansTC-Bold rebuild。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.10.4：全系列 32 幅畫作（00–31）一對一專屬中英真實名言對應（20 則梵谷書信＋5 則聖修伯里《小王子》＋巴布・狄倫雨天名言＋6 則文學藝術名家）；自動氣象／輪播／聖誕彩蛋預設配對，手動換畫或換語錄則自由切換；語錄區升級為 4 行 18px 底部對齊並補齊 140 個繁中字形（ui_apps 瘦身至 805 KiB）。請務必同時寫入 main_app 與 ui_apps。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
