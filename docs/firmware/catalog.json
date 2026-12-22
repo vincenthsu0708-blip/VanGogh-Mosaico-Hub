@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.0（CI 自動編譯發佈）：feat(card): v0.11.0 Phase G custom LINE QR card (URL + image upload) persisted on /nand。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.0（Phase G 完結）：數位名片頁新增「設定 LINE QR」按鈕，手機掃碼自動開啟雙模式設定網頁（① 貼上 LINE 行動條碼連結由畫框向量銳利繪製；② 上傳 LINE QR 圖片並提供手機端即時黑白預覽、自動 Otsu 對比閾值與縮放裁切），支援選填英數副標，並透過官方 mosaico_nand_storage 永久保存於 SPI NAND（/nand）。請務必同時寫入 main_app 與 ui_apps。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
