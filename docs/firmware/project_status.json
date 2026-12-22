@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-22 14:29 UTC+8",
+  "updated_at": "2026-12-22 17:07 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.10.8",
-  "current_version": "0.10.8",
+  "commit": "v0.11.0",
+  "current_version": "0.11.0",
   "summary": "v0.10.8：修復 Wi-Fi 掃碼連上熱點後自動彈出設定頁（DHCP Option 114 + RFC 8908 /capport）；主頁 HUD 5 顆按鈕統一深炭灰配色並新增按下即時金框高亮；《聖誕星夜》升級獨立下緣 24px 專屬祝福層（ui_apps.bin 952 KiB）。",
   "phases": [
     {
