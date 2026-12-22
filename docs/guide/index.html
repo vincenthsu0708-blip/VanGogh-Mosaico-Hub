@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141414" />
+  <title>梵谷隨身畫框 — 使用指南</title>
+  <style>
+    :root {
+      --bg: #141414;
+      --surface: #1d1c19;
+      --surface-2: #26241f;
+      --surface-3: #2f2c25;
+      --border: #333029;
+      --border-strong: #4a4538;
+      --gold: #ffce00;
+      --gold-soft: rgba(255, 206, 0, 0.14);
+      --gold-border: rgba(255, 206, 0, 0.38);
+      --ivory: #f7f5ee;
+      --muted: #b8b2a3;
+      --dim: #8a8476;
+      --sky: #7dd3fc;
+      --sky-soft: rgba(125, 211, 252, 0.12);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12);
+      --coral: #fca5a5;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 88% 4%, rgba(255, 206, 0, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 10% 18%, rgba(56, 102, 178, 0.14) 0%, transparent 46%),
+        var(--bg);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* Sticky Top Navigation (visible inside sub-pages) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: -18px -16px 18px;
+      padding: 12px 16px;
+      background: rgba(20, 20, 20, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar.show { display: flex; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      color: var(--ivory);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .back-btn:active { border-color: var(--gold); color: var(--gold); }
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Quick Pill Nav inside sub-pages */
+    .quick-nav {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 14px;
+      scrollbar-width: none;
+    }
+    .quick-nav::-webkit-scrollbar { display: none; }
+    .quick-nav.show { display: flex; }
+    .qpill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .qpill.active {
+      background: var(--gold);
+      color: #141414;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Home Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(155deg, #211f1a 0%, #171715 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--gold);
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    @media (max-width: 460px) {
+      .hero-inner { flex-direction: column; text-align: center; }
+    }
+    .hero-frame {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 22px;
+      padding: 5px;
+      background: #0c0c0c;
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 17px;
+      display: block;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #141414;
+      background: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 5vw, 28px);
+      line-height: 1.25;
+      letter-spacing: 0.3px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Home Menu Cards */
+    .menu-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      margin: 0 0 10px 4px;
+    }
+    .menu-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .menu-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      color: var(--ivory);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.16s, transform 0.12s, background 0.16s;
+    }
+    .menu-card:hover, .menu-card:focus-visible {
+      border-color: var(--gold);
+      background: var(--surface-2);
+      outline: none;
+    }
+    .menu-card:active { transform: scale(0.99); }
+    .menu-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .menu-icon.sky {
+      background: var(--sky-soft);
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+    .menu-icon.green {
+      background: var(--green-soft);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+    .menu-body { flex: 1; min-width: 0; }
+    .menu-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .menu-badge.fast {
+      background: rgba(125, 211, 252, 0.16);
+      color: var(--sky);
+    }
+    .menu-badge.line {
+      background: rgba(74, 222, 128, 0.16);
+      color: var(--green);
+    }
+    .menu-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      line-height: 1.35;
+    }
+    .menu-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .menu-arrow {
+      font-size: 20px;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+
+    /* Quick Tip Strip on Home */
+    .home-note {
+      margin-top: 16px;
+      background: rgba(255, 206, 0, 0.06);
+      border: 1px dashed var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #e4decb;
+    }
+    .home-note b { color: var(--gold); }
+
+    /* Section Header */
+    .sec-head {
+      background: var(--surface);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 18px 18px;
+      margin-bottom: 18px;
+    }
+    .sec-head h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.3;
+    }
+    .sec-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Cards & Blocks */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p { margin: 0 0 10px; font-size: 14.5px; color: #ebe7dc; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Numbered Steps */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #141414;
+      font-weight: 900;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-content { flex: 1; font-size: 14.5px; }
+    .step-content strong { color: var(--ivory); display: block; margin-bottom: 3px; font-size: 15px; }
+    .step-content span { color: var(--muted); font-size: 13.5px; display: block; }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      font-size: 13.8px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    .callout.tip {
+      background: rgba(255, 206, 0, 0.09);
+      border: 1px solid var(--gold-border);
+      color: #f3e9c6;
+    }
+    .callout.info {
+      background: var(--sky-soft);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #d9f1fd;
+    }
+    .callout.warn {
+      background: rgba(252, 165, 165, 0.1);
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      color: #fde2e2;
+    }
+    .callout b { color: #fff; }
+
+    /* Interactive Frame Mockup */
+    .mockup-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 12px 0 8px;
+    }
+    .frame-screen {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 1 / 1;
+      border-radius: 36px;
+      border: 4px solid #3c3931;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      background: #101828 url('../assets/weather/03_clear_night/starry_night_r60_preview.png') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 12px 12px;
+    }
+    .frame-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,12,18,0.52) 0%, rgba(10,12,18,0.14) 48%, rgba(10,12,18,0.78) 100%);
+      pointer-events: none;
+    }
+    .mock-zone {
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+    }
+    .mock-weather {
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.38);
+      background: rgba(0, 0, 0, 0.24);
+    }
+    .mock-weather.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,206,0,0.28); }
+    .mock-city { font-size: 12px; color: #f1efe7; letter-spacing: 0.5px; }
+    .mock-temp-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .mock-temp { font-size: 36px; font-weight: 800; line-height: 1.05; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .mock-aqi { text-align: left; font-size: 10.5px; line-height: 1.35; color: #f7f5ee; }
+    .mock-center {
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.28);
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 12px;
+      color: #f7f5ee;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+    .mock-center.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,206,0,0.28); }
+    .mock-hud {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      background: rgba(18, 18, 18, 0.86);
+      padding: 6px 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mock-btn {
+      background: #272520;
+      color: #f7f5ee;
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 6px 2px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .mock-btn.selected {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: #332e1e;
+    }
+    .mock-detail {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.8px;
+    }
+    .mock-detail strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+    /* Gesture Grid */
+    .gesture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .gesture-grid { grid-template-columns: 1fr; }
+    }
+    .g-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+    }
+    .g-card .g-act {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .g-card .g-res {
+      font-size: 13.5px;
+      color: #e6e2d6;
+      line-height: 1.5;
+    }
+
+    /* Settings Table */
+    .set-list {
+      display: grid;
+      gap: 8px;
+    }
+    .set-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13.8px;
+    }
+    .set-name { font-weight: 800; color: var(--ivory); white-space: nowrap; }
+    .set-val { color: var(--muted); text-align: right; font-size: 13px; }
+
+    /* Mode Switch Tabs (inside LINE Card & More page) */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .stab {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .stab.active {
+      background: var(--gold);
+      color: #141414;
+    }
+    .subpane { display: none; }
+    .subpane.active { display: block; animation: fadeIn 0.2s ease; }
+
+    /* FAQ Accordion */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+    }
+    details.faq[open] { border-color: var(--gold-border); }
+    details.faq summary {
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq .faq-a {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    details.faq .faq-a b { color: var(--ivory); }
+
+    /* Gallery & Quotes */
+    .spotlight {
+      background: linear-gradient(145deg, #24211a, #171614);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 500px) {
+      .spotlight { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+    .spot-thumb {
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      background: #0c0c0c;
+      padding: 4px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+    .spot-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
+    .spot-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #141414;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .spot-art { font-size: 13.5px; color: #e6dfd0; margin: 0 0 6px; font-weight: 700; }
+    .spot-zh { font-size: 16px; font-weight: 700; margin: 0 0 6px; white-space: pre-line; }
+    .spot-en { font-size: 12.5px; color: var(--muted); margin: 0 0 6px; font-style: italic; }
+    .spot-au { font-size: 12.5px; color: var(--gold); margin: 0 0 12px; font-weight: 700; }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #141414;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--gold);
+      color: #141414;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      color: var(--ivory);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+    .search-box:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+    .art-count { font-size: 12.5px; color: var(--dim); margin-bottom: 10px; }
+    .art-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .art-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 13px;
+      align-items: start;
+    }
+    .art-card.special {
+      border-color: var(--gold-border);
+      background: linear-gradient(145deg, #242016, #1b1a17);
+    }
+    .art-thumb {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      background: #0c0c0c;
+      padding: 3px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .art-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block; }
+    .art-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .art-id {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .art-ctx { font-size: 11.5px; color: var(--dim); }
+    .art-title { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; }
+    .art-zh { font-size: 13.8px; color: #f0ece2; margin: 0 0 5px; white-space: pre-line; }
+    .art-en { font-size: 12px; color: var(--muted); font-style: italic; margin: 0 0 5px; }
+    .art-au { font-size: 12px; color: var(--gold); font-weight: 700; margin: 0; }
+
+    /* Bottom Return CTA */
+    .bottom-cta {
+      margin-top: 22px;
+      text-align: center;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ivory);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Subtle Footer (Version Info at the very bottom) */
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.7;
+    }
+    footer code {
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sticky Top Bar for Sub-pages -->
+    <div class="topbar" id="topbar">
+      <button class="back-btn" type="button" onclick="goView('home')">← 主選單</button>
+      <div class="topbar-title" id="topbar-title">使用指南</div>
+    </div>
+
+    <!-- Quick Switch Pills for Sub-pages -->
+    <nav class="quick-nav" id="quick-nav" aria-label="快速切換章節">
+      <button class="qpill" data-go="overall" onclick="goView('overall')">📖 慢慢看怎麼用</button>
+      <button class="qpill" data-go="wifi" onclick="goView('wifi')">⚡ 連 Wi-Fi 看天氣</button>
+      <button class="qpill" data-go="card" onclick="goView('card')">⚡ 設 LINE 名片</button>
+      <button class="qpill" data-go="more" onclick="goView('more')">✨ 玩法・FAQ・32畫</button>
+    </nav>
+
+    <!-- ======================== HOME VIEW ======================== -->
+    <main id="view-home" class="view active">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-frame">
+            <img src="../assets/weather/03_clear_night/starry_night_r60_preview.png" alt="梵谷《星夜》畫框" />
+          </div>
+          <div>
+            <span class="hero-kicker">VAN GOGH FRAME · 使用指南</span>
+            <h1>歡迎開啟你的梵谷隨身畫框</h1>
+            <p>輕點喚醒、搖一搖換畫，把 32 幅梵谷名作、即時天氣、閱讀專注與數位名片收進掌心。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="menu-label">請選擇你想看的主題</div>
+      <div class="menu-grid">
+        <button class="menu-card" type="button" onclick="goView('overall')">
+          <div class="menu-icon">📖</div>
+          <div class="menu-body">
+            <span class="menu-badge">完整說明書</span>
+            <div class="menu-title">1. 慢慢看怎麼用</div>
+            <p class="menu-desc">從頭認識硬體與充電、一圖看懂觸控與體感手勢、互動式主畫面 5 鍵導覽與長按彩蛋。</p>
+          </div>
+          <div class="menu-arrow">›</div>
+        </button>
+
+        <button class="menu-card" type="button" onclick="goView('wifi')">
+          <div class="menu-icon sky">📶</div>
+          <div class="menu-body">
+            <span class="menu-badge fast">⚡ 快速設定</span>
+            <div class="menu-title">2. 連接 Wi-Fi（顯示天氣與連動選畫）</div>
+            <p class="menu-desc">手機掃碼 4 步驟連上家中 Wi-Fi，自動定位顯示氣溫、AQI、7 天預報並依天氣挑畫。</p>
+          </div>
+          <div class="menu-arrow">›</div>
+        </button>
+
+        <button class="menu-card" type="button" onclick="goView('card')">
+          <div class="menu-icon green">🪪</div>
+          <div class="menu-body">
+            <span class="menu-badge line">⚡ 快速設定</span>
+            <div class="menu-title">3. 設置數位業務名片／LINE QR Code</div>
+            <p class="menu-desc">30 秒匯入個人 LINE 行動條碼（支援貼連結或傳相簿圖片），斷電永久保存，掃螢幕即可加好友。</p>
+          </div>
+          <div class="menu-arrow">›</div>
+        </button>
+
+        <button class="menu-card" type="button" onclick="goView('more')">
+          <div class="menu-icon">✨</div>
+          <div class="menu-body">
+            <span class="menu-badge">進階＆圖鑑</span>
+            <div class="menu-title">4. 閱讀專注・常見問題・32 幅畫作名言圖鑑</div>
+            <p class="menu-desc">梵谷閱讀番茄鐘與氛圍音、日常卡關速查 FAQ，以及全 32 幅畫作與雙語真實名言總覽。</p>
+          </div>
+          <div class="menu-arrow">›</div>
+        </button>
+      </div>
+
+      <div class="home-note">
+        💡 <b>不連 Wi-Fi 也能直接用！</b> 32 幅名畫、雙語名言、閱讀專注與數位名片都已內建在畫框裡；連上 Wi-Fi 則可額外解鎖即時天氣、空氣品質與 7 天預報。
+      </div>
+    </main>
+
+    <!-- ======================== VIEW 1: OVERALL ======================== -->
+    <section id="view-overall" class="view">
+      <div class="sec-head">
+        <h2>📖 慢慢看怎麼用（完整使用指南）</h2>
+        <p>由外而內、3 分鐘掌握畫框的硬體特性、觸控手勢與五大功能。</p>
+      </div>
+
+      <!-- 1-1 Hardware -->
+      <div class="card">
+        <h3>🔋 1. 硬體外觀與充電省電設計</h3>
+        <p>本畫框採用高對比 <b>AMOLED 圓角觸控螢幕</b>、內建動作感應器（支援搖一搖與翻轉）、喇叭與微震動馬達，日常操作 <b>100% 透過螢幕觸控完成</b>。</p>
+        <div class="set-list">
+          <div class="set-row">
+            <span class="set-name">插上 USB-C 供電</span>
+            <span class="set-val">螢幕保持常亮、恢復你設定的亮度、Wi-Fi 持續在線同步天氣。</span>
+          </div>
+          <div class="set-row">
+            <span class="set-name">拔線使用電池</span>
+            <span class="set-val">自動啟動省電：亮度上限 50%、無操作依設定時間自動休眠（預設 30 秒）、Wi-Fi 每 30 分鐘喚醒同步一次。</span>
+          </div>
+          <div class="set-row">
+            <span class="set-name">電量提示與保護</span>
+            <span class="set-val">電量 ≤ 20% 時主頁下方會浮出充電提示膠囊；≤ 5% 自動深睡關機保護電池，插電即可喚醒。</span>
+          </div>
+          <div class="set-row">
+            <span class="set-name">機身側邊按鍵</span>
+            <span class="set-val">平常完全不需要按；僅在極少數畫面卡住時，短按一次 Reset 即可重新啟動。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-2 Interactive Screen Map -->
+      <div class="card">
+        <h3>🖼️ 2. 主畫面與 5 大功能（點擊下方模擬圖看說明）</h3>
+        <p>黑屏休眠時<b>輕點 1 下</b>只會亮起畫作（防止誤觸）；亮著時再<b>輕點 1 下</b>就會浮出底部 5 顆功能鍵（6 秒無操作自動隱藏，還原純粹賞畫）。</p>
+
+        <div class="mockup-wrap">
+          <div class="frame-screen">
+            <div class="mock-zone mock-weather selected" data-part="weather" onclick="selectPart('weather')">
+              <div class="mock-city">台北市 · 晴朗</div>
+              <div class="mock-temp-row">
+                <div class="mock-temp">24°</div>
+                <div class="mock-aqi">AQI 32 優<br>PM2.5 · 8</div>
+              </div>
+            </div>
+
+            <div class="mock-zone mock-center" data-part="center" onclick="selectPart('center')">
+              「仰望星空總讓我做夢。」<br><span style="color:#ffce00;font-size:10.5px;">（點畫布開選單 · 長按 3 秒彩蛋）</span>
+            </div>
+
+            <div class="mock-hud">
+              <button class="mock-btn" type="button" data-part="art" onclick="selectPart('art')">換幅<br>名畫</button>
+              <button class="mock-btn" type="button" data-part="quote" onclick="selectPart('quote')">換句<br>語錄</button>
+              <button class="mock-btn" type="button" data-part="pomo" onclick="selectPart('pomo')">閱讀<br>專注</button>
+              <button class="mock-btn" type="button" data-part="card" onclick="selectPart('card')">數位<br>名片</button>
+              <button class="mock-btn" type="button" data-part="set" onclick="selectPart('set')">畫框<br>設定</button>
+            </div>
+          </div>
+
+          <div class="mock-detail" id="mock-detail">
+            <strong>☀️ 頂部氣溫與空氣品質區（需連 Wi-Fi）</strong>
+            顯示自動定位城市、即時氣溫、AQI 與 PM2.5。<b>輕點此區域</b>可展開 7 天一週天氣圖示預報與紫外線指數（UV）；離線時此區會自動隱藏，語錄會置中顯示。
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-3 Gestures -->
+      <div class="card">
+        <h3>✋ 3. 觸控與體感手勢速查表</h3>
+        <div class="gesture-grid">
+          <div class="g-card">
+            <div class="g-act">👆 休眠時輕點 1 下</div>
+            <div class="g-res">秒醒亮起畫作（600 毫秒防誤觸保護，不會誤點按鈕）。</div>
+          </div>
+          <div class="g-card">
+            <div class="g-act">👆 亮屏時輕點 1 下</div>
+            <div class="g-res">喚出底部 5 鍵功能列；6 秒未操作自動收起。</div>
+          </div>
+          <div class="g-card">
+            <div class="g-act">📳 搖一搖畫框</div>
+            <div class="g-res">隨機切換下一幅梵谷名畫並抽出對應的雙語名言。</div>
+          </div>
+          <div class="g-card">
+            <div class="g-act">🔄 螢幕面朝下蓋放</div>
+            <div class="g-res">像翻轉手機靜音一樣，立即熄屏休眠不打擾。</div>
+          </div>
+          <div class="g-card">
+            <div class="g-act">☀️ 輕點上方氣溫區</div>
+            <div class="g-res">查看未來 7 天天氣圖示預報、最高／低溫、降雨機率與 UV。</div>
+          </div>
+          <div class="g-card">
+            <div class="g-act">🎄 長按主畫面 3 秒</div>
+            <div class="g-res">解鎖隱藏版 <b>#00《聖誕星夜》限定版</b>與專屬底部祝福！此畫面會保持鎖定，按「換幅名畫」即可回到日常 31 幅循環。</div>
+          </div>
+        </div>
+        <div class="callout tip">
+          🎄 <b>關於《聖誕星夜》彩蛋小秘密</b>：畫框內建共 32 幅畫，平常「換幅名畫」、搖一搖、定時輪播與天氣連動會在 <b>#01～#31 共 31 幅畫</b>之間循環；<b>#00《聖誕星夜》限定版</b>不會出現在日常循環中，只有<b>長按主畫面 3 秒</b>才會專屬現身！
+        </div>
+      </div>
+
+      <!-- 1-4 Settings Page -->
+      <div class="card">
+        <h3>⚙️ 4.「畫框設定」裡可以調什麼？</h3>
+        <p>進入「畫框設定」後，最上方會即時顯示<b>目前電量百分比與充電狀態</b>，下方可點擊切換各項設定（按「← 儲存並返回」即永久記住）：</p>
+        <div class="set-list">
+          <div class="set-row"><span class="set-name">Wi-Fi 網路</span><span class="set-val">顯示連線狀態，點擊開啟手機掃碼配網。</span></div>
+          <div class="set-row"><span class="set-name">螢幕亮度</span><span class="set-val">30% / 50% / 70%（預設）/ 85% / 100%（電池模式自動上限 50%）。</span></div>
+          <div class="set-row"><span class="set-name">介面語言</span><span class="set-val">繁體中文 / English 一鍵切換（含名畫名稱與語錄）。</span></div>
+          <div class="set-row"><span class="set-name">無 USB 休眠</span><span class="set-val">拔線閒置多久自動息屏：30 秒（預設）/ 1 分鐘 / 3 分鐘 / 永不。</span></div>
+          <div class="set-row"><span class="set-name">畫作模式</span><span class="set-val">「天氣連動」依時段與晴雨挑畫；「定時輪播」依設定間隔自動換畫。</span></div>
+          <div class="set-row"><span class="set-name">輪播間隔</span><span class="set-val">5 分鐘 / 30 分鐘 / 1 小時 / 每日（選天氣連動時會顯示「連動鎖定」）。</span></div>
+          <div class="set-row"><span class="set-name">語錄頻率</span><span class="set-val">每次換畫 / 每小時（預設）/ 每日 / 隱藏語錄（純賞畫）。</span></div>
+        </div>
+      </div>
+
+      <div class="bottom-cta">
+        <button class="btn-outline" type="button" onclick="goView('home')">← 返回主選單</button>
+      </div>
+    </section>
+
+    <!-- ======================== VIEW 2: QUICK WIFI ======================== -->
+    <section id="view-wifi" class="view">
+      <div class="sec-head">
+        <h2>⚡ [快速] 連接 Wi-Fi（開啟天氣與連動選畫）</h2>
+        <p>不需要下載任何 App，用手機相機掃一下畫框螢幕就能完成連線。</p>
+      </div>
+
+      <div class="card">
+        <h3>📶 4 步驟完成連線</h3>
+        <ol class="steps">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>在畫框打開 Wi-Fi 設定</strong>
+              <span>輕點畫框螢幕喚出選單 → 點最右側「畫框設定」→ 點第一項「Wi-Fi 網路」，螢幕會顯示一個 QR Code。</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>用手機相機掃描螢幕 QR Code</strong>
+              <span>點擊手機跳出的「加入網路」提示，連上畫框的專屬熱點（名稱為 <code>VanGogh-XXXX</code>）。</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>選擇家中 Wi-Fi 並輸入密碼</strong>
+              <span>連上後手機會自動彈出「梵谷相框設定中心」→ 點選你的 Wi-Fi 名稱（或手動輸入）→ 填入密碼 → 按黃色「連線」按鈕。</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <strong>等待約 3 秒，自動返回主頁！</strong>
+              <span>畫框顯示「✓ 已連線」後會自動關閉熱點並回到主畫面，幾秒內就會出現所在城市的即時氣溫、空氣品質與對應天氣的梵谷名畫。</span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout tip">
+          ✨ <b>連上 Wi-Fi 後立刻解鎖的功能</b>：<br>
+          ① <b>自動定位與即時天氣</b>（氣溫、體感、AQI 空氣品質、PM2.5）<br>
+          ② <b>一週 7 天天氣預報</b>（輕點主頁上方氣溫即可展開）<br>
+          ③ <b>天氣連動選畫</b>（晴天《向日葵》、雨天《雨》、夜晚《星夜》自動切換）<br>
+          ④ <i>未來更新還可追加行事曆行程提醒，敬請期待！</i>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💡 連線前最常見的 3 個小提醒</h3>
+        <div class="callout info" style="margin-top:0">
+          <b>1. 請選擇 2.4 GHz Wi-Fi</b><br>
+          畫框晶片僅支援 2.4 GHz 頻段。若家裡路由器有兩個名稱（例如 <code>Home</code> 與 <code>Home_5G</code>），請選沒有 5G 的那一個。若使用 iPhone 個人熱點，請先開啟「最大相容性」。
+        </div>
+        <div class="callout tip">
+          <b>2. 掃碼後沒有自動跳出設定頁？</b><br>
+          請保持連著 <code>VanGogh-XXXX</code> 熱點，打開手機瀏覽器（Safari / Chrome）在網址列直接輸入 <b>192.168.4.1</b> 即可開啟（若有開 VPN 建議先暫時關閉）。
+        </div>
+        <div class="callout" style="background:var(--surface-2);border:1px solid var(--border);color:#ded9cb;">
+          <b>3. 之後換地方或想重設 Wi-Fi？</b><br>
+          畫框會自動記住上次連線的網路，開機自動重連；搬到新環境時，再進「畫框設定 → Wi-Fi 網路」重掃一次即可覆蓋。
+        </div>
+      </div>
+
+      <div class="bottom-cta">
+        <button class="btn-outline" type="button" onclick="goView('home')">← 返回主選單</button>
+      </div>
+    </section>
+
+    <!-- ======================== VIEW 3: QUICK LINE CARD ======================== -->
+    <section id="view-card" class="view">
+      <div class="sec-head">
+        <h2>⚡ [快速] 設置數位業務名片／LINE QR Code</h2>
+        <p>把你的個人 LINE 行動條碼存進畫框，拜訪客戶或認識新朋友時點兩下就能掃碼加好友！</p>
+      </div>
+
+      <div class="card">
+        <h3>📱 第一步：讓手機連上畫框名片設定頁</h3>
+        <ol class="steps">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>進入畫框「數位名片」頁</strong>
+              <span>輕點畫框喚出底部選單 → 點「數位名片」→ 點左下方黃框<b>「設定 LINE QR」</b>按鈕。</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>手機掃描畫框熱點 QR Code</strong>
+              <span>加入 <code>VanGogh-XXXX</code> 熱點後，手機會<b>自動直達「🪪 LINE 名片 QR」分頁</b>（若未跳出，開瀏覽器輸入 <code>192.168.4.1</code>）。</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>🛠️ 第二步：選擇你最順手的匯入方式</h3>
+        <div class="subtabs" role="tablist">
+          <button class="stab active" id="ctab-url" type="button" onclick="switchCardMode('url')">🔗 方式 A：貼上 LINE 連結（推薦）</button>
+          <button class="stab" id="ctab-img" type="button" onclick="switchCardMode('img')">🖼️ 方式 B：上傳 QR 圖片</button>
+        </div>
+
+        <div id="cpane-url" class="subpane active">
+          <p style="font-size:13.8px;color:var(--muted);margin-bottom:12px;">畫框會用無失真向量點陣直接繪製 QR Code，線條最銳利、別人手機掃描速度最快！</p>
+          <ol class="steps">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>複製你的 LINE 行動條碼連結</strong>
+                <span>打開 <b>LINE</b> → 主頁右上角「加入好友（人像＋）」→ 點「行動條碼」→ 點「顯示行動條碼」→ 按<b>「複製連結」</b>（格式像 <code>https://line.me/ti/p/...</code>）。</span>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>貼到設定頁並（選填）名片副標</strong>
+                <span>回到手機「梵谷相框設定中心」，將連結貼入「LINE 行動條碼連結」欄位；上方可選填英文名或 LINE ID 作為副標（例：<code>LINE ID: @alice</code>）。</span>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>點「儲存連結到畫框」即完成！</strong>
+                <span>看到「✓ 已儲存到畫框」後，約 3.5 秒畫框會自動回到名片頁並顯示你的專屬 LINE QR Code，馬上可以用另一支手機掃看看！</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div id="cpane-img" class="subpane">
+          <p style="font-size:13.8px;color:var(--muted);margin-bottom:12px;">如果相簿裡已經存好 LINE 行動條碼圖片（或任何業務名片 QR 截圖），也能直接上傳！</p>
+          <ol class="steps">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>切到「🖼️ 上傳 QR 圖片」並選圖</strong>
+                <span>點「📂 選擇手機相簿中的 LINE QR 圖片」，下方會立刻出現 160×160 黑白點陣即時預覽。</span>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>用兩條滑桿把條碼調到最清晰</strong>
+                <span><b>縮放裁切</b>：把 QR Code 置中放大填滿畫面（記得四周留一點白邊更好掃）。<br><b>黑白對比閾值</b>：系統會自動計算最佳值，若覺得格子偏淡或糊掉可左右微調。</span>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>點「儲存圖片到畫框」即完成！</strong>
+                <span>上傳成功後約 3.5 秒畫框會自動切回數位名片頁並呈現你的 QR Code。</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          📌 <b>名片設定貼心須知</b>：<br>
+          • <b>名片副標格式</b>：目前僅支援<b>英文字母、數字與符號</b>（如 <code>@lineid</code>、英文名或手機號碼），輸入中文字會自動省略。<br>
+          • <b>永久保存</b>：名片會存在畫框本機記憶體，關機、沒電或帶去外地都不會消失；想清空隨時可點頁面最下方的「恢復預設名片」。<br>
+          • <b>業務小撇步</b>：跟客戶聊完要加 LINE 時，輕點兩下切到梵谷數位名片，比找手機截圖更有記憶點與質感！
+        </div>
+      </div>
+
+      <div class="bottom-cta">
+        <button class="btn-outline" type="button" onclick="goView('home')">← 返回主選單</button>
+      </div>
+    </section>
+
+    <!-- ======================== VIEW 4: MORE (PLAY / FAQ / 32 ARTWORKS) ======================== -->
+    <section id="view-more" class="view">
+      <div class="sec-head">
+        <h2>✨ 更多玩法・常見問題・32 幅畫作圖鑑</h2>
+        <p>探索閱讀專注番茄鐘、日常卡關速查，以及畫框內建全 32 幅名畫與雙語真實名言。</p>
+      </div>
+
+      <div class="subtabs" role="tablist">
+        <button class="stab active" id="mtab-play" type="button" onclick="switchMoreTab('play')">🧘 專注與玩法</button>
+        <button class="stab" id="mtab-faq" type="button" onclick="switchMoreTab('faq')">❓ 常見問題</button>
+        <button class="stab" id="mtab-art" type="button" onclick="switchMoreTab('art')">🎨 32 幅圖鑑</button>
+      </div>
+
+      <!-- 4-1: Pomodoro & Play -->
+      <div id="mpane-play" class="subpane active">
+        <div class="card">
+          <h3>🍅 梵谷閱讀專注（番茄鐘＋療癒氛圍音）</h3>
+          <p>讀書、辦公或想讓自己沉澱一下時，點主選單的<b>「閱讀專注」</b>，把畫框立在桌邊陪伴你：</p>
+          <div class="set-list">
+            <div class="set-row"><span class="set-name">自選專注時長</span><span class="set-val">15 分鐘 / 25 分鐘（預設）/ 45 分鐘</span></div>
+            <div class="set-row"><span class="set-name">3 種背景氛圍音</span><span class="set-val"><b>細雨白噪音</b>（柔和雨聲）、<b>梵谷八音盒</b>（輕柔旋律）、<b>靜音（僅微震）</b></span></div>
+            <div class="set-row"><span class="set-name">專注不中斷</span><span class="set-val">倒數進行中不會自動休眠；時間到時會溫和提醒「✓ 完成專注！休息一下吧」。</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🎲 每天都能玩的小互動</h3>
+          <div class="gesture-grid">
+            <div class="g-card">
+              <div class="g-act">📳 搖一搖抽今日靈感</div>
+              <div class="g-res">早上起床或工作卡關時輕輕搖一下畫框，隨機換一幅梵谷名作並送你一句名言。</div>
+            </div>
+            <div class="g-card">
+              <div class="g-act">🔄 面朝下瞬間靜音</div>
+              <div class="g-res">進會議室、看電影或睡前不想被打擾，直接把畫框螢幕朝下蓋放，立刻熄屏休眠。</div>
+            </div>
+            <div class="g-card">
+              <div class="g-act">🎄 長按 3 秒《聖誕星夜》</div>
+              <div class="g-res">主畫面按住 3 秒解鎖隱藏第 32 幅《聖誕星夜》限定版與底部專屬祝福，按「換幅名畫」返回日常。</div>
+            </div>
+            <div class="g-card">
+              <div class="g-act">🖼️ 純粹無字賞畫模式</div>
+              <div class="g-res">若只想靜靜欣賞畫作，到「畫框設定 → 語錄頻率」切換為「隱藏語錄」即可。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-2: FAQ -->
+      <div id="mpane-faq" class="subpane">
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>螢幕全黑了，是沒電還是關機了？</summary>
+            <div class="faq-a">
+              沒插 USB 線時，畫框預設閒置 30 秒（或螢幕面朝下）就會自動熄屏省電。請先<b>輕點螢幕 1 下</b>就能秒醒。<br>
+              如果輕點沒有反應，代表電量低於 5% 已啟動自動深睡保護，插上 <b>USB-C 充電線</b>約數秒至數分鐘即可喚醒。
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>為什麼沒插電時，亮度調成 100% 好像沒變亮？</summary>
+            <div class="faq-a">
+              這是刻意設計的續航保護！為了讓電池模式能使用更久，<b>不插電時螢幕亮度最高鎖定在 50%</b>；只要插上 USB-C 供電，就會立即恢復你在設定頁選擇的 70%～100% 亮度。
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>設定頁裡的「輪播間隔」反灰顯示「連動鎖定」不能點？</summary>
+            <div class="faq-a">
+              因為「畫作模式」目前選的是<b>「天氣連動」</b>（會依當下晴雨與早晚自動挑畫），所以定時輪播會暫時鎖定。只要把「畫作模式」點一下切換成<b>「定時輪播」</b>，就能自由設定 5 分鐘／30 分鐘／1 小時／每日換畫！
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>手機掃碼連上 VanGogh-XXXX 熱點後，沒有自動彈出設定頁？</summary>
+            <div class="faq-a">
+              請保持手機連在 <code>VanGogh-XXXX</code> 熱點上，直接打開瀏覽器（Safari 或 Chrome）在網址列輸入 <b>192.168.4.1</b> 即可進入設定中心。如果手機正在使用 VPN，建議先暫時關閉再試。
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>為什麼找不到家裡的 Wi-Fi，或是輸入密碼一直連線失敗？</summary>
+            <div class="faq-a">
+              請確認您選擇的是 <b>2.4 GHz</b> 的 Wi-Fi（許多家用路由器會分 2.4G 與 5G，畫框僅支援 2.4G）。若使用 iPhone 個人熱點，請到 iPhone「設定 → 個人熱點」開啟<b>「最大相容性」</b>。
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>要怎麼看畫框現在還剩多少電？</summary>
+            <div class="faq-a">
+              輕點畫框喚出選單 → 進入<b>「畫框設定」</b>，最上方會顯示精準電量百分比與是否正在充電。平常在主畫面時，只有當電量低於 20% 才會跳出低電量充電提醒膠囊，不影響賞畫美觀。
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>設定好的 LINE 數位名片，沒電或關機重開會不見嗎？</summary>
+            <div class="faq-a">
+              <b>不會！</b> LINE 數位名片與副標都永久儲存在畫框的內部記憶體中，關機、沒電或未來系統更新都會完整保留；若想更換或刪除，隨時進數位名片點「設定 LINE QR」即可修改或恢復預設。
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 4-3: 32 Artworks & Quotes Catalog -->
+      <div id="mpane-art" class="subpane">
+        <div class="card" style="padding:14px 16px;">
+          <p style="font-size:13.8px;color:var(--muted);margin:0;">
+            <b>VanGogh-Mosaico-Frame</b> 內建 <b>32 幅公有領域梵谷名作</b>，每幅畫都配有一句考證自梵谷書信、《小王子》與文學名家的真實中英雙語名言。<br>
+            其中 <b>#01～#31</b> 為日常輪播與天氣連動畫庫；<b>#00《聖誕星夜》限定版</b>為長按主畫面 3 秒專屬彩蛋。
+          </p>
+        </div>
+
+        <section class="spotlight">
+          <div class="spot-thumb"><img id="spot-img" src="" alt="隨機畫作預覽" /></div>
+          <div>
+            <div class="spot-tag" id="spot-tag">隨機靈感</div>
+            <p class="spot-art" id="spot-art"></p>
+            <p class="spot-zh" id="spot-zh"></p>
+            <p class="spot-en" id="spot-en"></p>
+            <p class="spot-au" id="spot-au"></p>
+            <button class="btn-gold" type="button" id="btn-rand">🎲 隨機抽一幅畫與名言</button>
+          </div>
+        </section>
+
+        <input class="search-box" id="art-search" type="search" placeholder="🔍 搜尋畫作名稱、天氣情境或名言關鍵字（如：星夜、小王子、雨）" />
+
+        <div class="filter-bar" id="art-filters">
+          <button class="chip active" type="button" data-filter="all">全部 32 幅</button>
+          <button class="chip" type="button" data-filter="vangogh">梵谷書信 (20)</button>
+          <button class="chip" type="button" data-filter="littleprince">《小王子》 (5)</button>
+          <button class="chip" type="button" data-filter="literary">文學與名家 (7)</button>
+        </div>
+
+        <div class="art-count" id="art-count">顯示 32 / 32 幅畫作</div>
+        <div class="art-grid" id="art-grid"></div>
+      </div>
+
+      <div class="bottom-cta">
+        <button class="btn-outline" type="button" onclick="goView('home')">← 返回主選單</button>
+      </div>
+    </section>
+
+    <!-- Subtle Version Footer at the very bottom -->
+    <footer>
+      VanGogh-Mosaico-Frame 隨身畫框使用指南<br>
+      適用韌體版本 <code>v0.11.0</code> · 最後更新 2026-12-22
+    </footer>
+  </div>
+
+  <script>
+    /* ================= Navigation & Hash Routing ================= */
+    const VIEW_TITLES = {
+      home: "使用指南",
+      overall: "📖 慢慢看怎麼用",
+      wifi: "⚡ 連接 Wi-Fi",
+      card: "⚡ 數位名片／LINE QR",
+      more: "✨ 玩法・FAQ・32 幅圖鑑"
+    };
+
+    function goView(id, pushHash = true) {
+      if (!VIEW_TITLES[id]) id = "home";
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + id);
+      if (target) target.classList.add("active");
+
+      const isHome = id === "home";
+      document.getElementById("topbar").classList.toggle("show", !isHome);
+      document.getElementById("quick-nav").classList.toggle("show", !isHome);
+      document.getElementById("topbar-title").textContent = VIEW_TITLES[id];
+
+      document.querySelectorAll(".qpill").forEach(p => {
+        p.classList.toggle("active", p.dataset.go === id);
+      });
+
+      if (pushHash) {
+        const newHash = isHome ? "#home" : "#" + id;
+        if (location.hash !== newHash) history.pushState(null, "", newHash);
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    window.addEventListener("hashchange", () => {
+      const h = (location.hash || "#home").replace("#", "");
+      goView(VIEW_TITLES[h] ? h : "home", false);
+    });
+
+    /* ================= Interactive Frame Mockup ================= */
+    const MOCK_INFO = {
+      weather: {
+        title: "☀️ 頂部氣溫與空氣品質區（需連 Wi-Fi）",
+        text: "顯示自動定位城市、即時氣溫、AQI 與 PM2.5。輕點此區域可展開 7 天一週天氣圖示預報與紫外線指數（UV）；未連網時此區會自動隱藏，語錄會置中排版。"
+      },
+      center: {
+        title: "🎨 畫布與雙語語錄區",
+        text: "休眠黑屏時輕點 1 下先喚醒畫作（防誤觸）；亮著時輕點 1 下可喚出或收起底部 5 鍵選單。長按畫布 3 秒可解鎖隱藏彩蛋《聖誕星夜》限定版！"
+      },
+      art: {
+        title: "🖼️ 換幅名畫",
+        text: "立即切換下一幅內建梵谷名畫（共 #01～#31 日常循環 31 幅），若當下鎖定在《聖誕星夜》彩蛋，點此即可回到日常畫作。"
+      },
+      quote: {
+        title: "💬 換句語錄",
+        text: "立即隨機抽換一句全新中英雙語名言（可於設定頁切換繁體中文或 English，或選擇隱藏語錄純賞畫）。"
+      },
+      pomo: {
+        title: "🍅 閱讀專注",
+        text: "開啟梵谷閱讀專注番茄鐘！支援 15 / 25 / 45 分鐘倒數，搭配「細雨白噪音」、「梵谷八音盒」或「靜音微震」三種氛圍模式。"
+      },
+      card: {
+        title: "🪪 數位名片",
+        text: "展示你的個人 LINE 行動條碼（160×160 清晰 QR Code）與選填英數副標；點左下角「設定 LINE QR」即可用手機掃碼匯入或更換。"
+      },
+      set: {
+        title: "⚙️ 畫框設定",
+        text: "查看精準電量與充電狀態，並調整 Wi-Fi 網路、螢幕亮度、中英介面語言、無 USB 休眠秒數、畫作模式（天氣連動／定時輪播）、輪播間隔與語錄頻率。"
+      }
+    };
+
+    function selectPart(key) {
+      document.querySelectorAll("[data-part]").forEach(el => {
+        el.classList.toggle("selected", el.dataset.part === key);
+      });
+      const info = MOCK_INFO[key];
+      if (info) {
+        document.getElementById("mock-detail").innerHTML = `<strong>${info.title}</strong>${info.text}`;
+      }
+    }
+
+    /* ================= Sub-tabs (LINE Card & More) ================= */
+    function switchCardMode(mode) {
+      const isUrl = mode === "url";
+      document.getElementById("ctab-url").classList.toggle("active", isUrl);
+      document.getElementById("ctab-img").classList.toggle("active", !isUrl);
+      document.getElementById("cpane-url").classList.toggle("active", isUrl);
+      document.getElementById("cpane-img").classList.toggle("active", !isUrl);
+    }
+
+    function switchMoreTab(tab) {
+      ["play", "faq", "art"].forEach(k => {
+        document.getElementById("mtab-" + k).classList.toggle("active", k === tab);
+        document.getElementById("mpane-" + k).classList.toggle("active", k === tab);
+      });
+    }
+
+    /* ================= 32 Artworks & Bilingual Real Quotes ================= */
+    const QUOTES = [
+      { id: "00", art: "《聖誕星夜》限定版", ctx: "長按 3 秒專屬彩蛋 · 非日常循環", img: "../assets/weather/00_christmas_egg/christmas_starry_r60_preview.png", zh: "★ Merry Christmas ★\n願妳的星空一直明亮。", en: "★ Merry Christmas ★", author: "May your stars always shine.", group: "vangogh", special: true },
+      { id: "01", art: "《向日葵》", ctx: "晴天白天", img: "../assets/weather/01_sunny_day/sunflowers_r60_preview.png", zh: "陽光，一種我找不到更好詞彙形容的光芒，只能稱之為黃色——淡硫磺黃、淡檸檬黃、金黃。黃色多麼美麗！", en: "Sunshine, a light which, for want of a better word I can only call yellow — pale sulphur yellow, pale lemon, gold. How beautiful yellow is!", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "02", art: "《盛開的杏花》", ctx: "多雲舒適白天", img: "../assets/weather/02_partly_cloudy/almond_blossom_r60_preview.png", zh: "若真心熱愛自然，處處都能發現美。", en: "If you truly love nature, you will find beauty everywhere.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "03", art: "《星夜》", ctx: "晴朗深夜 · 開機預設", img: "../assets/weather/03_clear_night/starry_night_r60_preview.png", zh: "就我而言，我對任何事都沒有把握，但仰望星空總讓我做夢。", en: "For my part, I know nothing with any certainty, but the sight of the stars makes me dream.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "04", art: "《隆河上的星夜》", ctx: "傍晚與初夜", img: "../assets/weather/04_evening_night/starry_rhone_r60_preview.png", zh: "我常覺得黑夜比白晝更有生命力，色彩也更豐富。", en: "It often seems to me that the night is much more alive and richly coloured than the day.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "05", art: "《麥田群鴉》", ctx: "陰雨、霧或雷雨", img: "../assets/weather/05_rain_overcast/wheatfield_crows_r60_preview.png", zh: "人必須長久而刻苦地工作，才能抵達真實。", en: "One must work long and hard to arrive at the truthful.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "06", art: "《夜間露天咖啡座》", ctx: "週末夜晚／溫馨閱讀", img: "../assets/weather/06_cozy_cafe/cafe_terrace_r60_preview.png", zh: "沒有什麼比熱愛人們更具真正的藝術性。", en: "There is nothing more truly artistic than to love people.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "07", art: "《鳶尾花》", ctx: "春季微風／花季晴天", img: "../assets/weather/07_spring_garden/irises_r60_preview.png", zh: "盡你所能去發現事物的美，大多數人發現的美都太少了。", en: "Find things beautiful as much as you can, most people find too little beautiful.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "08", art: "《黃房子》", ctx: "晴朗溫暖午後", img: "../assets/weather/08_warm_afternoon/yellow_house_r60_preview.png", zh: "色彩本身就能表達某些東西。人不能沒有它，必須善用它。", en: "Colour expresses something in itself. One can't do without it; one must make use of it.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "09", art: "《在亞爾的臥室》", ctx: "書房靜謐／睡前待機", img: "../assets/weather/09_reading_room/bedroom_arles_r60_preview.png", zh: "書本是一種獨一無二、可以隨身攜帶的魔法。", en: "Books are a uniquely portable magic.", author: "史蒂芬・金 / Stephen King", group: "literary" },
+      { id: "10", art: "《麥田裡的絲柏樹》", ctx: "微風晴天／戶外風景", img: "../assets/weather/10_cypresses/wheat_cypresses_r60_preview.png", zh: "在大自然的一切之中，好比樹木，我看見了彷彿存在其中的表情與靈魂。", en: "In all of nature, in trees for instance, I see expression and a soul, as it were.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "11", art: "《紅葡萄園》", ctx: "秋日黃昏／暖色調", img: "../assets/weather/11_red_vineyard/red_vineyard_r60_preview.png", zh: "熱愛許多事物是好的，因為真正的力量蘊含其中；愛得越多，成就越多，凡出於愛所做的事，都會做得很好。", en: "It is good to love many things, for therein lies the true strength, and whosoever loves much performs much, and can accomplish much, and what is done in love is well done.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "12", art: "《日落時的播種者》", ctx: "日落黃昏／下班時刻", img: "../assets/weather/12_sower_sunset/sower_sunset_r60_preview.png", zh: "偉大的事物由一連串微小的事匯聚而成。", en: "Great things are done by a series of small things brought together.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "13", art: "《朗盧橋》", ctx: "晴朗早晨／清新風景", img: "../assets/weather/13_langlois_bridge/langlois_bridge_r60_preview.png", zh: "永遠保持多走路、熱愛自然，因為這才是越來越懂得藝術的真正方式。", en: "Always continue walking a lot and loving nature, for that's the real way to learn to understand art better and better.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "14", art: "《橄欖樹》", ctx: "豔陽午後／地中海風格", img: "../assets/weather/14_olive_trees/olive_trees_r60_preview.png", zh: "人應該傾聽的不是畫家的語言，而是大自然的語言。", en: "It is not the language of painters but the language of nature which one should listen to.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "15", art: "《聖瑪莉海灘的漁船》", ctx: "夏日海風／晴天", img: "../assets/weather/15_fishing_boats/fishing_boats_r60_preview.png", zh: "說到底，沒有任何樂趣比得上閱讀！人對任何事物都比對一本書更快感到厭倦！", en: "I declare after all there is no enjoyment like reading! How much sooner one tires of any thing than of a book!", author: "珍・奧斯汀 / Jane Austen", group: "literary" },
+      { id: "16", art: "《盛開的桃花》", ctx: "春日清晨／柔和晴天", img: "../assets/weather/16_peach_blossom/peach_blossom_r60_preview.png", zh: "正是你為你的玫瑰花費的時間，才使你的玫瑰變得如此重要。", en: "It is the time you have wasted for your rose that makes your rose so important.", author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry", group: "littleprince" },
+      { id: "17", art: "《梵谷自畫像 (1889)》", ctx: "致敬特輯", img: "../assets/weather/17_self_portrait/self_portrait_r60_preview.png", zh: "世上最偉大的事，就是一個人懂得如何屬於自己。", en: "The greatest thing in the world is for a man to know that he is his own.", author: "米歇爾・德・蒙田 / Michel de Montaigne", group: "literary" },
+      { id: "18", art: "《夾竹桃與書本》", ctx: "書香特輯", img: "../assets/weather/18_oleanders_books/oleanders_books_r60_preview.png", zh: "讀書人在死前能活過千百種人生；不讀書的人只活過一次。", en: "A reader lives a thousand lives before he dies. The man who never reads lives only one.", author: "喬治・R・R・馬丁 / George R. R. Martin", group: "literary" },
+      { id: "19", art: "《奧維爾教堂》", ctx: "黃昏／陰天過渡", img: "../assets/weather/19_auvers_church/auvers_church_r60_preview.png", zh: "唯有透過心靈才能看得清楚；真正重要的東西，用眼睛是看不見的。", en: "It is only with the heart that one can see rightly; what is essential is invisible to the eye.", author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry", group: "littleprince" },
+      { id: "20", art: "《有絲柏和星星的道路》", ctx: "黑夜／深夜輪播", img: "../assets/weather/20_cypress_star/cypress_star_r60_preview.png", zh: "星星之所以美麗，是因為有一朵看不見的花。", en: "The stars are beautiful, because of a flower that cannot be seen.", author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry", group: "littleprince" },
+      { id: "21", art: "《雨中的奧維爾風景》", ctx: "雨天／降雨", img: "../assets/weather/21_auvers_rain/auvers_rain_r60_preview.png", zh: "有些人能感受到雨，但其他人只是被淋濕。", en: "Some people feel the rain. Others just get wet.", author: "巴布・狄倫 / Bob Dylan", group: "literary" },
+      { id: "22", art: "《有絲柏的果園》", ctx: "白天／微風晴天", img: "../assets/weather/22_orchard_cypresses/orchard_cypresses_r60_preview.png", zh: "如果我對自然與我的工作沒有愛，我就會感到不快樂。", en: "If I felt no love for nature and my work, then I would be unhappy.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "23", art: "《包紮耳朵的自畫像》", ctx: "自畫像特輯", img: "../assets/weather/23_bandaged_ear/bandaged_ear_r60_preview.png", zh: "我總是做著還不會的事，好學會如何去做。", en: "I am always doing what I cannot do yet, in order to learn how to do it.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "24", art: "《收割者與升起的太陽》", ctx: "清晨／日出晨光", img: "../assets/weather/24_reaper_sunrise/reaper_sunrise_r60_preview.png", zh: "我夢見我的畫，之後我將畫下我的夢。", en: "I dream my picture, and afterwards I paint my dream.", author: "讓-巴蒂斯特-卡米耶・柯洛 / Jean-Baptiste-Camille Corot", group: "literary" },
+      { id: "25", art: "《盛開的果園》", ctx: "清晨／春日晴朗", img: "../assets/weather/25_flowering_orchards/flowering_orchards_r60_preview.png", zh: "為了生活而閱讀。", en: "Read in order to live.", author: "古斯塔夫・福樓拜 / Gustave Flaubert", group: "literary" },
+      { id: "26", art: "《絲柏樹》", ctx: "白天／豔陽晴天", img: "../assets/weather/26_cypresses_met/cypresses_met_r60_preview.png", zh: "長時間地凝視事物，會使你成熟，並賦予你更深層的意義。", en: "It is looking at things for a long time that ripens you and gives you a deeper meaning.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "27", art: "《日落時的柳樹》", ctx: "黃昏／落日餘暉", img: "../assets/weather/27_willows_sunset/willows_sunset_r60_preview.png", zh: "你知道嗎……當一個人非常悲傷的時候，就會喜歡看日落。", en: "You know—one loves the sunset, when one is so sad.", author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry", group: "littleprince" },
+      { id: "28", art: "《麥田（聖雷米系列）》", ctx: "晴天／開闊好天氣", img: "../assets/weather/28_wheat_field/wheat_field_r60_preview.png", zh: "金黃色的麥子會讓我想起你，我也會愛上風吹過麥田的聲音。", en: "The wheat, which is golden, will bring me back the thought of you. And I shall love to listen to the wind in the wheat.", author: "安東尼・聖修伯里《小王子》 / Antoine de Saint-Exupéry", group: "littleprince" },
+      { id: "29", art: "《雨》", ctx: "雨天／大雨陣雨", img: "../assets/weather/29_rain_st_remy/rain_st_remy_r60_preview.png", zh: "世上有線條與色彩的藝術，但也有文字的藝術，它同樣會流傳不朽。", en: "There's an art of lines and colors, but there's an art of words that will endure just the same.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "30", art: "《雪景》", ctx: "起霧／寒流低溫", img: "../assets/weather/30_landscape_snow/landscape_snow_r60_preview.png", zh: "總有一個清晨，風向會轉變，冰雪會消融。因此我依然懷抱希望。", en: "One morning the wind turns, and there is a thaw. And so I must still have hope.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" },
+      { id: "31", art: "《陰雲下的奧維爾麥田》", ctx: "起霧／濃雲陰天", img: "../assets/weather/31_thunderclouds/thunderclouds_r60_preview.png", zh: "有時候當大自然如此迷人，我的心智會呈現一種驚人的清明，那時我不再意識到自己，畫作就彷彿在夢中向我湧來。", en: "I have a terrible clarity of mind at times, when nature is so lovely these days, and then I'm no longer aware of myself and the painting comes to me as if in a dream.", author: "文森・梵谷 / Vincent van Gogh", group: "vangogh" }
+    ];
+
+    let curSpot = 3;
+    let artFilter = "all";
+    let artQuery = "";
+
+    function showSpotlight(idx) {
+      curSpot = idx;
+      const q = QUOTES[idx];
+      document.getElementById("spot-img").src = q.img;
+      document.getElementById("spot-img").alt = q.art;
+      document.getElementById("spot-tag").textContent = `編號 #${q.id} · 專屬畫作名言`;
+      document.getElementById("spot-art").textContent = `${q.art}（${q.ctx}）`;
+      document.getElementById("spot-zh").textContent = q.zh;
+      document.getElementById("spot-en").textContent = q.en;
+      document.getElementById("spot-au").textContent = `— ${q.author}`;
+    }
+
+    document.getElementById("btn-rand").onclick = () => {
+      let n = Math.floor(Math.random() * QUOTES.length);
+      if (n === curSpot) n = (n + 1) % QUOTES.length;
+      showSpotlight(n);
+    };
+
+    function renderArtGrid() {
+      const qLower = artQuery.trim().toLowerCase();
+      const list = QUOTES.filter(item => {
+        if (artFilter !== "all" && item.group !== artFilter) return false;
+        if (!qLower) return true;
+        return (item.art + " " + item.ctx + " " + item.zh + " " + item.en + " " + item.author + " " + item.id)
+          .toLowerCase().includes(qLower);
+      });
+      document.getElementById("art-count").textContent = `顯示 ${list.length} / ${QUOTES.length} 幅畫作`;
+      const grid = document.getElementById("art-grid");
+      grid.innerHTML = list.map(item => `
+        <article class="art-card ${item.special ? "special" : ""}">
+          <div class="art-thumb"><img loading="lazy" src="${item.img}" alt="${item.art}" /></div>
+          <div>
+            <div class="art-meta">
+              <span class="art-id">#${item.id}</span>
+              <span class="art-ctx">${item.ctx}</span>
+            </div>
+            <h4 class="art-title">${item.art}</h4>
+            <p class="art-zh">${item.zh}</p>
+            <p class="art-en">${item.en}</p>
+            <p class="art-au">— ${item.author}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("art-filters").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      artFilter = btn.dataset.filter;
+      document.querySelectorAll("#art-filters .chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderArtGrid();
+    });
+
+    document.getElementById("art-search").addEventListener("input", e => {
+      artQuery = e.target.value;
+      renderArtGrid();
+    });
+
+    /* Init */
+    showSpotlight(3);
+    renderArtGrid();
+    const initHash = (location.hash || "#home").replace("#", "");
+    goView(VIEW_TITLES[initHash] ? initHash : "home", false);
+  </script>
+</body>
+</html>
