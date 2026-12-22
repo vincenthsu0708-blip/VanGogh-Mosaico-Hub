@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-22 17:07 UTC+8",
+  "updated_at": "2026-12-22 20:54 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.11.0",
-  "current_version": "0.11.0",
+  "commit": "v0.11.1",
+  "current_version": "0.11.1",
   "summary": "v0.11.0（Phase G 完結）：數位名片頁支援手機掃碼自訂 LINE 名片 QR Code（貼上 LINE 連結向量繪製＋上傳 LINE QR 圖片即時黑白預覽與縮放裁切雙模式＋選填英數副標），透過官方 mosaico_nand_storage 永久存於 SPI NAND（/nand），斷電或更新皆保留（ui_apps.bin 943 KiB）。",
   "phases": [
     {
