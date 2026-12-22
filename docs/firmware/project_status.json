@@ -4,7 +4,7 @@
   "branch": "main",
   "commit": "v0.11.1",
   "current_version": "0.11.1",
-  "summary": "v0.11.0（Phase G 完結）：數位名片頁支援手機掃碼自訂 LINE 名片 QR Code（貼上 LINE 連結向量繪製＋上傳 LINE QR 圖片即時黑白預覽與縮放裁切雙模式＋選填英數副標），透過官方 mosaico_nand_storage 永久存於 SPI NAND（/nand），斷電或更新皆保留（ui_apps.bin 943 KiB）。",
+  "summary": "v0.11.1（Phase G 完結・修復儲存備援）：數位名片頁支援手機掃碼自訂 LINE 名片 QR Code（貼上 LINE 連結向量繪製＋上傳 LINE QR 圖片即時黑白預覽雙模式＋選填英數副標）；優先存 /nand，未格式化板卡無縫自動備援至受保護 NVS（vg_card），斷電與更新皆永久保留。",
   "phases": [
     {
       "id": "phase0",
@@ -64,10 +64,10 @@
     },
     {
       "id": "phaseG",
-      "name": "Phase G｜全 32 幅內建畫庫＋32 句專屬名言＋自訂 LINE 名片 QR Code（SPI NAND）",
+      "name": "Phase G｜全 32 幅內建畫庫＋32 句專屬名言＋自訂 LINE 名片 QR Code（/nand＋NVS 自動備援）",
       "status": "done",
-      "version": "v0.11.0",
-      "summary": "全 32 幅內建於 main_app、32 句專屬名言、《聖誕星夜》鎖定與下緣 24px 祝福、PM2.5 顯示、Captive Portal 自動彈窗＋HUD 金框高亮，以及 v0.11.0 數位名片手機掃碼自訂 LINE QR（支援貼上連結向量繪製與上傳 QR 圖片即時預覽雙模式＋英數副標），透過 mosaico_nand_storage 永久存於 /nand。"
+      "version": "v0.11.1",
+      "summary": "全 32 幅內建於 main_app、32 句專屬名言、《聖誕星夜》鎖定與下緣 24px 祝福、PM2.5 顯示、Captive Portal 自動彈窗＋HUD 金框高亮，以及數位名片手機掃碼自訂 LINE QR（支援貼上連結向量繪製與上傳 QR 圖片即時預覽雙模式＋英數副標），優先存 /nand 並於未格式化板卡無縫自動備援至 NVS（v0.11.1）。"
     },
     {
       "id": "phaseH",
@@ -79,26 +79,26 @@
   ],
   "user_actions": [
     {
-      "id": "action_flash_v0110",
+      "id": "action_flash_v0111",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.11.0 實機驗收",
-      "title": "1. 一鍵寫入 v0.11.0（務必同時寫入 main_app 與 ui_apps）驗收手機掃碼自訂 LINE 名片 QR",
-      "subtitle": "Phase G 完結版！數位名片頁新增 160×160 即時 QR 畫布與「設定 LINE QR」按鈕，支援貼上 LINE 連結與上傳 LINE QR 圖片雙模式並永久存於 /nand（ui_apps.bin 943 KiB）。",
+      "badge": "需要您執行・v0.11.1 實機驗收",
+      "title": "1. 一鍵寫入 v0.11.1 驗收手機掃碼自訂 LINE 名片 QR（已修復 /nand 未掛載自動改存 NVS）",
+      "subtitle": "修復未格式化 /nand 開發板儲存失敗問題；ui_apps.bin 與 v0.11.0 相同（943 KiB），若已刷過 v0.11.0 僅需寫入 main_app 或直接一鍵安全寫入即可。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
             "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），按 Ctrl+Shift+R 強制重新整理後切至「📦 韌體下載與網頁直寫」分頁。",
-            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.11.0 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」（會自動同時寫入 main_app 與 ui_apps）。"
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.11.1 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
           ]
         },
         {
-          "heading": "v0.11.0 實機驗收清單",
+          "heading": "v0.11.1 實機驗收清單",
           "items": [
-            "輕點主頁喚出 HUD → 進入「數位名片」頁，點左下方「設定 LINE QR」按鈕，手機掃描畫框熱點 QR 後確認自動跳出「🪪 LINE 名片 QR」分頁。",
-            "測試方式一（貼上 LINE 連結）：貼上 LINE「複製連結」與選填英數副標（如 LINE ID）按儲存，確認約 3.5 秒後畫框自動回到名片頁並顯示清晰的 LINE QR Code，用另一支手機掃描可加好友。",
-            "測試方式二（上傳 QR 圖片）：從手機相簿選取 LINE 行動條碼圖片，確認即時黑白預覽、縮放裁切與對比閾值滑桿正常，儲存後畫框正確顯示；斷電重開機後確認名片仍保留於 /nand。"
+            "進入「數位名片」頁點「設定 LINE QR」並手機掃碼，確認「🪪 LINE 名片 QR」分頁不再出現紅框警告。",
+            "輸入英數副標並貼上 LINE 行動條碼連結按「儲存連結到畫框」，確認顯示「✓ 已儲存到畫框！」且約 3.5 秒後畫框自動切回名片頁並顯示清晰的 LINE QR Code，用另一支手機掃描可加好友。",
+            "測試上傳 LINE QR 圖片模式及斷電重開機，確認名片 QR 與副標皆完整保留。"
           ]
         }
       ]

@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.1（CI 自動編譯發佈）：fix(card): v0.11.1 add seamless NVS fallback when /nand is unmounted。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.1（修復未格式化 /nand 板卡無法儲存名片）：vg_cardstore 新增無縫 NVS 自動備援（獨立 namespace vg_card），/nand 已掛載時優先存 /nand、未掛載時自動改存受保護 NVS（斷電與韌體更新皆保留），並移除誤報紅框警告。若已刷過 v0.11.0，僅需寫入 main_app 即可（首次升級仍請同時寫入 main_app 與 ui_apps）。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
