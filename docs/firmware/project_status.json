@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-21 22:00 UTC+8",
+  "updated_at": "2026-12-22 14:29 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.10.7",
-  "current_version": "0.10.7",
+  "commit": "v0.10.8",
+  "current_version": "0.10.8",
   "summary": "v0.10.7：修復連網出現天氣後長按語錄 3 秒無反應（全畫布掛載長按＋避免 5 秒電量輪詢中斷手勢）；語錄字體放大至 20px；首頁城市天氣放大至 24px、AQI 與 PM2.5 放大至 20px 並改至大氣溫右側兩行並列顯示（ui_apps.bin 932.5 KiB）。",
   "phases": [
     {
