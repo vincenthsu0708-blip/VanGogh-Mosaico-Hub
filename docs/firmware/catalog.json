@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.10.8（CI 自動編譯發佈）：feat(ui,wifi): v0.10.8 captive portal RFC 8910/8908, unified HUD highlight & 24px bottom xmas blessing。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.10.8（必同時寫入 main_app 與 ui_apps）：(1) 修復 Wi-Fi 掃碼連上熱點後不自動開啟設定頁（補齊 RFC 8910 DHCP Option 114、RFC 8908 /capport、Host 302 導向與 HTTP HEAD 探測）；(2) 主頁 HUD 5 顆按鈕統一為深炭灰細框配色，並新增按下即時金黃高亮外框；(3) 《聖誕星夜》升級獨立下緣大字祝福層（24px 主祝賀句＋20px 金黃英文＋18px 專屬落款），讓上方星夜畫作完整留白。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
