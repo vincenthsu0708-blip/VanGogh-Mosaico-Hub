@@ -818,63 +818,82 @@
       <!-- 1-1 Hardware Button & Port Diagram -->
       <div class="card">
         <h3>🔧 1. 硬體外觀、按鍵與孔位指引</h3>
-        <p>日常操作 <b>100% 透過正面 AMOLED 觸控螢幕完成</b>，側邊實體鍵平常幾乎不需要按到。</p>
+        <p>正面螢幕上方為天氣、下方為語錄（可依此辨認正反方向）；日常操作 <b>100% 透過正面 AMOLED 觸控螢幕完成</b>。</p>
 
         <div class="hw-wrap">
           <div class="hw-svg-box">
-            <svg viewBox="0 0 280 295" width="100%" height="auto" role="img" aria-label="梵谷隨身畫框硬體外觀與按鍵指引圖">
+            <svg viewBox="0 0 300 316" width="100%" height="auto" role="img" aria-label="梵谷隨身畫框硬體外觀、按鍵與方向指引圖">
               <defs>
                 <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#2a2926"/>
                   <stop offset="100%" stop-color="#121210"/>
                 </linearGradient>
+                <linearGradient id="scrShade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(10,12,18,0.62)"/>
+                  <stop offset="45%" stop-color="rgba(10,12,18,0.12)"/>
+                  <stop offset="100%" stop-color="rgba(10,12,18,0.72)"/>
+                </linearGradient>
                 <clipPath id="scrClip">
-                  <rect x="52" y="42" width="176" height="176" rx="28"/>
+                  <rect x="62" y="58" width="176" height="176" rx="28"/>
                 </clipPath>
               </defs>
 
-              <!-- Side buttons (Right edge) -->
-              <rect x="236" y="88" width="8" height="24" rx="3" fill="#ffce00"/>
-              <rect x="236" y="132" width="8" height="24" rx="3" fill="#6b665c"/>
+              <!-- Top edge: 5 Speaker/Sensor (center) & 6 Orange AI Button (right of 5) -->
+              <rect x="122" y="42" width="46" height="5" rx="2.5" fill="#7dd3fc" opacity="0.9"/>
+              <rect x="184" y="40" width="26" height="10" rx="4" fill="#f97316"/>
 
-              <!-- Bottom USB-C port -->
-              <rect x="120" y="226" width="40" height="9" rx="4" fill="#ffce00"/>
+              <!-- Bottom edge: 4 Boot (left of USB-C), 2 USB-C (center), 3 Power/Reset (right of USB-C) -->
+              <rect x="86" y="242" width="22" height="9" rx="3.5" fill="#6b665c"/>
+              <rect x="130" y="242" width="40" height="10" rx="4" fill="#ffce00"/>
+              <rect x="192" y="242" width="22" height="9" rx="3.5" fill="#ffce00"/>
 
               <!-- Device Outer Bezel -->
-              <rect x="42" y="32" width="196" height="196" rx="36" fill="url(#bodyGrad)" stroke="#4d493e" stroke-width="2.5"/>
+              <rect x="52" y="48" width="196" height="196" rx="36" fill="url(#bodyGrad)" stroke="#4d493e" stroke-width="2.5"/>
 
-              <!-- AMOLED Screen with Starry Night -->
-              <image href="../assets/weather/03_clear_night/starry_night_r60_preview.png" x="52" y="42" width="176" height="176" clip-path="url(#scrClip)" preserveAspectRatio="xMidYMid slice"/>
-              <rect x="52" y="42" width="176" height="176" rx="28" fill="none" stroke="rgba(255,206,0,0.45)" stroke-width="1.5"/>
-
-              <!-- Subtle Speaker/Sensor Icon top -->
-              <rect x="116" y="25" width="48" height="4" rx="2" fill="#7dd3fc" opacity="0.85"/>
+              <!-- AMOLED Screen with Starry Night + Weather (Top) & Quote (Bottom) for orientation -->
+              <g clip-path="url(#scrClip)">
+                <image href="../assets/weather/03_clear_night/starry_night_r60_preview.png" x="62" y="58" width="176" height="176" preserveAspectRatio="xMidYMid slice"/>
+                <rect x="62" y="58" width="176" height="176" fill="url(#scrShade)"/>
+                <!-- Top Weather Preview -->
+                <text x="150" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f7f5ee">台北市 · 晴朗夜空</text>
+                <text x="150" y="108" text-anchor="middle" font-size="29" font-weight="800" fill="#f7f5ee">22°</text>
+                <text x="150" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffce00">AQI 28 · 良好</text>
+                <!-- Bottom Quote Preview -->
+                <text x="150" y="201" text-anchor="middle" font-size="9" font-weight="700" fill="#f7f5ee">仰望星空總讓我做夢。</text>
+                <text x="150" y="215" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffce00">— 文森・梵谷</text>
+              </g>
+              <rect x="62" y="58" width="176" height="176" rx="28" fill="none" stroke="rgba(255,206,0,0.45)" stroke-width="1.5"/>
 
               <!-- Callout 1: AMOLED Touch Screen -->
-              <line x1="110" y1="116" x2="36" y2="90" stroke="#ffce00" stroke-width="1.6" stroke-dasharray="3 2"/>
-              <circle cx="110" cy="116" r="4" fill="#ffce00"/>
-              <circle cx="24" cy="86" r="12" fill="#ffce00"/>
-              <text x="24" y="90.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">1</text>
+              <line x1="88" y1="146" x2="36" y2="146" stroke="#ffce00" stroke-width="1.6" stroke-dasharray="3 2"/>
+              <circle cx="88" cy="146" r="3.8" fill="#ffce00"/>
+              <circle cx="24" cy="146" r="12" fill="#ffce00"/>
+              <text x="24" y="150.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">1</text>
 
-              <!-- Callout 2: USB-C Port -->
-              <line x1="140" y1="235" x2="140" y2="262" stroke="#ffce00" stroke-width="1.6"/>
-              <circle cx="140" cy="274" r="12" fill="#ffce00"/>
-              <text x="140" y="278.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">2</text>
+              <!-- Callout 5: Speaker & IMU (Top Center) -->
+              <line x1="145" y1="42" x2="145" y2="30" stroke="#7dd3fc" stroke-width="1.6"/>
+              <circle cx="145" cy="18" r="12" fill="#7dd3fc"/>
+              <text x="145" y="22.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">5</text>
 
-              <!-- Callout 3: Reset Button -->
-              <line x1="244" y1="100" x2="260" y2="86" stroke="#ffce00" stroke-width="1.6"/>
-              <circle cx="266" cy="76" r="12" fill="#ffce00"/>
-              <text x="266" y="80.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">3</text>
+              <!-- Callout 6: Orange AI Button (Top Right, right of 5) -->
+              <line x1="197" y1="40" x2="214" y2="27" stroke="#f97316" stroke-width="1.6"/>
+              <circle cx="222" cy="18" r="12" fill="#f97316"/>
+              <text x="222" y="22.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">6</text>
 
-              <!-- Callout 4: Boot Button -->
-              <line x1="244" y1="144" x2="260" y2="158" stroke="#9e988a" stroke-width="1.6"/>
-              <circle cx="266" cy="168" r="12" fill="#5c584e"/>
-              <text x="266" y="172.5" text-anchor="middle" font-size="12" font-weight="900" fill="#f7f5ee">4</text>
+              <!-- Callout 4: Boot Button (Bottom Left, left of 2) -->
+              <line x1="97" y1="251" x2="88" y2="280" stroke="#9e988a" stroke-width="1.6"/>
+              <circle cx="84" cy="292" r="12" fill="#5c584e"/>
+              <text x="84" y="296.5" text-anchor="middle" font-size="12" font-weight="900" fill="#f7f5ee">4</text>
 
-              <!-- Callout 5: Speaker & IMU -->
-              <line x1="140" y1="25" x2="140" y2="14" stroke="#7dd3fc" stroke-width="1.6"/>
-              <circle cx="140" cy="14" r="12" fill="#7dd3fc"/>
-              <text x="140" y="18.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">5</text>
+              <!-- Callout 2: USB-C Port (Bottom Center) -->
+              <line x1="150" y1="252" x2="150" y2="280" stroke="#ffce00" stroke-width="1.6"/>
+              <circle cx="150" cy="292" r="12" fill="#ffce00"/>
+              <text x="150" y="296.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">2</text>
+
+              <!-- Callout 3: Power / Reset Button (Bottom Right, right of 2) -->
+              <line x1="203" y1="251" x2="212" y2="280" stroke="#ffce00" stroke-width="1.6"/>
+              <circle cx="216" cy="292" r="12" fill="#ffce00"/>
+              <text x="216" y="296.5" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">3</text>
             </svg>
           </div>
 
@@ -882,36 +901,43 @@
             <div class="hw-item">
               <div class="hw-pin">1</div>
               <div>
-                <strong>全彩 AMOLED 圓角觸控螢幕</strong>
-                <span>休眠時全黑零發光，輕點一下即秒醒；所有切換畫作、設定、名片皆直接觸控操作。</span>
+                <strong>全彩 AMOLED 圓角觸控螢幕（上方天氣・下方語錄）</strong>
+                <span>休眠時全黑零發光，輕點一下即秒醒；切換畫作、設定、名片皆直接觸控操作。</span>
               </div>
             </div>
             <div class="hw-item">
               <div class="hw-pin">2</div>
               <div>
-                <strong>USB-C 充電／供電孔</strong>
-                <span><b>插電時</b>螢幕常亮、恢復設定亮度；<b>拔線用電池</b>自動上限 50% 亮度並定時休眠省電（≤5% 自動深睡保護，插電即醒）。</span>
+                <strong>USB-C 充電／供電孔（底部中央）</strong>
+                <span><b>插電時</b>螢幕常亮、恢復設定亮度（充電指示燈：橘燈充電中、白燈已充滿）；<b>拔線用電池</b>自動上限 50% 亮度並定時休眠省電（≤5% 自動深睡保護）。</span>
               </div>
             </div>
             <div class="hw-item">
               <div class="hw-pin">3</div>
               <div>
-                <strong>Reset 重啟鍵（側邊）</strong>
-                <span>平常不需要按；僅在極少數畫面卡住無反應時，短按一下即可重新開機（所有設定與名片皆保留）。</span>
+                <strong>電源／Reset 重啟鍵（底部右側・USB-C 右邊）</strong>
+                <span>短按可開機／關機；若畫面極少數情況卡住或誤觸系統鍵，短按重啟即可恢復（所有設定與名片皆保留）。</span>
               </div>
             </div>
             <div class="hw-item">
               <div class="hw-pin" style="background:#5c584e;color:#f7f5ee;">4</div>
               <div>
-                <strong>Boot 系統鍵（側邊・勿長按）</strong>
-                <span>供原廠系統更新使用，日常操作請勿按住，以免誤入系統模式（若誤按，短按一下 Reset 鍵即可恢復）。</span>
+                <strong>Boot 系統鍵（底部左側・USB-C 左邊・勿長按）</strong>
+                <span>供原廠系統更新使用，日常操作請勿按住，以免誤入系統模式（若誤按，短按一下右側電源／Reset 鍵即可恢復）。</span>
               </div>
             </div>
             <div class="hw-item">
               <div class="hw-pin" style="background:#7dd3fc;color:#141414;">5</div>
               <div>
-                <strong>內建喇叭・震動馬達・體感感應</strong>
+                <strong>內建喇叭・震動馬達・體感感應（頂部）</strong>
                 <span>支援「閱讀專注」細雨／八音盒音效與輕微震動提醒，並內建陀螺儀支援「搖一搖換畫」與「面朝下靜音休眠」。</span>
+              </div>
+            </div>
+            <div class="hw-item">
+              <div class="hw-pin" style="background:#f97316;color:#141414;">6</div>
+              <div>
+                <strong>橘色功能鍵（頂部右側・5 的右邊）</strong>
+                <span>機身專屬橘色實體鍵（硬體擴充保留鍵）。目前梵谷畫框全功能皆由螢幕觸控與搖一搖操作，此鍵保留供未來更新追加快捷功能使用，平常誤按不會影響畫框。</span>
               </div>
             </div>
           </div>
@@ -1159,7 +1185,7 @@
                   </svg>
                 </div>
                 <div style="position:absolute;left:48px;top:290px;width:384px;font-size:18px;font-weight:700">掃描加入我的 LINE</div>
-                <div style="position:absolute;left:48px;top:322px;width:384px;font-size:15px;color:#ffce00;font-weight:700">LINE ID: @alice</div>
+                <div style="position:absolute;left:48px;top:322px;width:384px;font-size:15px;color:#ffce00;font-weight:700">LINE ID: @Adrienne</div>
                 <div class="card-btn-row">
                   <div class="card-btn-setup">設定 LINE QR</div>
                   <div class="card-btn-back">← 返回畫框</div>
@@ -1437,7 +1463,7 @@
                 <div class="pm-tab on">🪪 LINE 名片 QR</div>
               </div>
               <div style="font-size:10.5px;color:#b9b6ab;margin-bottom:4px;">名片副標（選填・限英數符號）</div>
-              <div class="pm-input">LINE ID: @alice</div>
+              <div class="pm-input">LINE ID: @Adrienne</div>
               <div class="pm-tabs" style="margin-bottom:8px;">
                 <div class="pm-tab on" style="font-size:10.5px;">🔗 貼上連結</div>
                 <div class="pm-tab" style="font-size:10.5px;">🖼️ 上傳圖片</div>
@@ -1514,7 +1540,7 @@
                   </svg>
                 </div>
                 <div style="position:absolute;left:48px;top:290px;width:384px;font-size:18px;font-weight:700">掃描加入我的 LINE</div>
-                <div style="position:absolute;left:48px;top:322px;width:384px;font-size:15px;color:#ffce00;font-weight:700">LINE ID: @alice</div>
+                <div style="position:absolute;left:48px;top:322px;width:384px;font-size:15px;color:#ffce00;font-weight:700">LINE ID: @Adrienne</div>
                 <div class="card-btn-row">
                   <div class="card-btn-setup">設定 LINE QR</div>
                   <div class="card-btn-back">← 返回畫框</div>
