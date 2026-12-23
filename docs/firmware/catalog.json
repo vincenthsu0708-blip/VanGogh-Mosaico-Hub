@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.5（CI 自動編譯發佈）：fix(main): size ver_buf[40] for -Werror=format-truncation。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.5：(1) 修復「還原預設」後點 Wi-Fi 網路卡在「啟動熱點中...」與按鍵失效問題（擴大重置任務堆疊至 8192 bytes、加入重置完成同步等待、修正設定頁停止熱點時重繪）；(2) 設定頁最下方新增韌體版本資訊顯示（FW v0.11.5）。本版有更新 UI 佈局，請同時寫入 main_app 與 ui_apps。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
