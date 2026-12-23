@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 11:28 UTC+8",
+  "updated_at": "2026-12-23 13:18 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.11.3",
-  "current_version": "0.11.3",
+  "commit": "v0.11.4",
+  "current_version": "0.11.4",
   "summary": "v0.11.3（預設台中定位＋體驗精修）：預設天氣定位改為台中（24.1477, 120.6736）並可於手機熱點頁切換苗栗三義／自動 IP／全台縣市；精簡數位名片頁（移除「梵谷智慧畫框」與 Wi-Fi/氣象列）、放大自訂名稱與 256×256 LINE QR Code、搖一搖改為畫作＋語錄皆真隨機，並修正 SoftAP Captive Portal 自動跳轉。",
   "phases": [
     {
