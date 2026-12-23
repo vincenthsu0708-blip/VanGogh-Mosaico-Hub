@@ -4,7 +4,7 @@
   "branch": "main",
   "commit": "v0.11.6",
   "current_version": "0.11.6",
-  "summary": "v0.11.5（修復重置後熱點卡死＋設定頁版本顯示）：修復「還原預設」後點 Wi-Fi 網路卡在「啟動熱點中...」與按鍵失效問題，並於設定頁底部新增動態韌體版本顯示（FW v0.11.5）。",
+  "summary": "v0.11.6（《聖誕星夜》彩蛋祝福文案更新）：將長按 3 秒《聖誕星夜》彩蛋與語錄 #00 更新為三行專屬祝福（For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.）並移除署名。",
   "phases": [
     {
       "id": "phase0",
@@ -39,7 +39,7 @@
       "name": "Phase C｜全介面字體放大、6 項設定頁與 NVS 持久化",
       "status": "done",
       "version": "v0.6.0",
-      "summary": "全面放大字體（76px 氣溫／24px 定位／20px AQI・PM2.5・語錄），完成亮度 70% 硬體調光、中英切換、無接 USB 電池休眠、天氣連動／輪播互斥反灰、語錄頻率、vg_prefs 持久儲存、兩段式防誤觸「還原預設」重置按鈕，以及 v0.11.5 底部韌體版本顯示（FW v0.11.5）。"
+      "summary": "全面放大字體（76px 氣溫／24px 定位／20px AQI・PM2.5・語錄），完成亮度 70% 硬體調光、中英切換、無接 USB 電池休眠、天氣連動／輪播互斥反灰、語錄頻率、vg_prefs 持久儲存、兩段式防誤觸「還原預設」重置按鈕，以及 v0.11.5 底部韌體版本顯示（FW vx.y.z）。"
     },
     {
       "id": "phaseD",
@@ -53,7 +53,7 @@
       "name": "Phase E｜長按聖誕彩蛋、離線置中語錄、一週天氣圖示預報與 App 內 Wi-Fi 配網",
       "status": "done",
       "version": "v0.8.1",
-      "summary": "長按主頁 3 秒顯示《聖誕星夜》常駐鎖定＋下緣 24px 專屬祝福（v0.10.8）；一週預報空氣品質卡兩行獨立顯示 AQI 與 PM2.5；v0.11.2 修正 SoftAP Captive Portal 自動跳轉；v0.11.5 修復重置後點 Wi-Fi 啟動熱點卡死問題。"
+      "summary": "長按主頁 3 秒顯示《聖誕星夜》常駐鎖定＋下緣 24px 專屬祝福（v0.11.6 更新為 For Adrienne~ 三行專屬祝福並移除署名）；一週預報空氣品質卡兩行獨立顯示 AQI 與 PM2.5；v0.11.2 修正 SoftAP Captive Portal 自動跳轉；v0.11.5 修復重置後點 Wi-Fi 啟動熱點卡死問題。"
     },
     {
       "id": "phaseF",
@@ -66,8 +66,8 @@
       "id": "phaseG",
       "name": "Phase G｜全 32 幅內建畫庫＋32 句專屬名言＋自訂 LINE 名片 QR Code（/nand＋NVS 自動備援）",
       "status": "done",
-      "version": "v0.11.5",
-      "summary": "全 32 幅內建於 main_app、32 句專屬名言、自訂 LINE QR（連結向量繪製／圖片上傳雙模式，/nand＋NVS 自動備援）；精簡名片首頁、放大自訂名稱（24px Bold）與 QR（256×256）；預設台中定位＋手機切換城市；設定頁含「還原預設」與底部版本顯示（v0.11.5）。"
+      "version": "v0.11.6",
+      "summary": "全 32 幅內建於 main_app、32 句專屬名言、自訂 LINE QR（連結向量繪製／圖片上傳雙模式，/nand＋NVS 自動備援）；精簡名片首頁、放大自訂名稱（24px Bold）與 QR（256×256）；預設台中定位＋手機切換城市；設定頁含「還原預設」與底部版本顯示；v0.11.6 更新聖誕彩蛋文案。"
     },
     {
       "id": "phaseH",
@@ -79,25 +79,25 @@
   ],
   "user_actions": [
     {
-      "id": "action_flash_v0115",
+      "id": "action_flash_v0116",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.11.5 實機驗收",
-      "title": "1. 一鍵寫入 v0.11.5（需同時寫入 main_app + ui_apps）驗收重置後開啟 Wi-Fi 熱點與設定頁版本顯示",
-      "subtitle": "修復 v0.11.4 重置後點 Wi-Fi 卡在「啟動熱點中...」與按鍵失效問題，並於設定頁底部顯示 FW v0.11.5。",
+      "badge": "需要您執行・v0.11.6 實機驗收",
+      "title": "1. 一鍵寫入 v0.11.6（需同時寫入 main_app + ui_apps）驗收《聖誕星夜》限定彩蛋專屬祝福文案",
+      "subtitle": "將《聖誕星夜》彩蛋更新為「For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.」三行置中排版並移除署名。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
             "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），按 Ctrl+Shift+R 強制重新整理後切至「📦 韌體下載與網頁直寫」分頁。",
-            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.11.5 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」（同時更新 main_app 與 ui_apps）。"
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.11.6 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」（同時更新 main_app 與 ui_apps）。"
           ]
         },
         {
-          "heading": "v0.11.5 實機驗收清單",
+          "heading": "v0.11.6 實機驗收清單",
           "items": [
-            "進入「畫框設定」頁，確認最下方置中顯示「FW v0.11.5」。",
-            "測試「還原預設」連點兩下後，再直接點擊「Wi-Fi 網路」，確認能順利進入 SoftAP QR 配網畫面、不再卡在「啟動熱點中...」，且「← 取消並返回」等按鍵皆正常回應。"
+            "於主頁長按螢幕 3 秒進入《聖誕星夜》限定彩蛋，確認下緣顯示三行置中祝福：「For Adrienne~」、「願妳的星空一直明亮。」、「May your stars always shine.」，且已無「— Yao-Shen」署名。",
+            "進入「畫框設定」頁，確認最下方顯示「FW v0.11.6」。"
           ]
         }
       ]
@@ -107,8 +107,8 @@
       "priority": "medium",
       "status": "pending",
       "badge": "下一步規劃・Phase H",
-      "title": "2. v0.11.5 驗收完成後，啟動 Phase H（Google / Apple .ics 行事曆同步與聲音／震動提醒）",
-      "subtitle": "ui_apps.bin 目前 950.0 KiB（尚餘約 74.0 KiB），I2S 喇叭、震動馬達與 /nand 儲存皆已就緒！",
+      "title": "2. v0.11.6 驗收完成後，啟動 Phase H（Google / Apple .ics 行事曆同步與聲音／震動提醒）",
+      "subtitle": "ui_apps.bin 目前 948.0 KiB（尚餘約 76.0 KiB），I2S 喇叭、震動馬達與 /nand 儲存皆已就緒！",
       "steps": [
         {
           "heading": "後續階段",

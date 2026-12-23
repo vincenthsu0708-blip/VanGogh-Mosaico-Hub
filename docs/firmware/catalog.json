@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.6（CI 自動編譯發佈）：feat(xmas): update Christmas Easter egg blessing to For Adrienne~ (v0.11.6)。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.6（《聖誕星夜》限定彩蛋專屬祝福文案更新）：將《聖誕星夜》彩蛋三行祝福更新為「For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.」並移除末尾「— Yao-Shen」署名；補齊語錄字元集「~」符號。請同時寫入 main_app 與 ui_apps。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
