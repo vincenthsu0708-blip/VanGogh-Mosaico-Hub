@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.2（CI 自動編譯發佈）：fix(ui): share Bold 24px / Regular 16px fonts and deduplicate qr_placeholder so ui_apps.bin fits under 1 MiB。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.2 實機體驗優化：(1) 數位名片頁移除「梵谷智慧畫框」與「Wi-Fi 已連線・氣象已同步」敘述列（同時消除「象」缺字）；(2) 名片自訂名稱放大至 24px 粗體、LINE QR Code 放大至 256×256；(3) 預設定位改為苗栗三義（避免電信 IP 誤判台北），並於手機設定頁新增「📍 天氣定位城市」選單（苗栗三義／台中／自動 IP／全台縣市）；(4) 搖一搖改為畫作＋語錄皆真隨機（ESP32 硬體亂數混熵）；(5) 修正 SoftAP Captive Portal 自動跳轉（移除不合 RFC 8910 的非 HTTPS Option 114、先啟 HTTP/DNS 再啟 DHCP、修正 HEAD 回應與並發 socket 上限）。本版有調整 UI 佈局，請同時寫入 main_app 與 ui_apps。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
