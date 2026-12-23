@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 13:18 UTC+8",
+  "updated_at": "2026-12-23 13:56 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.11.4",
-  "current_version": "0.11.4",
+  "commit": "v0.11.5",
+  "current_version": "0.11.5",
   "summary": "v0.11.4（新增「還原預設」重置鍵）：設定頁左下角新增兩段式防誤觸「還原預設」按鈕，可一鍵清除記憶的 Wi-Fi、LINE 名片 QR、個人偏好與天氣城市（恢復預設台中），同時完整保留 Vibe Mode；並包含 v0.11.2–v0.11.3 全部優化。",
   "phases": [
     {
