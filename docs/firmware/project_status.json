@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 13:56 UTC+8",
+  "updated_at": "2026-12-23 15:11 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.11.5",
-  "current_version": "0.11.5",
+  "commit": "v0.11.6",
+  "current_version": "0.11.6",
   "summary": "v0.11.5（修復重置後熱點卡死＋設定頁版本顯示）：修復「還原預設」後點 Wi-Fi 網路卡在「啟動熱點中...」與按鍵失效問題，並於設定頁底部新增動態韌體版本顯示（FW v0.11.5）。",
   "phases": [
     {
