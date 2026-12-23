@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.4（CI 自動編譯發佈）：fix(settings): use app_hello_settings_defaults() in factory reset。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.4：設定頁左下角新增「還原預設（Factory Reset）」防誤觸兩段式確認按鈕（點一下變「再點一次重設」，4 秒內再點一下即清除記憶的 Wi-Fi、LINE 名片 QR、畫框偏好與天氣城市並還原出廠預設，完整保留 Vibe Mode）；並包含 v0.11.2–v0.11.3 全部優化（預設台中定位＋手機切換城市、256×256 放大 LINE QR 與 24px 粗體名稱、名片去冗字、搖一搖真隨機、熱點自動跳轉修復）。本版新增 UI 按鈕，請同時寫入 main_app 與 ui_apps。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
