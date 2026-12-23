@@ -753,9 +753,9 @@
             <img src="../assets/weather/03_clear_night/starry_night_r60_preview.png" alt="梵谷《星夜》畫框" />
           </div>
           <div>
-            <span class="hero-kicker">VAN GOGH FRAME · 圖解使用指南</span>
-            <h1>歡迎開啟你的梵谷隨身畫框</h1>
-            <p>輕點喚醒、搖一搖換畫，把 32 幅梵谷名作、即時天氣、閱讀專注與數位名片收進掌心。</p>
+            <span class="hero-kicker">VAN GOGH MUSEUM · 掌上美術館</span>
+            <h1>掌中星夜・開啟你的梵谷美術館</h1>
+            <p>輕點喚醒、搖一搖遇見名畫，把 32 幅梵谷真跡、即時天氣、閱讀專注與數位名片收進掌心。</p>
           </div>
         </div>
       </section>
@@ -854,10 +854,11 @@
               <g clip-path="url(#scrClip)">
                 <image href="../assets/weather/03_clear_night/starry_night_r60_preview.png" x="62" y="58" width="176" height="176" preserveAspectRatio="xMidYMid slice"/>
                 <rect x="62" y="58" width="176" height="176" fill="url(#scrShade)"/>
-                <!-- Top Weather Preview -->
-                <text x="150" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f7f5ee">台北市 · 晴朗夜空</text>
-                <text x="150" y="108" text-anchor="middle" font-size="29" font-weight="800" fill="#f7f5ee">22°</text>
-                <text x="150" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffce00">AQI 28 · 良好</text>
+                <!-- Top Weather Preview (Temp left, AQI + PM2.5 stacked on right) -->
+                <text x="150" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f7f5ee">台中市 · 晴朗夜空</text>
+                <text x="115" y="110" text-anchor="middle" font-size="29" font-weight="800" fill="#f7f5ee">22°</text>
+                <text x="145" y="98" text-anchor="start" font-size="8.2" font-weight="700" fill="#ffce00">AQI 28 · 良好</text>
+                <text x="145" y="110" text-anchor="start" font-size="8.2" font-weight="700" fill="#f7f5ee">PM2.5 11 μg/m³</text>
                 <!-- Bottom Quote Preview -->
                 <text x="150" y="201" text-anchor="middle" font-size="9" font-weight="700" fill="#f7f5ee">仰望星空總讓我做夢。</text>
                 <text x="150" y="215" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffce00">— 文森・梵谷</text>
@@ -947,7 +948,7 @@
       <!-- 1-2 Full 8-Screen Real UI Gallery (from ui_design_mockup.html, no R60 guide) -->
       <div class="card" style="padding-bottom:10px;">
         <h3>🖼️ 2. 全 8 個實機介面總覽（對照實體螢幕一看就懂）</h3>
-        <p>以下為畫框實際呈現的 8 個主要畫面（已依實機 v0.11.0 更新）；部分畫面可直接點擊上方小標籤互動預覽！</p>
+        <p>以下為畫框實際呈現的 8 個主要畫面（已依實機 v0.11.3 更新）；部分畫面可直接點擊上方小標籤互動預覽！</p>
       </div>
 
       <div class="ui-grid">
@@ -966,7 +967,7 @@
               <div class="canvas-480">
                 <img class="bg-art" src="../assets/weather/03_clear_night/starry_night_r60_preview.png" alt="星夜" />
                 <div class="w-hero" id="home-hero">
-                  <div class="w-city t-shadow">台北市 · 晴朗夜空 10%</div>
+                  <div class="w-city t-shadow">台中市 · 晴朗夜空 10%</div>
                   <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px">
                     <div class="w-temp t-shadow" style="margin:0">22°</div>
                     <div style="text-align:left;line-height:1.35">
@@ -1038,7 +1039,7 @@
           <div class="bezel">
             <div class="screen">
               <div class="canvas-480">
-                <div class="fc-hdr">台北市 · 即時環境與一週預報</div>
+                <div class="fc-hdr">台中市 · 即時環境與一週預報</div>
                 <div class="fc-cards">
                   <div class="fc-mini"><div class="k">紫外線指數 (UV)</div><div class="v">5 · 中量級</div></div>
                   <div class="fc-mini"><div class="k">空氣品質 · PM2.5</div><div class="v" style="color:#7ce38b;font-size:15px">AQI 28 · 良好</div><div style="font-size:13px;color:#f7f5ee;margin-top:1px">PM2.5 11.4 μg/m³</div></div>
@@ -1057,7 +1058,7 @@
             </div>
           </div>
           <div class="ui-note">
-            <strong>連網自動更新：</strong>連上 Wi-Fi 後自動依所在城市更新，電池模式每 30 分鐘同步一次以兼顧省電。
+            <strong>連網自動更新：</strong>預設定位<b>台中</b>，也可於手機 Wi-Fi 設定頁自由切換苗栗三義、自動 IP 或全台 16 縣市；電池模式每 30 分鐘同步一次兼顧省電。
           </div>
         </div>
 
@@ -1161,19 +1162,18 @@
           </div>
         </div>
 
-        <!-- Screen 7: Digital Business Card (v0.11.0 real UI with Set LINE QR button) -->
+        <!-- Screen 7: Digital Business Card (v0.11.3 real UI: 256x256 QR + 24px bold title) -->
         <div class="ui-card">
           <span class="ui-badge">畫面 7 · 點「數位名片」進入</span>
           <h4>數位業務名片／LINE QR 立牌</h4>
-          <p class="ui-sub">160×160 清晰 LINE 條碼，左下角可隨時掃碼更換</p>
+          <p class="ui-sub">v0.11.3 放大版 256×256 超清晰條碼＋24px 粗體金字名片標題</p>
           <div class="bezel">
             <div class="screen">
               <div class="canvas-480" style="text-align:center">
-                <div style="position:absolute;left:44px;top:30px;width:392px;height:4px;background:#ffce00"></div>
-                <div style="position:absolute;left:48px;top:42px;width:384px;font-size:22px;font-weight:700">梵谷智慧畫框</div>
-                <div style="position:absolute;left:48px;top:76px;width:384px;font-size:16px;font-weight:700;color:#ffce00">圖書業務專員 · 數位名片</div>
-                <div class="qr-box" style="position:absolute;left:160px;top:112px;width:160px;height:160px">
-                  <svg viewBox="0 0 120 120" width="142" height="142">
+                <div style="position:absolute;left:44px;top:14px;width:392px;height:3px;background:#ffce00"></div>
+                <div style="position:absolute;left:20px;top:24px;width:440px;font-size:24px;font-weight:800;color:#ffce00">LINE ID: @Adrienne</div>
+                <div class="qr-box" style="position:absolute;left:112px;top:70px;width:256px;height:256px;padding:12px;">
+                  <svg viewBox="0 0 120 120" width="232" height="232">
                     <rect width="120" height="120" fill="#f7f5ee"/>
                     <rect x="6" y="6" width="30" height="30" fill="#141414"/><rect x="11" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="15" width="12" height="12" fill="#141414"/>
                     <rect x="84" y="6" width="30" height="30" fill="#141414"/><rect x="89" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="93" y="15" width="12" height="12" fill="#141414"/>
@@ -1184,8 +1184,7 @@
                     <rect x="48" y="86" width="26" height="22" fill="#141414"/><rect x="84" y="90" width="24" height="16" fill="#141414"/>
                   </svg>
                 </div>
-                <div style="position:absolute;left:48px;top:290px;width:384px;font-size:18px;font-weight:700">掃描加入我的 LINE</div>
-                <div style="position:absolute;left:48px;top:322px;width:384px;font-size:15px;color:#ffce00;font-weight:700">LINE ID: @Adrienne</div>
+                <div style="position:absolute;left:48px;top:340px;width:384px;font-size:18px;font-weight:700">掃描加入我的 LINE</div>
                 <div class="card-btn-row">
                   <div class="card-btn-setup">設定 LINE QR</div>
                   <div class="card-btn-back">← 返回畫框</div>
@@ -1194,7 +1193,7 @@
             </div>
           </div>
           <div class="ui-note">
-            <strong>永久保存：</strong>存在畫框本機記憶體，關機或沒電皆保留！詳細匯入教學請看主選單「<strong>3. 設置數位業務名片</strong>」。
+            <strong>永久保存（雙重備援）：</strong>存在畫框本機記憶體，關機或沒電皆保留！詳細匯入教學請看主選單「<strong>3. 設置數位業務名片</strong>」。
           </div>
         </div>
 
@@ -1228,7 +1227,7 @@
         <div class="gesture-grid">
           <div class="g-card"><div class="g-act">👆 休眠時輕點 1 下</div><div class="g-res">秒醒亮起畫作（600 毫秒防誤觸保護，不會誤開選單）。</div></div>
           <div class="g-card"><div class="g-act">👆 亮屏時輕點 1 下</div><div class="g-res">喚出底部 5 鍵選單；6 秒未操作自動隱退還原純粹賞畫。</div></div>
-          <div class="g-card"><div class="g-act">📳 搖一搖畫框</div><div class="g-res">隨機切換下一幅梵谷名畫（#01–#31）並抽一句專屬語錄。</div></div>
+          <div class="g-card"><div class="g-act">📳 搖一搖畫框</div><div class="g-res">真隨機抽取一幅梵谷名畫（#01–#31）並隨機搭配一句雙語語錄。</div></div>
           <div class="g-card"><div class="g-act">🔄 螢幕面朝下蓋放</div><div class="g-res">像翻轉手機靜音一樣，立即熄屏休眠不打擾。</div></div>
           <div class="g-card"><div class="g-act">☀️ 輕點上方氣溫區</div><div class="g-res">開啟未來 7 天天氣圖示預報、最高／低溫、降雨率與 UV。</div></div>
           <div class="g-card"><div class="g-act">🎄 長按主畫面 3 秒</div><div class="g-res">解鎖隱藏版 <b>#00《聖誕星夜》限定版</b>並常駐鎖定；按「換幅名畫」返回日常。</div></div>
@@ -1322,8 +1321,8 @@
           <div class="vstep-head">
             <div class="step-num">3</div>
             <div class="vstep-text">
-              <strong>在手機彈出的設定頁選擇 Wi-Fi 並連線</strong>
-              <span>點選家中 <b>2.4 GHz</b> Wi-Fi 名稱（若無 5G 標示的通常就是 2.4G）→ 輸入密碼 → 按黃色「連線」。</span>
+              <strong>在手機設定頁選 Wi-Fi 連線，並可切換「📍 天氣定位城市」</strong>
+              <span>點選家中 <b>2.4 GHz</b> Wi-Fi → 輸入密碼 → 按「連線」。下方還可自由切換天氣城市（預設<b>台中</b>，支援苗栗三義、自動 IP 或全台 16 縣市）。</span>
             </div>
           </div>
           <div class="phone-mock" aria-label="手機 Wi-Fi 設定中心示意畫面">
@@ -1341,6 +1340,11 @@
             <div class="pm-input">MyHome_2.4G</div>
             <div class="pm-input">••••••••••</div>
             <div class="pm-btn">連線</div>
+            <div style="border-top:1px solid #2e2e2e;margin:10px 0 7px;"></div>
+            <div style="font-size:10.5px;color:#b9b6ab;margin-bottom:4px;">📍 天氣定位城市（免 IP 誤判）</div>
+            <div class="pm-input" style="display:flex;justify-content:space-between;color:#ffce00;margin-bottom:0;">
+              <span>台中（預設）</span><span>▾</span>
+            </div>
           </div>
         </div>
 
@@ -1358,7 +1362,7 @@
               <div class="canvas-480">
                 <img class="bg-art" src="../assets/weather/01_sunny_day/sunflowers_r60_preview.png" alt="晴天向日葵" />
                 <div class="w-hero">
-                  <div class="w-city t-shadow">台北市 · 晴朗 10%</div>
+                  <div class="w-city t-shadow">台中市 · 晴朗 10%</div>
                   <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px">
                     <div class="w-temp t-shadow" style="margin:0">26°</div>
                     <div style="text-align:left;line-height:1.35">
@@ -1391,8 +1395,8 @@
           保持連在 <code>VanGogh-XXXX</code> 熱點，打開手機瀏覽器輸入 <b>192.168.4.1</b> 即可進入（若有 VPN 建議先暫時關閉）。
         </div>
         <div class="callout" style="background:var(--surface-2);border:1px solid var(--border);color:#ded9cb;">
-          <b>3. 未來追加功能</b><br>
-          目前連網已解鎖自動定位、即時氣象、AQI / PM2.5、7 天預報與天氣連動選畫；後續更新也將支援行事曆行程提醒，敬請期待！
+          <b>3. 預設定位城市與未來功能</b><br>
+          為避免電信網路 IP 誤判到台北，天氣預設固定為<b>台中</b>，隨時可在手機熱點頁「📍 天氣定位城市」切換至苗栗三義、自動 IP 或全台縣市；未來更新也將追加行事曆提醒！
         </div>
       </div>
 
@@ -1421,13 +1425,12 @@
           <div class="bezel">
             <div class="screen">
               <div class="canvas-480" style="text-align:center">
-                <div style="position:absolute;left:44px;top:30px;width:392px;height:4px;background:#ffce00"></div>
-                <div style="position:absolute;left:48px;top:42px;width:384px;font-size:22px;font-weight:700">梵谷智慧畫框</div>
-                <div style="position:absolute;left:48px;top:76px;width:384px;font-size:16px;font-weight:700;color:#ffce00">圖書業務專員 · 數位名片</div>
-                <div class="qr-box" style="position:absolute;left:160px;top:112px;width:160px;height:160px;opacity:0.45">
-                  <span style="color:#141414;font-weight:800;font-size:16px;">尚未設定<br>LINE QR</span>
+                <div style="position:absolute;left:44px;top:14px;width:392px;height:3px;background:#ffce00"></div>
+                <div style="position:absolute;left:20px;top:24px;width:440px;font-size:24px;font-weight:800;color:#ffce00">數位名片 · LINE QR</div>
+                <div class="qr-box" style="position:absolute;left:112px;top:70px;width:256px;height:256px;opacity:0.45">
+                  <span style="color:#141414;font-weight:800;font-size:20px;">尚未設定<br>LINE QR</span>
                 </div>
-                <div style="position:absolute;left:48px;top:292px;width:384px;font-size:17px;color:#c8c3b4">尚未設定，點下方掃碼匯入</div>
+                <div style="position:absolute;left:48px;top:340px;width:384px;font-size:17px;color:#c8c3b4">尚未設定，點下方掃碼匯入</div>
                 <div class="card-btn-row">
                   <div class="card-btn-setup">設定 LINE QR</div>
                   <div class="card-btn-back">← 返回畫框</div>
@@ -1524,11 +1527,10 @@
           <div class="bezel">
             <div class="screen">
               <div class="canvas-480" style="text-align:center">
-                <div style="position:absolute;left:44px;top:30px;width:392px;height:4px;background:#ffce00"></div>
-                <div style="position:absolute;left:48px;top:42px;width:384px;font-size:22px;font-weight:700">梵谷智慧畫框</div>
-                <div style="position:absolute;left:48px;top:76px;width:384px;font-size:16px;font-weight:700;color:#ffce00">圖書業務專員 · 數位名片</div>
-                <div class="qr-box" style="position:absolute;left:160px;top:112px;width:160px;height:160px">
-                  <svg viewBox="0 0 120 120" width="142" height="142">
+                <div style="position:absolute;left:44px;top:14px;width:392px;height:3px;background:#ffce00"></div>
+                <div style="position:absolute;left:20px;top:24px;width:440px;font-size:24px;font-weight:800;color:#ffce00">LINE ID: @Adrienne</div>
+                <div class="qr-box" style="position:absolute;left:112px;top:70px;width:256px;height:256px;padding:12px;">
+                  <svg viewBox="0 0 120 120" width="232" height="232">
                     <rect width="120" height="120" fill="#f7f5ee"/>
                     <rect x="6" y="6" width="30" height="30" fill="#141414"/><rect x="11" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="15" width="12" height="12" fill="#141414"/>
                     <rect x="84" y="6" width="30" height="30" fill="#141414"/><rect x="89" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="93" y="15" width="12" height="12" fill="#141414"/>
@@ -1539,8 +1541,7 @@
                     <rect x="48" y="86" width="26" height="22" fill="#141414"/><rect x="84" y="90" width="24" height="16" fill="#141414"/>
                   </svg>
                 </div>
-                <div style="position:absolute;left:48px;top:290px;width:384px;font-size:18px;font-weight:700">掃描加入我的 LINE</div>
-                <div style="position:absolute;left:48px;top:322px;width:384px;font-size:15px;color:#ffce00;font-weight:700">LINE ID: @Adrienne</div>
+                <div style="position:absolute;left:48px;top:340px;width:384px;font-size:18px;font-weight:700">掃描加入我的 LINE</div>
                 <div class="card-btn-row">
                   <div class="card-btn-setup">設定 LINE QR</div>
                   <div class="card-btn-back">← 返回畫框</div>
@@ -1698,7 +1699,14 @@
           <details class="faq">
             <summary>設定好的 LINE 數位名片，沒電或關機重開會不見嗎？</summary>
             <div class="faq-a">
-              <b>不會！</b> LINE 數位名片與副標都永久儲存在畫框內部記憶體中，關機、沒電或未來更新都會保留；想更換或清除，隨時進數位名片點「設定 LINE QR」即可修改。
+              <b>不會！</b> LINE 數位名片與副標都永久儲存在畫框內部記憶體中（具雙重自動備援），關機、沒電或未來更新都會保留；想更換或清除，隨時進數位名片點「設定 LINE QR」即可修改。
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>想把畫框顯示的天氣城市改成其他縣市（如苗栗三義、台北、高雄）？</summary>
+            <div class="faq-a">
+              畫框預設天氣定位為<b>台中</b>（避免電信 IP 誤判）。若想切換城市，進入「畫框設定 → Wi-Fi 網路」用手機掃碼開啟設定中心，在「📶 Wi-Fi 網路」分頁最下方即可透過<b>「📍 天氣定位城市」</b>選單自由切換（台中／苗栗三義／自動 IP／全台 16 縣市）並立即生效！
             </div>
           </details>
         </div>
@@ -1746,7 +1754,7 @@
     <!-- Subtle Version Footer at the very bottom -->
     <footer>
       VanGogh-Mosaico-Frame 隨身畫框使用指南<br>
-      適用韌體版本 <code>v0.11.0</code> · 最後更新 2026-12-23
+      適用韌體版本 <code>v0.11.3</code> · 最後更新 2026-12-23
     </footer>
   </div>
 
