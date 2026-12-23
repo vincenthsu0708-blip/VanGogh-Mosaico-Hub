@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.10.8 · 480×480 R60)</title>
+<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.11.4 · 480×480 R60)</title>
 <style>
   :root {
     --bg: #141414;
@@ -326,8 +326,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.10.8 UI 視覺設計確認稿</span></h1>
-      <p>目標硬體：ESP-Mosaico 480×480 AMOLED（R60 實體圓角）｜對齊現行 <code>components/app_hello/ui/main.json</code> 全 7 模式・8 畫面設計（Van Gogh Museum 視覺規範）</p>
+      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.11.4 UI 視覺設計確認稿</span></h1>
+      <p>目標硬體：ESP-Mosaico 480×480 AMOLED（R60 實體圓角）｜對齊現行 <code>v0.11.4</code> <code>components/app_hello/ui/main.json</code> 全 7 模式・8 畫面實作（Van Gogh Museum 視覺規範）</p>
     </div>
     <div class="controls">
       <button id="btnR60" class="toggle active" onclick="toggleR60()">R60 安全線：開</button>
@@ -341,7 +341,7 @@
     <div class="card">
       <span class="badge">畫面 1 · mode_weather（預設主頁）</span>
       <h2>梵谷氣象畫框＋專屬真實名言</h2>
-      <p class="sub">v0.10.7：城市 24px、溫度右側並列 AQI／PM2.5 (20px)、語錄放大至 20px</p>
+      <p class="sub">v0.11.3：預設台中定位（可手機切換城市）、溫度右側並列 AQI／PM2.5 (20px)、語錄 20px</p>
       <div class="mini-bar">
         <button class="mini-btn active" id="mOnline" onclick="setHomeState('online')">在線氣象</button>
         <button class="mini-btn" id="mOffline" onclick="setHomeState('offline')">離線語錄置中</button>
@@ -352,7 +352,7 @@
           <div class="canvas-480">
             <img class="bg-art" src="./assets/weather/03_clear_night/starry_night_r60_preview.png" alt="星夜" />
             <div class="w-hero" id="home-hero">
-              <div class="w-city t-shadow" style="font-size:24px" data-zh="台北市 · 晴朗夜空 10%" data-en="Taipei · Clear Night 10%">台北市 · 晴朗夜空 10%</div>
+              <div class="w-city t-shadow" style="font-size:24px" data-zh="台中 · 晴朗夜空 10%" data-en="Taichung · Clear Night 10%">台中 · 晴朗夜空 10%</div>
               <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px">
                 <div class="w-temp t-shadow" style="margin:0">22°</div>
                 <div style="text-align:left;line-height:1.35">
@@ -372,7 +372,7 @@
         </div>
       </div>
       <div class="notes">
-        <strong>v0.10.7 規格：</strong>城市天氣放大至 <code>24px</code>，大氣溫右側以 <code>20px</code> 兩行並列 <strong>AQI 與 PM2.5</strong>；語錄字體放大至 <code>20px</code>（<code>y=278, w=444</code>），全畫面長按 3 秒皆可穩定觸發《聖誕星夜》。
+        <strong>v0.11.3 規格：</strong>預設天氣定位為 <strong>台中</strong>（避免電信 IP 誤判台北，可於手機熱點頁自由切換苗栗三義／自動 IP／全台 16 縣市）；城市 <code>24px</code>、氣溫右側兩行並列 <strong>AQI／PM2.5</strong>（<code>20px</code>）、語錄 <code>20px</code>，全畫面長按 3 秒觸發《聖誕星夜》。
       </div>
     </div>
 
@@ -380,13 +380,13 @@
     <div class="card">
       <span class="badge">畫面 2 · hud_overlay（輕觸浮出）</span>
       <h2>主頁 HUD 浮出選單（6 秒自動隱退）</h2>
-      <p class="sub">Van Gogh Museum 黃線展覽畫名標籤＋5 顆直覺快捷鍵</p>
+      <p class="sub">Van Gogh Museum 黃線展覽畫名標籤＋統一配色 5 鍵（按下金框高亮）</p>
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480">
             <img class="bg-art" src="./assets/weather/01_sunny_day/sunflowers_r60_preview.png" alt="向日葵" />
             <div class="w-hero">
-              <div class="w-city t-shadow" style="font-size:24px" data-zh="台中市 · 晴朗 10%" data-en="Taichung · Sunny 10%">台中市 · 晴朗 10%</div>
+              <div class="w-city t-shadow" style="font-size:24px" data-zh="台中 · 晴朗 10%" data-en="Taichung · Sunny 10%">台中 · 晴朗 10%</div>
               <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px">
                 <div class="w-temp t-shadow" style="margin:0">26°</div>
                 <div style="text-align:left;line-height:1.35">
@@ -405,7 +405,7 @@
                 <div class="hbtn" data-zh="閱讀專注" data-en="Focus">閱讀專注</div>
               </div>
               <div class="hud-row2">
-                <div class="hbtn" data-zh="數位名片" data-en="Card QR">數位名片</div>
+                <div class="hbtn" data-zh="數位名片" data-en="Card">數位名片</div>
                 <div class="hbtn" data-zh="畫框設定" data-en="Settings">畫框設定</div>
               </div>
             </div>
@@ -426,9 +426,9 @@
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480">
-            <div class="fc-hdr" data-zh="台北市 · 即時環境與一週預報" data-en="Taipei · 7-Day Forecast">台北市 · 即時環境與一週預報</div>
+            <div class="fc-hdr" data-zh="台中 · 即時環境與一週預報" data-en="Taichung · 7-Day Forecast">台中 · 即時環境與一週預報</div>
             <div class="fc-cards">
-              <div class="fc-mini"><div class="k" data-zh="UV 紫外線" data-en="UV Index">UV 紫外線</div><div class="v" data-zh="5 · 中量級" data-en="5 · Moderate">5 · 中量級</div></div>
+              <div class="fc-mini"><div class="k" data-zh="紫外線指數 (UV)" data-en="UV Index">紫外線指數 (UV)</div><div class="v" data-zh="UV 5.2 · 中量級" data-en="UV 5.2 · Moderate">UV 5.2 · 中量級</div></div>
               <div class="fc-mini"><div class="k" data-zh="空氣品質 · PM2.5" data-en="Air Quality · PM2.5">空氣品質 · PM2.5</div><div class="v" style="color:#7ce38b;font-size:15px" data-zh="AQI 28 · 良好" data-en="AQI 28 · Good">AQI 28 · 良好</div><div style="font-size:13px;color:#f7f5ee;margin-top:1px">PM2.5 11.4 μg/m³</div></div>
             </div>
             <div class="fc-list">
@@ -440,13 +440,13 @@
               <div class="fc-row"><span data-zh="週六" data-en="Sat">週六</span><span>☀️</span><span class="fc-rain">10%</span><span class="fc-lo">19°</span><div class="fc-track"><div class="fc-bar" style="left:35%;width:55%"></div></div><span class="fc-hi">27°</span></div>
               <div class="fc-row"><span data-zh="週日" data-en="Sun">週日</span><span>⛅</span><span class="fc-rain">25%</span><span class="fc-lo">18°</span><div class="fc-track"><div class="fc-bar" style="left:26%;width:48%"></div></div><span class="fc-hi">25°</span></div>
             </div>
-            <div class="btn-back-gold" style="top:424px" data-zh="返回畫框" data-en="Back to Gallery">返回畫框</div>
+            <div class="btn-back-gold" style="top:424px" data-zh="← 返回梵谷畫框" data-en="← Back to Gallery">← 返回梵谷畫框</div>
           </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>資料來源：</strong>Open-Meteo 免費免金鑰 API，電池模式下每 30 分鐘喚醒 Wi-Fi 同步一次，其餘時間關閉射頻省電。
+        <strong>資料來源：</strong>Open-Meteo 免費免金鑰 API，電池模式下每 30 分鐘喚醒 Wi-Fi 同步一次，其餘時間關閉射頻省電；定位預設台中，可於手機熱點頁切換城市並立即同步。
       </div>
     </div>
 
@@ -489,9 +489,9 @@
 
     <!-- 5. Settings -->
     <div class="card">
-      <span class="badge">畫面 5 · mode_settings（NVS 持久化）</span>
-      <h2>畫框設定頁與電量狀態</h2>
-      <p class="sub">BQ27220 即時電量＋Wi-Fi 入口＋6 項個人化設定（互斥邏輯反灰）</p>
+      <span class="badge">畫面 5 · mode_settings（v0.11.4 · 含還原預設）</span>
+      <h2>畫框設定頁、電量狀態與還原預設</h2>
+      <p class="sub">BQ27220 即時電量＋Wi-Fi 入口＋6 項個人化設定＋左下角兩段式防誤觸重置鍵</p>
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480">
@@ -500,33 +500,34 @@
               <div class="set-bat" data-zh="電量 86% · 充電中" data-en="Bat 86% · Charging">電量 86% · 充電中</div>
             </div>
             <div class="set-list">
-              <div class="set-row"><span data-zh="Wi-Fi 網路配網" data-en="Wi-Fi Setup">Wi-Fi 網路配網</span><span class="val" data-zh="掃碼設定 ›" data-en="QR Setup ›">掃碼設定 ›</span></div>
+              <div class="set-row"><span data-zh="Wi-Fi 網路" data-en="Wi-Fi">Wi-Fi 網路</span><span class="val" data-zh="已連線 · 重設" data-en="Connected · Set">已連線 · 重設</span></div>
               <div class="set-row"><span data-zh="螢幕亮度" data-en="Brightness">螢幕亮度</span><span class="val">70%</span></div>
               <div class="set-row"><span data-zh="介面語言" data-en="Language">介面語言</span><span class="val" data-zh="繁體中文" data-en="English">繁體中文</span></div>
-              <div class="set-row"><span data-zh="電池休眠" data-en="Battery Sleep">電池休眠</span><span class="val" data-zh="60 秒" data-en="60 sec">60 秒</span></div>
-              <div class="set-row"><span data-zh="選畫模式" data-en="Artwork Mode">選畫模式</span><span class="val" data-zh="天氣聯動" data-en="Weather Sync">天氣聯動</span></div>
-              <div class="set-row locked"><span data-zh="自動輪播（聯動鎖定）" data-en="Slideshow (Locked)">自動輪播（聯動鎖定）</span><span class="val" data-zh="30 分鐘" data-en="30 min">30 分鐘</span></div>
-              <div class="set-row"><span data-zh="語錄頻率" data-en="Quote Refresh">語錄頻率</span><span class="val" data-zh="每小時" data-en="Hourly">每小時</span></div>
+              <div class="set-row"><span data-zh="無USB休眠" data-en="Battery Sleep">無USB休眠</span><span class="val" data-zh="30秒" data-en="30s">30秒</span></div>
+              <div class="set-row"><span data-zh="畫作模式" data-en="Artwork Mode">畫作模式</span><span class="val" data-zh="天氣連動" data-en="Weather">天氣連動</span></div>
+              <div class="set-row locked"><span data-zh="輪播間隔" data-en="Slideshow">輪播間隔</span><span class="val" data-zh="連動鎖定" data-en="Locked">連動鎖定</span></div>
+              <div class="set-row"><span data-zh="語錄頻率" data-en="Quote Sync">語錄頻率</span><span class="val" data-zh="每小時" data-en="Hourly">每小時</span></div>
             </div>
-            <div class="btn-back-gold" style="top:392px;height:48px" data-zh="返回畫框" data-en="Back to Gallery">返回畫框</div>
+            <div id="btnResetMock" onclick="tapResetMock()" style="position:absolute;left:40px;top:392px;width:190px;height:48px;background:#2c1b18;border:1px solid #ff6b4a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#ff8a7a;cursor:pointer" data-zh="還原預設" data-en="Factory Reset">還原預設</div>
+            <div class="btn-back-gold" style="left:250px;top:392px;width:190px;height:48px;border-radius:6px" data-zh="← 儲存並返回" data-en="← Save &amp; Back">← 儲存並返回</div>
           </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>持久化與省電：</strong>所有設定即時寫入 <code>vg_prefs</code> NVS 分區；拔除 USB 供電時自動限制最高亮度 50% 以大幅延長續航。
+        <strong>v0.11.4 兩段式防誤觸「還原預設」（可點預覽）：</strong>點第一下切換為 <strong>「再點一次重設」</strong>（4 秒內未再點自動恢復）；4 秒內點第二下即清除記憶的 Wi-Fi、LINE 名片 QR、偏好與天氣定位（恢復預設台中），同時<strong>完整保留 Vibe Mode</strong>。
       </div>
     </div>
 
-    <!-- 6. In-App Wi-Fi QR Provisioning -->
+    <!-- 6. In-App Wi-Fi / Location / Card Portal -->
     <div class="card">
-      <span class="badge">畫面 6 · mode_wifi（App 內配網）</span>
-      <h2>手機掃碼 SoftAP Wi-Fi 配網</h2>
-      <p class="sub">免電腦、免 App：掃碼加入熱點即自動跳出 Wi-Fi 選取頁</p>
+      <span class="badge">畫面 6 · mode_wifi（v0.11.2 統一手機設定熱點）</span>
+      <h2>手機掃碼 SoftAP 配網／定位／名片中心</h2>
+      <p class="sub">v0.11.2 修復 Captive Portal 自動跳轉｜一個熱點同時管 Wi-Fi、天氣城市與 LINE QR</p>
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480" style="text-align:center">
-            <div style="position:absolute;left:32px;top:20px;width:416px;font-size:22px;font-weight:700;color:#ffce00" data-zh="連線 Wi-Fi" data-en="Wi-Fi Setup">連線 Wi-Fi</div>
+            <div style="position:absolute;left:32px;top:20px;width:416px;font-size:22px;font-weight:700;color:#ffce00" data-zh="連線 Wi-Fi" data-en="Connect Wi-Fi">連線 Wi-Fi</div>
             <div style="position:absolute;left:24px;top:54px;width:432px;font-size:15px;color:#c8c3b4" data-zh="用手機相機掃描 QR Code 連上畫框熱點" data-en="Scan QR with phone camera to join hotspot">用手機相機掃描 QR Code 連上畫框熱點</div>
             <div class="qr-box" style="position:absolute;left:152px;top:92px;width:176px;height:176px">
               <svg viewBox="0 0 120 120" width="156" height="156">
@@ -541,50 +542,49 @@
               </svg>
             </div>
             <div style="position:absolute;left:20px;top:290px;width:440px;font-size:17px;font-weight:700" data-zh="熱點：VanGogh-A1B2 · 密碼：88421930" data-en="Hotspot: VanGogh-A1B2 · Pass: 88421930">熱點：VanGogh-A1B2 · 密碼：88421930</div>
-            <div style="position:absolute;left:20px;top:318px;width:440px;font-size:14px;color:#c8c3b4" data-zh="連上後自動開啟設定頁，或瀏覽 192.168.4.1" data-en="Portal opens automatically, or visit 192.168.4.1">連上後自動開啟設定頁，或瀏覽 192.168.4.1</div>
+            <div style="position:absolute;left:20px;top:318px;width:440px;font-size:14px;color:#c8c3b4" data-zh="連上後自動開啟設定頁，或瀏覽 192.168.4.1" data-en="Setup page opens automatically, or visit 192.168.4.1">連上後自動開啟設定頁，或瀏覽 192.168.4.1</div>
             <div style="position:absolute;left:36px;top:350px;width:408px;height:44px;background:#1f1f1f;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#ffce00;font-weight:700" data-zh="等待手機掃碼加入熱點..." data-en="Waiting for phone to join...">等待手機掃碼加入熱點...</div>
-            <div style="position:absolute;left:110px;top:408px;width:260px;height:46px;background:#2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700" data-zh="取消並返回" data-en="Cancel">取消並返回</div>
+            <div style="position:absolute;left:110px;top:408px;width:260px;height:46px;background:#2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700" data-zh="← 取消並返回" data-en="← Cancel &amp; Back">← 取消並返回</div>
           </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>送禮零門檻：</strong>透過 GSP Canvas 即時繪製真實 Wi-Fi QR Code，連線成功後自動儲存至 NVS 並於 3.5 秒後自動返回主頁。
+        <strong>v0.11.2–v0.11.3 實作：</strong>移除不合 RFC 8910 的非 HTTPS Option 114、先啟 HTTP/DNS 再啟 DHCP 並加大並發 socket；手機頁 <code>192.168.4.1</code> 提供「📶 Wi-Fi 網路＋📍 天氣定位城市（預設台中）」與「🪪 LINE 名片 QR」雙分頁。
       </div>
     </div>
 
     <!-- 7. Digital Business Card QR -->
     <div class="card">
-      <span class="badge">畫面 7 · mode_card（數位名片立牌）</span>
-      <h2>數位業務名片／書單 QR Code</h2>
-      <p class="sub">Van Gogh Museum 黑底黃線風格｜Phase G 將支援手機掃碼自訂 LINE QR</p>
+      <span class="badge">畫面 7 · mode_card（Phase G / v0.11.2 實作）</span>
+      <h2>數位名片 · 放大版 LINE QR Code</h2>
+      <p class="sub">v0.11.2 去冗字極簡版：24px 粗體金字名稱＋256×256 超大 QR＋雙鍵並列</p>
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480" style="text-align:center">
-            <div style="position:absolute;left:44px;top:34px;width:392px;height:4px;background:#ffce00"></div>
-            <div style="position:absolute;left:48px;top:46px;width:384px;font-size:22px;font-weight:700" data-zh="梵谷智慧畫框" data-en="Van Gogh Smart Frame">梵谷智慧畫框</div>
-            <div style="position:absolute;left:48px;top:82px;width:384px;font-size:16px;font-weight:700;color:#ffce00" data-zh="圖書業務專員 · 數位名片" data-en="Book Specialist · Digital Card">圖書業務專員 · 數位名片</div>
-            <div class="qr-box" style="position:absolute;left:162px;top:118px;width:156px;height:156px">
-              <svg viewBox="0 0 120 120" width="136" height="136">
+            <div style="position:absolute;left:44px;top:14px;width:392px;height:3px;background:#ffce00"></div>
+            <div style="position:absolute;left:20px;top:24px;width:440px;height:36px;line-height:36px;font-size:24px;font-weight:800;color:#ffce00" data-zh="LINE ID: @Adrienne" data-en="LINE ID: @Adrienne">LINE ID: @Adrienne</div>
+            <div class="qr-box" style="position:absolute;left:102px;top:72px;width:276px;height:276px;border:4px solid #ffce00;border-radius:14px;padding:10px">
+              <svg viewBox="0 0 120 120" width="256" height="256">
                 <rect width="120" height="120" fill="#f7f5ee"/>
                 <rect x="6" y="6" width="30" height="30" fill="#141414"/><rect x="11" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="15" width="12" height="12" fill="#141414"/>
                 <rect x="84" y="6" width="30" height="30" fill="#141414"/><rect x="89" y="11" width="20" height="20" fill="#f7f5ee"/><rect x="93" y="15" width="12" height="12" fill="#141414"/>
                 <rect x="6" y="84" width="30" height="30" fill="#141414"/><rect x="11" y="89" width="20" height="20" fill="#f7f5ee"/><rect x="15" y="93" width="12" height="12" fill="#141414"/>
-                <rect x="46" y="46" width="28" height="28" rx="4" fill="#d97706"/>
+                <rect x="46" y="46" width="28" height="28" rx="4" fill="#141414"/>
                 <rect x="46" y="12" width="12" height="12" fill="#141414"/><rect x="64" y="24" width="12" height="12" fill="#141414"/>
                 <rect x="14" y="54" width="22" height="10" fill="#141414"/><rect x="84" y="54" width="22" height="10" fill="#141414"/>
                 <rect x="48" y="86" width="26" height="22" fill="#141414"/><rect x="84" y="90" width="24" height="16" fill="#141414"/>
               </svg>
             </div>
-            <div style="position:absolute;left:48px;top:292px;width:384px;font-size:17px;font-weight:700" data-zh="掃碼加 LINE 洽談新書與團購" data-en="Scan to connect via LINE">掃碼加 LINE 洽談新書與團購</div>
-            <div style="position:absolute;left:48px;top:324px;width:384px;font-size:15px;color:#c8c3b4" data-zh="Wi-Fi：已連線 · 氣象同步正常" data-en="Wi-Fi: Connected · Weather Synced">Wi-Fi：已連線 · 氣象同步正常</div>
-            <div class="btn-back-gold" style="top:384px;height:50px" data-zh="返回畫框" data-en="Back to Gallery">返回畫框</div>
+            <div style="position:absolute;left:36px;top:362px;width:408px;height:26px;line-height:26px;font-size:16px;color:#f7f5ee" data-zh="掃描加入我的 LINE" data-en="Scan to add on LINE">掃描加入我的 LINE</div>
+            <div style="position:absolute;left:44px;top:402px;width:186px;height:50px;background:#242424;border:1px solid #4a463b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#f7f5ee" data-zh="設定 LINE QR" data-en="Set LINE QR">設定 LINE QR</div>
+            <div class="btn-back-gold" style="left:250px;top:402px;width:186px;height:50px;border-radius:6px" data-zh="← 返回畫框" data-en="← Gallery">← 返回畫框</div>
           </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>Phase G 規劃：</strong>將透過官方 BSP <code>mosaico_nand_storage</code>（<code>/nand</code>）儲存使用者自訂的 LINE 名片 QR 圖檔，無自訂資料時自動降級顯示預設名片。
+        <strong>v0.11.1–v0.11.2 實作：</strong>移除「梵谷智慧畫框」與 Wi-Fi/氣象列；自訂名稱放大至 <code>24px Bold</code>、QR 畫布放大至 <code>256×256</code>（面積 2.56 倍）。支援「貼上 LINE 連結」與「上傳 QR 圖片」雙模式，優先存 <code>/nand/vg_card.bin</code> 並於未格式化板卡無縫自動備援至 NVS（<code>vg_card</code>），斷電與更新皆保留。
       </div>
     </div>
 
@@ -592,35 +592,34 @@
     <div class="card">
       <span class="badge">畫面 8 · mode_xmas / 長按彩蛋 (#00)</span>
       <h2>《聖誕星夜》限定彩蛋 (12/25)</h2>
-      <p class="sub">12/25 自動觸發，或隨時長按主頁語錄 3 秒常駐鎖定（禁搖晃換圖）</p>
+      <p class="sub">12/25 自動觸發，或隨時長按主頁 3 秒常駐鎖定＋下緣 24px 專屬祝福</p>
       <div class="bezel">
         <div class="screen">
           <div class="canvas-480">
             <img class="bg-art" src="./assets/weather/00_christmas_egg/christmas_starry_r60_preview.png" alt="聖誕星夜" />
-            <div class="quote-box" style="top:280px">
-              <div class="q-line t-shadow" data-zh="★ Merry Christmas ★" data-en="">★ Merry Christmas ★</div>
-              <div class="q-line t-shadow" data-zh="願妳的星空一直明亮。" data-en="★ Merry Christmas ★">願妳的星空一直明亮。</div>
-              <div class="q-au t-shadow" data-zh="May your stars always shine." data-en="May your stars always shine.">May your stars always shine.</div>
+            <div class="quote-box" style="top:340px;height:112px">
+              <div class="q-line t-shadow" style="font-size:24px;line-height:32px;color:#ffce00" data-zh="★ Merry Christmas ★" data-en="★ Merry Christmas ★">★ Merry Christmas ★</div>
+              <div class="q-line t-shadow" style="font-size:24px;line-height:32px" data-zh="願妳的星空一直明亮。" data-en="May your stars always shine.">願妳的星空一直明亮。</div>
+              <div class="q-au t-shadow" style="font-size:18px;line-height:24px" data-zh="May your stars always shine." data-en="— Vincent van Gogh">May your stars always shine.</div>
             </div>
-            <div style="position:absolute;left:110px;top:418px;width:260px;height:38px;background:rgba(20,20,20,0.72);border:1px solid rgba(255,206,0,0.5);border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#ffce00;font-weight:700" data-zh="✦ 12/25 聖誕限定版 ✦" data-en="✦ Christmas Special Edition ✦">✦ 12/25 聖誕限定版 ✦</div>
           </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>v0.10.5 專屬祝福與鎖定：</strong>長按語錄 3 秒切換至《聖誕星夜》並常駐顯示 <strong>★ Merry Christmas ★／願妳的星空一直明亮。／May your stars always shine.</strong>；此狀態下<strong>禁止搖晃換圖、無 30 秒自動還原</strong>，輕點螢幕可正常開啟 HUD，僅於手動點按「換幅名畫」時才切換離開。
+        <strong>v0.10.8 專屬下緣大字祝福與鎖定：</strong>全畫面長按 3 秒切換至《聖誕星夜》並常駐顯示 <strong>24px 專屬祝福</strong>；此狀態下<strong>禁止搖晃換圖、無自動還原</strong>，輕點螢幕可開啟 HUD，僅於手動點按「換幅名畫」時才離開。
       </div>
     </div>
   </div>
 
   <div class="flow-box">
-    <h2>觸控、感測器與省電互動規格（v0.10.5 現行實作基準）</h2>
+    <h2>觸控、感測器與省電互動規格（v0.11.4 現行實作基準）</h2>
     <table>
       <thead>
         <tr>
           <th style="width:24%">操作／感測事件</th>
           <th style="width:24%">觸發條件</th>
-          <th>系統實際行為（v0.10.5）</th>
+          <th>系統實際行為（v0.11.4）</th>
         </tr>
       </thead>
       <tbody>
@@ -632,32 +631,37 @@
         <tr>
           <td><strong>輕觸畫布</strong></td>
           <td>主頁清醒狀態單擊</td>
-          <td>浮出／隱藏底部 HUD（展覽畫名＋換幅名畫／換句語錄／專注鐘／數位名片／設定），6 秒無操作自動隱退。</td>
+          <td>浮出／隱藏底部 HUD（展覽畫名＋換幅名畫／換句語錄／專注鐘／數位名片／設定），統一配色按下金框高亮，6 秒無操作自動隱退。</td>
         </tr>
         <tr>
           <td><strong>點擊頂部氣溫區</strong></td>
           <td>在線氣象顯示時點擊</td>
-          <td>切換至「即時環境與一週預報」（UV／AQI 雙卡＋7 天圖示與溫差長條）。</td>
+          <td>切換至「即時環境與一週預報」（UV／AQI＋PM2.5 雙卡＋7 天圖示與溫差長條）；預設天氣定位為<strong>台中</strong>，可於手機熱點頁切換全台縣市或自動 IP。</td>
         </tr>
         <tr>
-          <td><strong>長按語錄 3 秒</strong></td>
-          <td>按住主頁語錄區 3 秒</td>
-          <td>切換至《聖誕星夜》並常駐顯示 <code>#00</code> 專屬祝福（取消 30 秒自動還原、鎖定搖晃換圖），唯有輕點喚出 HUD 手動按「換幅名畫」才切換離開。</td>
-        </tr>
-        <tr>
-          <td><strong>畫作與名言配對規則</strong></td>
-          <td>自動聯動 vs. 手動切換</td>
-          <td>開機、氣象自動換畫、定時輪播、聖誕彩蛋時<strong>自動顯示該幅畫作專屬名言（00–31）</strong>；日常隨機語錄池排除 <code>#00</code>（僅從 <code>01–31</code> 抽取），手動切換時自由搭配。</td>
+          <td><strong>長按主頁 3 秒</strong></td>
+          <td>按住主頁任意處 3 秒</td>
+          <td>切換至《聖誕星夜》並常駐顯示下緣 24px 專屬祝福（無自動還原、鎖定搖晃換圖），唯有輕點喚出 HUD 手動按「換幅名畫」才切換離開。</td>
         </tr>
         <tr>
           <td><strong>BMI270 搖一搖（Shake）</strong></td>
           <td>手持輕搖畫框</td>
-          <td>於一般主頁立即切換下一幅內建名畫（31 幅日常畫作離線秒切）並隨機抽取 <code>#01–#31</code> 語錄；於《聖誕星夜》鎖定狀態下則<strong>忽略搖晃、不換圖</strong>。</td>
+          <td>於一般主頁<strong>畫作（#01–#31）與語錄（#01–#31）皆真隨機抽選</strong>（開機與每次搖晃均混入 ESP32 硬體亂數 <code>esp_random()</code>，不連抽重複）；《聖誕星夜》鎖定狀態下忽略搖晃。</td>
         </tr>
         <tr>
           <td><strong>BMI270 面朝下（Flip）</strong></td>
           <td>螢幕朝下覆蓋於桌面</td>
           <td>立即進入 AMOLED 零發光靜音休眠，保護隱私並延長電池續航。</td>
+        </tr>
+        <tr>
+          <td><strong>LINE 名片 QR 與記憶</strong></td>
+          <td>名片頁點「設定 LINE QR」</td>
+          <td>開啟 SoftAP 熱點，支援貼上 LINE 連結（向量繪製）或上傳圖片（即時黑白預覽）＋選填英數名稱，以 <code>256×256</code> 放大顯示；優先存 <code>/nand/vg_card.bin</code> 並自動備援至 NVS（<code>vg_card</code>），斷電與更新皆永久記憶。</td>
+        </tr>
+        <tr>
+          <td><strong>設定頁「還原預設」</strong></td>
+          <td>設定頁左下角連點兩下（4 秒內）</td>
+          <td>防誤觸兩段式確認：首次點擊顯示「再點一次重設」，4 秒內再點即清除記憶的 Wi-Fi、LINE QR、個人偏好與天氣定位（恢復預設台中），<strong>完整保留 Vibe Mode</strong>。</td>
         </tr>
         <tr>
           <td><strong>電池省電與低電保護</strong></td>
@@ -671,6 +675,8 @@
 
 <script>
 let isEn = false;
+let resetArmed = false;
+let resetTimer = null;
 
 function toggleR60() {
   document.body.classList.toggle('show-r60');
@@ -712,6 +718,28 @@ function setPomo(mins, el) {
   document.querySelectorAll('.pomo-dur').forEach(b => b.classList.remove('sel'));
   el.classList.add('sel');
   document.getElementById('pomo-clock').textContent = `${mins}:00`;
+}
+
+function tapResetMock() {
+  const btn = document.getElementById('btnResetMock');
+  clearTimeout(resetTimer);
+  if (!resetArmed) {
+    resetArmed = true;
+    btn.textContent = isEn ? 'Tap to Reset' : '再點一次重設';
+    btn.style.background = '#5c1f1a';
+    resetTimer = setTimeout(() => {
+      resetArmed = false;
+      btn.textContent = isEn ? 'Factory Reset' : '還原預設';
+      btn.style.background = '#2c1b18';
+    }, 4000);
+  } else {
+    resetArmed = false;
+    btn.textContent = isEn ? 'Reset Done' : '已重設';
+    btn.style.background = '#2c1b18';
+    resetTimer = setTimeout(() => {
+      btn.textContent = isEn ? 'Factory Reset' : '還原預設';
+    }, 2000);
+  }
 }
 </script>
 </body>
