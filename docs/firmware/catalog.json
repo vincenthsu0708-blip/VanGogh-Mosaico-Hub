@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.3（CI 自動編譯發佈）：chore(weather): v0.11.3 set default weather location to Taichung。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.3：預設天氣定位改為「台中」（避免電信 IP 誤判台北），並保留手機熱點頁「📍 天氣定位城市」選單（台中／苗栗三義／自動 IP／全台 16 縣市）；同時包含 v0.11.2 全部優化（數位名片頁移除「梵谷智慧畫框」與 Wi-Fi/氣象列、放大自訂名稱至 24px 粗體與 256×256 LINE QR Code、搖一搖畫作與語錄皆真隨機、SoftAP Captive Portal 自動跳轉修復）。若從 v0.11.1 或更早版本升級，請同時寫入 main_app 與 ui_apps。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",
