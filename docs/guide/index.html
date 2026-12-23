@@ -948,7 +948,7 @@
       <!-- 1-2 Full 8-Screen Real UI Gallery (from ui_design_mockup.html, no R60 guide) -->
       <div class="card" style="padding-bottom:10px;">
         <h3>🖼️ 2. 全 8 個實機介面總覽（對照實體螢幕一看就懂）</h3>
-        <p>以下為畫框實際呈現的 8 個主要畫面（已依實機 v0.11.3 更新）；部分畫面可直接點擊上方小標籤互動預覽！</p>
+        <p>以下為畫框實際呈現的 8 個主要畫面（已依實機 v0.11.5 更新）；部分畫面可直接點擊上方小標籤互動預覽！</p>
       </div>
 
       <div class="ui-grid">
@@ -1101,8 +1101,8 @@
         <!-- Screen 5: Settings -->
         <div class="ui-card">
           <span class="ui-badge">畫面 5 · 點「畫框設定」進入</span>
-          <h4>畫框設定與即時電量狀態</h4>
-          <p class="ui-sub">頂部看精準電量＋Wi-Fi 入口＋6 項個人化開關</p>
+          <h4>畫框設定、電量狀態與還原預設</h4>
+          <p class="ui-sub">頂部看電量＋6 項設定＋左下角兩段式還原預設（可點預覽）</p>
           <div class="bezel">
             <div class="screen">
               <div class="canvas-480">
@@ -1119,12 +1119,14 @@
                   <div class="set-m-row locked"><span>輪播間隔</span><span class="val">連動鎖定</span></div>
                   <div class="set-m-row"><span>語錄頻率</span><span class="val">每小時</span></div>
                 </div>
-                <div class="btn-back-gold" style="top:396px;height:48px">← 儲存並返回</div>
+                <div id="btnResetMock" onclick="tapResetMock()" style="position:absolute;left:40px;top:392px;width:190px;height:48px;background:#2c1b18;border:1px solid #ff6b4a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#ff8a7a;cursor:pointer">還原預設</div>
+                <div class="btn-back-gold" style="left:250px;top:392px;width:190px;height:48px;border-radius:6px">← 儲存並返回</div>
+                <div style="position:absolute;left:100px;top:448px;width:280px;height:20px;line-height:20px;text-align:center;font-size:14px;color:#8a8578">FW v0.11.5</div>
               </div>
             </div>
           </div>
           <div class="ui-note">
-            <strong>貼心提醒：</strong>「畫作模式」選<b>天氣連動</b>時，輪播間隔會反灰顯示「連動鎖定」；改選<b>定時輪播</b>即可自由設定 5 分／30 分／1 小時／每日換畫。
+            <strong>兩段式「還原預設」＋版本顯示：</strong>左下角連點兩下（4 秒內確認）可一次清除 Wi-Fi、LINE 名片與偏好（防誤觸設計）；最下方會顯示目前韌體版本（<code>FW v0.11.5</code>）。「畫作模式」選天氣連動時，輪播間隔會顯示連動鎖定。
           </div>
         </div>
 
@@ -1162,11 +1164,11 @@
           </div>
         </div>
 
-        <!-- Screen 7: Digital Business Card (v0.11.3 real UI: 256x256 QR + 24px bold title) -->
+        <!-- Screen 7: Digital Business Card (v0.11.5 real UI: 256x256 QR + 24px bold title) -->
         <div class="ui-card">
           <span class="ui-badge">畫面 7 · 點「數位名片」進入</span>
           <h4>數位業務名片／LINE QR 立牌</h4>
-          <p class="ui-sub">v0.11.3 放大版 256×256 超清晰條碼＋24px 粗體金字名片標題</p>
+          <p class="ui-sub">放大版 256×256 超清晰條碼＋24px 粗體金字名片標題</p>
           <div class="bezel">
             <div class="screen">
               <div class="canvas-480" style="text-align:center">
@@ -1206,12 +1208,11 @@
             <div class="screen">
               <div class="canvas-480">
                 <img class="bg-art" src="../assets/weather/00_christmas_egg/christmas_starry_r60_preview.png" alt="聖誕星夜" />
-                <div class="quote-box" style="top:290px">
-                  <div class="q-line t-shadow">★ Merry Christmas ★</div>
-                  <div class="q-line t-shadow">願妳的星空一直明亮。</div>
-                  <div class="q-au t-shadow">May your stars always shine.</div>
+                <div class="quote-box" style="top:340px;height:112px">
+                  <div class="q-line t-shadow" style="font-size:24px;line-height:32px;color:#ffce00">★ Merry Christmas ★</div>
+                  <div class="q-line t-shadow" style="font-size:24px;line-height:32px">願妳的星空一直明亮。</div>
+                  <div class="q-au t-shadow" style="font-size:18px;line-height:24px">May your stars always shine.</div>
                 </div>
-                <div style="position:absolute;left:110px;top:422px;width:260px;height:36px;background:rgba(20,20,20,0.75);border:1px solid rgba(255,206,0,0.5);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#ffce00;font-weight:700">✦ 聖誕限定版 ✦</div>
               </div>
             </div>
           </div>
@@ -1274,7 +1275,9 @@
                 </div>
                 <div class="tap-ring" style="left:36px;top:52px;width:408px;height:50px;"></div>
                 <div class="tap-tag" style="left:160px;top:108px;">👆 點這裡開啟掃碼</div>
-                <div class="btn-back-gold" style="top:396px;height:48px">← 儲存並返回</div>
+                <div style="position:absolute;left:40px;top:392px;width:190px;height:48px;background:#2c1b18;border:1px solid #ff6b4a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#ff8a7a">還原預設</div>
+                <div class="btn-back-gold" style="left:250px;top:392px;width:190px;height:48px;border-radius:6px">← 儲存並返回</div>
+                <div style="position:absolute;left:100px;top:448px;width:280px;height:20px;line-height:20px;text-align:center;font-size:14px;color:#8a8578">FW v0.11.5</div>
               </div>
             </div>
           </div>
@@ -1626,7 +1629,6 @@
                     <div class="q-line t-shadow">願妳的星空一直明亮。</div>
                     <div class="q-au t-shadow">May your stars always shine.</div>
                   </div>
-                  <div style="position:absolute;left:110px;top:422px;width:260px;height:36px;background:rgba(20,20,20,0.75);border:1px solid rgba(255,206,0,0.5);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#ffce00;font-weight:700">✦ 聖誕限定版 ✦</div>
                 </div>
               </div>
             </div>
@@ -1754,11 +1756,13 @@
     <!-- Subtle Version Footer at the very bottom -->
     <footer>
       VanGogh-Mosaico-Frame 隨身畫框使用指南<br>
-      適用韌體版本 <code>v0.11.3</code> · 最後更新 2026-12-23
+      適用韌體版本 <code>v0.11.5</code> · 最後更新 2026-12-23
     </footer>
   </div>
 
   <script>
+let resetArmed=false,resetTimer=null;
+function tapResetMock(){const b=document.getElementById("btnResetMock");if(!resetArmed){resetArmed=true;b.textContent="再點一次重設";b.style.background="#5c1f1a";clearTimeout(resetTimer);resetTimer=setTimeout(()=>{resetArmed=false;b.textContent="還原預設";b.style.background="#2c1b18"},4000)}else{clearTimeout(resetTimer);resetArmed=false;b.textContent="已重設";b.style.background="#2c1b18";resetTimer=setTimeout(()=>{b.textContent="還原預設"},2000)}}
     /* ================= Navigation & Hash Routing ================= */
     const VIEW_TITLES = {
       home: "使用指南",
