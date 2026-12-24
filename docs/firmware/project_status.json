@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-24 10:01 UTC+8",
+  "updated_at": "2026-12-24 10:51 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.11.7",
-  "current_version": "0.11.7",
+  "commit": "v0.11.8",
+  "current_version": "0.11.8",
   "summary": "v0.11.7（未設定 Wi-Fi 與 LINE QR 時開機直進《聖誕星夜》）：尚未設定 Wi-Fi 與 LINE QR Code 時，開機直接呈現《聖誕星夜》與三行專屬祝福（For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.）。",
   "phases": [
     {
