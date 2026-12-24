@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 15:11 UTC+8",
+  "updated_at": "2026-12-24 10:01 UTC+8",
   "project": "VanGogh-Mosaico-Frame",
   "branch": "main",
-  "commit": "v0.11.6",
-  "current_version": "0.11.6",
+  "commit": "v0.11.7",
+  "current_version": "0.11.7",
   "summary": "v0.11.6（《聖誕星夜》彩蛋祝福文案更新）：將長按 3 秒《聖誕星夜》彩蛋與語錄 #00 更新為三行專屬祝福（For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.）並移除署名。",
   "phases": [
     {
