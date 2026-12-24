@@ -75,7 +75,7 @@
           "irisfw_filename": "vangogh_frame-system-update.irisfw",
           "irisfw_size": 0,
           "irisfw_sha256": "",
-          "release_notes": "v0.11.7（CI 自動編譯發佈）：feat(boot): boot into Christmas Starry Night when Wi-Fi and LINE QR are unconfigured (v0.11.7)。請同時寫入 main_app 與 ui_apps。",
+          "release_notes": "v0.11.7（未設定 Wi-Fi 與 LINE QR Code 時開機直進《聖誕星夜》）：若裝置尚未設定任何 Wi-Fi 憑證與自訂 LINE QR Code，開機即自動呈現《聖誕星夜》與三行專屬祝福（For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.）；輕觸螢幕仍可開啟 HUD 進行設定或換畫，設定後下次開機即恢復一般待機模式。本版僅異動 main_app（若由 v0.11.5 或更早版本升級，建議同時寫入 ui_apps）。",
           "pt_offset": "0x8000",
           "pt_bin": "firmware/vangogh_frame/partition-table.bin",
           "pt_filename": "partition-table.bin",

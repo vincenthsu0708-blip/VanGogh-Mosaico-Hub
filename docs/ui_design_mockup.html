@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.11.6 · 480×480 R60)</title>
+<title>VanGogh-Mosaico-Frame — UI 視覺設計確認稿 (v0.11.7 · 480×480 R60)</title>
 <style>
   :root {
     --bg: #141414;
@@ -326,8 +326,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.11.6 UI 視覺設計確認稿</span></h1>
-      <p>目標硬體：ESP-Mosaico 480×480 AMOLED（R60 實體圓角）｜對齊現行 <code>v0.11.6</code> <code>components/app_hello/ui/main.json</code> 全 7 模式・8 畫面實作（Van Gogh Museum 視覺規範）</p>
+      <h1>🎨 VanGogh-Mosaico-Frame — <span>v0.11.7 UI 視覺設計確認稿</span></h1>
+      <p>目標硬體：ESP-Mosaico 480×480 AMOLED（R60 實體圓角）｜對齊現行 <code>v0.11.7</code> <code>components/app_hello/ui/main.json</code> 全 7 模式・8 畫面實作（Van Gogh Museum 視覺規範）</p>
     </div>
     <div class="controls">
       <button id="btnR60" class="toggle active" onclick="toggleR60()">R60 安全線：開</button>
@@ -489,7 +489,7 @@
 
     <!-- 5. Settings -->
     <div class="card">
-      <span class="badge">畫面 5 · mode_settings（v0.11.6 · 含還原預設）</span>
+      <span class="badge">畫面 5 · mode_settings（v0.11.7 · 含還原預設）</span>
       <h2>畫框設定頁、電量狀態與還原預設</h2>
       <p class="sub">BQ27220 即時電量＋Wi-Fi 入口＋6 項個人化設定＋左下角兩段式防誤觸重置鍵</p>
       <div class="bezel">
@@ -510,13 +510,13 @@
             </div>
             <div id="btnResetMock" onclick="tapResetMock()" style="position:absolute;left:40px;top:392px;width:190px;height:48px;background:#2c1b18;border:1px solid #ff6b4a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#ff8a7a;cursor:pointer" data-zh="還原預設" data-en="Factory Reset">還原預設</div>
             <div class="btn-back-gold" style="left:250px;top:392px;width:190px;height:48px;border-radius:6px" data-zh="← 儲存並返回" data-en="← Save &amp; Back">← 儲存並返回</div>
-            <div style="position:absolute;left:100px;top:448px;width:280px;height:20px;line-height:20px;text-align:center;font-size:14px;color:#8a8578">FW v0.11.6</div>
+            <div style="position:absolute;left:100px;top:448px;width:280px;height:20px;line-height:20px;text-align:center;font-size:14px;color:#8a8578">FW v0.11.7</div>
           </div>
           <div class="r60-guide"></div>
         </div>
       </div>
       <div class="notes">
-        <strong>v0.11.6 兩段式防誤觸「還原預設」＋版本資訊（可點預覽）：</strong>點第一下切換為 <strong>「再點一次重設」</strong>（4 秒內未再點自動恢復）；4 秒內點第二下即清除記憶的 Wi-Fi、LINE 名片 QR、偏好與天氣定位（恢復預設台中），同時<strong>完整保留 Vibe Mode</strong>；最下方置中自動顯示目前執行中的韌體版本（<code>FW v0.11.6</code>）。
+        <strong>v0.11.7 兩段式防誤觸「還原預設」＋版本資訊（可點預覽）：</strong>點第一下切換為 <strong>「再點一次重設」</strong>（4 秒內未再點自動恢復）；4 秒內點第二下即清除記憶的 Wi-Fi、LINE 名片 QR、偏好與天氣定位（恢復預設台中），同時<strong>完整保留 Vibe Mode</strong>；最下方置中自動顯示目前執行中的韌體版本（<code>FW v0.11.7</code>）。
       </div>
     </div>
 
@@ -608,19 +608,19 @@
         </div>
       </div>
       <div class="notes">
-        <strong>v0.11.6 專屬下緣大字祝福與鎖定：</strong>全畫面長按 3 秒切換至《聖誕星夜》並常駐顯示三行 <strong>24px 專屬祝福</strong>（<code>For Adrienne~</code> / <code>願妳的星空一直明亮。</code> / <code>May your stars always shine.</code>）；此狀態下<strong>禁止搖晃換圖、無自動還原</strong>，輕點螢幕可開啟 HUD，僅於手動點按「換幅名畫」時才離開。
+        <strong>v0.11.7 專屬下緣大字祝福與鎖定：</strong>全畫面長按 3 秒切換至《聖誕星夜》並常駐顯示三行 <strong>24px 專屬祝福</strong>（<code>For Adrienne~</code> / <code>願妳的星空一直明亮。</code> / <code>May your stars always shine.</code>）；此狀態下<strong>禁止搖晃換圖、無自動還原</strong>，輕點螢幕可開啟 HUD，僅於手動點按「換幅名畫」時才離開。
       </div>
     </div>
   </div>
 
   <div class="flow-box">
-    <h2>觸控、感測器與省電互動規格（v0.11.6 現行實作基準）</h2>
+    <h2>觸控、感測器與省電互動規格（v0.11.7 現行實作基準）</h2>
     <table>
       <thead>
         <tr>
           <th style="width:24%">操作／感測事件</th>
           <th style="width:24%">觸發條件</th>
-          <th>系統實際行為（v0.11.6）</th>
+          <th>系統實際行為（v0.11.7）</th>
         </tr>
       </thead>
       <tbody>

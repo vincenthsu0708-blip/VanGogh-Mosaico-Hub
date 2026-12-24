@@ -4,7 +4,7 @@
   "branch": "main",
   "commit": "v0.11.7",
   "current_version": "0.11.7",
-  "summary": "v0.11.6（《聖誕星夜》彩蛋祝福文案更新）：將長按 3 秒《聖誕星夜》彩蛋與語錄 #00 更新為三行專屬祝福（For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.）並移除署名。",
+  "summary": "v0.11.7（未設定 Wi-Fi 與 LINE QR 時開機直進《聖誕星夜》）：尚未設定 Wi-Fi 與 LINE QR Code 時，開機直接呈現《聖誕星夜》與三行專屬祝福（For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.）。",
   "phases": [
     {
       "id": "phase0",
@@ -53,7 +53,7 @@
       "name": "Phase E｜長按聖誕彩蛋、離線置中語錄、一週天氣圖示預報與 App 內 Wi-Fi 配網",
       "status": "done",
       "version": "v0.8.1",
-      "summary": "長按主頁 3 秒顯示《聖誕星夜》常駐鎖定＋下緣 24px 專屬祝福（v0.11.6 更新為 For Adrienne~ 三行專屬祝福並移除署名）；一週預報空氣品質卡兩行獨立顯示 AQI 與 PM2.5；v0.11.2 修正 SoftAP Captive Portal 自動跳轉；v0.11.5 修復重置後點 Wi-Fi 啟動熱點卡死問題。"
+      "summary": "長按主頁 3 秒顯示《聖誕星夜》常駐鎖定＋下緣 24px 專屬祝福（v0.11.6 更新為 For Adrienne~ 三行專屬祝福並移除署名；v0.11.7 尚未設定 Wi-Fi 與 LINE QR 時開機直進《聖誕星夜》）；一週預報空氣品質卡兩行獨立顯示 AQI 與 PM2.5；v0.11.2 修正 SoftAP Captive Portal 自動跳轉；v0.11.5 修復重置後點 Wi-Fi 啟動熱點卡死問題。"
     },
     {
       "id": "phaseF",
@@ -66,8 +66,8 @@
       "id": "phaseG",
       "name": "Phase G｜全 32 幅內建畫庫＋32 句專屬名言＋自訂 LINE 名片 QR Code（/nand＋NVS 自動備援）",
       "status": "done",
-      "version": "v0.11.6",
-      "summary": "全 32 幅內建於 main_app、32 句專屬名言、自訂 LINE QR（連結向量繪製／圖片上傳雙模式，/nand＋NVS 自動備援）；精簡名片首頁、放大自訂名稱（24px Bold）與 QR（256×256）；預設台中定位＋手機切換城市；設定頁含「還原預設」與底部版本顯示；v0.11.6 更新聖誕彩蛋文案。"
+      "version": "v0.11.7",
+      "summary": "全 32 幅內建於 main_app、32 句專屬名言、自訂 LINE QR（連結向量繪製／圖片上傳雙模式，/nand＋NVS 自動備援）；精簡名片首頁、放大自訂名稱（24px Bold）與 QR（256×256）；預設台中定位＋手機切換城市；設定頁含「還原預設」與底部版本顯示；v0.11.7 未設定 Wi-Fi 與 LINE QR 時開機直進《聖誕星夜》。"
     },
     {
       "id": "phaseH",
@@ -79,25 +79,25 @@
   ],
   "user_actions": [
     {
-      "id": "action_flash_v0116",
+      "id": "action_flash_v0117",
       "priority": "high",
       "status": "pending",
-      "badge": "需要您執行・v0.11.6 實機驗收",
-      "title": "1. 一鍵寫入 v0.11.6（需同時寫入 main_app + ui_apps）驗收《聖誕星夜》限定彩蛋專屬祝福文案",
-      "subtitle": "將《聖誕星夜》彩蛋更新為「For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.」三行置中排版並移除署名。",
+      "badge": "需要您執行・v0.11.7 實機驗收",
+      "title": "1. 一鍵寫入 v0.11.7（建議同時寫入 main_app + ui_apps）驗收未設定時開機直進《聖誕星夜》",
+      "subtitle": "尚未設定 Wi-Fi 與 LINE QR Code 時，開機直接顯示《聖誕星夜》與三行專屬祝福（For Adrienne~）。",
       "steps": [
         {
           "heading": "Chrome / Edge 一鍵安全直寫步驟",
           "items": [
             "進入 ROM 下載模式（按住 Boot 鍵 GPIO61 + 短按 Reset 或重新插電），按 Ctrl+Shift+R 強制重新整理後切至「📦 韌體下載與網頁直寫」分頁。",
-            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.11.6 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」（同時更新 main_app 與 ui_apps）。"
+            "先按「🔌 1. 連接並驗證 ESP32-S31」，再點擊 v0.11.7 卡片上的「⚡ 一鍵安全寫入 ESP-Mosaico」。"
           ]
         },
         {
-          "heading": "v0.11.6 實機驗收清單",
+          "heading": "v0.11.7 實機驗收清單",
           "items": [
-            "於主頁長按螢幕 3 秒進入《聖誕星夜》限定彩蛋，確認下緣顯示三行置中祝福：「For Adrienne~」、「願妳的星空一直明亮。」、「May your stars always shine.」，且已無「— Yao-Shen」署名。",
-            "進入「畫框設定」頁，確認最下方顯示「FW v0.11.6」。"
+            "於未設定 Wi-Fi 與 LINE QR Code 狀態（或於設定頁執行「還原預設」後重新開機），確認一開機即自動顯示《聖誕星夜》與三行祝福（For Adrienne~ / 願妳的星空一直明亮。 / May your stars always shine.）。",
+            "輕觸螢幕開啟 HUD 進入「畫框設定」，確認底部顯示「FW v0.11.7」；完成 Wi-Fi 或 LINE QR 設定後重開機，確認恢復一般待機模式。"
           ]
         }
       ]
@@ -107,7 +107,7 @@
       "priority": "medium",
       "status": "pending",
       "badge": "下一步規劃・Phase H",
-      "title": "2. v0.11.6 驗收完成後，啟動 Phase H（Google / Apple .ics 行事曆同步與聲音／震動提醒）",
+      "title": "2. v0.11.7 驗收完成後，啟動 Phase H（Google / Apple .ics 行事曆同步與聲音／震動提醒）",
       "subtitle": "ui_apps.bin 目前 948.0 KiB（尚餘約 76.0 KiB），I2S 喇叭、震動馬達與 /nand 儲存皆已就緒！",
       "steps": [
         {
